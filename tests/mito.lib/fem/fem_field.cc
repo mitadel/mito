@@ -17,7 +17,7 @@ using cell_t = mito::geometry::triangle_t<2>;
 // first degree finite elements
 constexpr int degree = 1;
 // assemble the finite element type
-using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 // the x scalar field in 2D
 constexpr auto x = mito::geometry::cartesian<2>::x;
 // the y scalar field in 2D

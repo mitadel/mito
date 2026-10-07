@@ -16,7 +16,7 @@ using cell_t = mito::geometry::triangle_t<2>;
 // second degree finite elements
 constexpr int degree = 2;
 // assemble the finite element type
-using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
 // linear system of equations with petsc backend
 using linear_system_t = mito::linalg::petsc::linear_system_t;

@@ -46,7 +46,7 @@ TEST(Fem, IsoparametricTriangle)
         // the degree of the finite element
         constexpr int degree = 1;
         // assemble the finite element type
-        using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+        using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
         // a finite element
         auto element_p1 = mito::fem::finite_element<finite_element_t>(
@@ -86,7 +86,7 @@ TEST(Fem, IsoparametricTriangle)
         // the degree of the finite element
         constexpr int degree = 2;
         // assemble the finite element type
-        using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+        using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
         // a finite element
         auto element_p2 = mito::fem::finite_element<finite_element_t>(

@@ -131,7 +131,7 @@ TEST(Fem, IsoparametricEmbeddedTriangle)
         // the degree of the finite element
         constexpr int degree = 1;
         // assemble the finite element type
-        using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+        using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
         // first order isoparametric finite element on the embedded triangle
         auto element_p1 = mito::fem::finite_element<finite_element_t>(
