@@ -6,8 +6,10 @@
 #include <mito.h>
 
 
-// cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 // the metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
@@ -24,11 +26,11 @@ using linear_system_t = mito::linalg::petsc::linear_system_t;
 using matrix_solver_t = mito::linalg::petsc::ksp_t;
 
 // the x and y scalar fields in 2D
-constexpr auto x = mito::geometry::cartesian<2>::x;
-constexpr auto y = mito::geometry::cartesian<2>::y;
+constexpr auto x = coordinate_system_t::x;
+constexpr auto y = coordinate_system_t::y;
 // the unit vectors in 2D
-constexpr auto e_x = mito::geometry::cartesian<2>::e_x;
-constexpr auto e_y = mito::geometry::cartesian<2>::e_y;
+constexpr auto e_x = coordinate_system_t::e_x;
+constexpr auto e_y = coordinate_system_t::e_y;
 
 int
 main()
