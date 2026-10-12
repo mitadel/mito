@@ -49,6 +49,9 @@ test()
         auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>, galerkinT>(
             fileStream, coord_system);
 
+        // erase rectangle copy file
+        std::remove("rectangle_copy.summit");
+
         // get the reread number of mesh cells
         reread_mesh_cells = mesh.nCells();
 

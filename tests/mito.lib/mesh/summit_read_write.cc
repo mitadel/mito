@@ -46,4 +46,7 @@ TEST(Mesh, Sphere)
         mito::io::vtk::grid_writer("rectangle_copy", mesh, coord_system);
 #endif
     }
+
+    // erase rectangle copy file
+    std::remove("rectangle_copy.summit");
 }
