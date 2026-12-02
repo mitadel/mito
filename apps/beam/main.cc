@@ -124,11 +124,16 @@ main()
 
     // distributed load
     auto q = mito::functions::constant<coordinates_t>(100.0);
+    // distributed moment
+    auto mom = 100.0 * mito::functions::sin(std::numbers::pi * x);
+
 
     // Force function
-    auto f = mito::functions::function([P, L](const coordinates_t & x) {
-        if (x[0] == L) {
-            return P;
+    auto f = mito::functions::function([P, L, mom](const coordinates_t & x) {
+        if (x[0] == 0.0) {
+            return -mom(x);
+        } else if (x[0] == L) {
+            return P + mom(x);
         } else {
             return 0.0;
         }
@@ -148,8 +153,10 @@ main()
     //  Nodal force vector in FEM RHS
     auto F_nodal = mito::fem::blocks::nodal_load<finite_element_t>(f, m);
 
+    // distrbuted force and moment
+    auto dist = q - mito::functions::derivative<0>(mom);
     // Distributed force vector in FEM RHS
-    auto F_distributed = mito::fem::blocks::source<finite_element_t, 2>(q);
+    auto F_distributed = mito::fem::blocks::source<finite_element_t, 2>(dist);
 
     // Total Force in FEM RHS
     auto F = F_nodal + F_distributed;
