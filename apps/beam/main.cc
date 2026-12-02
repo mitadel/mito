@@ -147,7 +147,7 @@ main()
 
 
     //  Force vector in FEM RHS
-    auto F = mito::fem::blocks::NodalLoadBlock<finite_element_t, decltype(f), decltype(m)>(f, m);
+    auto F = mito::fem::blocks::nodal_load<finite_element_t>(f, m);
 
 
     // create the weak form and populate it with the blocks

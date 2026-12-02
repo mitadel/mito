@@ -52,15 +52,15 @@ namespace mito::fem::blocks {
             auto x0 = element.parametrization()(xi0);
             auto x1 = element.parametrization()(xi1);
 
-            auto force = elementary_shape{ 0.0, 0.0, 0.0, 0.0 };
+            auto load = elementary_shape{ 0.0, 0.0, 0.0, 0.0 };
 
-            force[0] = _forcefield(x0);
-            force[1] = _momentfield(x0);
-            force[2] = _forcefield(x1);
-            force[3] = _momentfield(x1);
+            load[0] = _forcefield(x0);
+            load[1] = _momentfield(x0);
+            load[2] = _forcefield(x1);
+            load[3] = _momentfield(x1);
 
 
-            return force;
+            return load;
         }
 
       private:

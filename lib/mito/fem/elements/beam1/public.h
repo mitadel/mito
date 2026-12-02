@@ -20,8 +20,6 @@
 
 // integration of stiffness matrix
 #include "BendingStiffnessBlock.h"
-// nodal load vector
-#include "NodalLoadBlock.h"
 
 
 // end of file

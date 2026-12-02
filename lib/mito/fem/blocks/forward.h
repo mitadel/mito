@@ -9,6 +9,11 @@
 
 namespace mito::fem::blocks {
 
+    // nodal load block
+    template <
+        class elementT, fields::scalar_field_c forcefieldT, fields::scalar_field_c momentfieldT>
+    class NodalLoadBlock;
+
     // value grad block
     template <class elementT, class quadratureRuleT, fields::vector_field_c coefficientFieldT>
     class ValueGradientBlock;

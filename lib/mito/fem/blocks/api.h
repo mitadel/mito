@@ -9,6 +9,11 @@
 
 namespace mito::fem::blocks {
 
+    // nodal load vector block factory
+    template <
+        class elementT, fields::scalar_field_c forcefieldT, fields::scalar_field_c momentfieldT>
+    constexpr auto nodal_load(const forcefieldT & force, const momentfieldT & moment);
+
     // advection matrix block factory
     template <
         class elementT, int doe = 2 * elementT::degree - 1, fields::vector_field_c velocityFieldT>
@@ -23,7 +28,7 @@ namespace mito::fem::blocks {
     // stiffness matrix block factory
     template <
         class elementT, int doe = 2 * elementT::degree - 1,
-        fields ::tensor_field_c elasticModulusFieldT>
+        fields::tensor_field_c elasticModulusFieldT>
     constexpr auto stiffness(const elasticModulusFieldT & elastic_modulus);
 
     // reaction matrix block factory
