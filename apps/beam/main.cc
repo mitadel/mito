@@ -113,15 +113,41 @@ main()
     auto K = mito::fem::blocks::BendingStiffnessBlock<
         finite_element_t, quadrature_rule_type, decltype(EI)>(EI);
 
-    // Force vector
-    mito::tensor::vector_t<finite_element_t::n_nodes> G{};
+
+    // Total length
+    double L = 0.0;
+
+    for (const auto & N : function_space.elements()) {
+        L += N.length();
+    }
+
+
     // Point Force and Moment declaration
-    auto P = 100;
-    auto M = 1000;
-    G[finite_element_t::n_nodes - 1] = M;
-    G[finite_element_t::n_nodes - 2] = P;
-    // Force vector in FEM RHS
-    auto F = mito::fem::blocks::NodalLoadBlock<finite_element_t>(G);
+    auto P = 100.0;
+    auto M = 1000.0;
+
+    // Force function
+    auto f = mito::functions::function([P, L](const coordinates_t & x) {
+        if (x[0] == L) {
+            return P;
+        } else {
+            return 0.0;
+        }
+    });
+
+
+    // Moment function
+    auto m = mito::functions::function([M, L](const coordinates_t & x) {
+        if (x[0] == L) {
+            return M;
+        } else {
+            return 0.0;
+        }
+    });
+
+
+    //  Force vector in FEM RHS
+    auto F = mito::fem::blocks::NodalLoadBlock<finite_element_t, decltype(f), decltype(m)>(f, m);
 
 
     // create the weak form and populate it with the blocks
@@ -145,10 +171,8 @@ main()
     // get the solution field
     const auto & solution = discrete_system.solution();
 
-    for (const auto & N : function_space.elements()) {
-        for (const auto & I : N.connectivity()) {
-            std::cout << solution(I) << std::endl;
-        }
+    for (const auto & N : solution.nodal_values()) {
+        std::cout << N.second << std::endl;
     }
 
     // report
