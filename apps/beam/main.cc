@@ -122,6 +122,9 @@ main()
     auto P = 100.0;
     auto M = 1000.0;
 
+    // distributed load
+    auto q = mito::functions::constant<coordinates_t>(100.0);
+
     // Force function
     auto f = mito::functions::function([P, L](const coordinates_t & x) {
         if (x[0] == L) {
@@ -142,9 +145,14 @@ main()
     });
 
 
-    //  Force vector in FEM RHS
-    auto F = mito::fem::blocks::nodal_load<finite_element_t>(f, m);
+    //  Nodal force vector in FEM RHS
+    auto F_nodal = mito::fem::blocks::nodal_load<finite_element_t>(f, m);
 
+    // Distributed force vector in FEM RHS
+    auto F_distributed = mito::fem::blocks::source<finite_element_t, 2>(q);
+
+    // Total Force in FEM RHS
+    auto F = F_nodal + F_distributed;
 
     // create the weak form and populate it with the blocks
     auto weakform = mito::fem::weakform(K, F);
