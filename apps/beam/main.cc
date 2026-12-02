@@ -101,17 +101,13 @@ main()
     auto function_space = mito::fem::function_space<finite_element_t>(manifold, constraints);
 
 
-    // assemble the GAUSS quadrature rule for the block(exactness 2)
-    using quadrature_rule_type = mito::quadrature::quadrature_rule_t<
-        mito::quadrature::GAUSS, typename finite_element_t::mesh_cell_type::reference_simplex_type,
-        2>;
-
     // EI declaration with value 1
-    auto EI = mito::functions::constant<coordinates_t>(1);
+    auto EI_value = 1.0;
+    // EI tensor
+    auto EI = EI_value * mito::functions::identity<coordinates_t, 3>();
 
     // Stiffness matrix LHS
-    auto K = mito::fem::blocks::BendingStiffnessBlock<
-        finite_element_t, quadrature_rule_type, decltype(EI)>(EI);
+    auto K = mito::fem::blocks::stiffness<finite_element_t, 2>(EI);
 
 
     // Total length

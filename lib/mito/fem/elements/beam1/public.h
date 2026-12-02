@@ -18,8 +18,5 @@
 #include "IsoparametricSegmentHermite.h"
 #include "DiscretizerCG.h"
 
-// integration of stiffness matrix
-#include "BendingStiffnessBlock.h"
-
 
 // end of file

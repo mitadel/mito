@@ -118,7 +118,8 @@ namespace mito::fem {
         }
 
 
-        // get the gradient of the a-th shape function as a function of parametric coordinates
+        // get the gradient of the derivative of the a-th shape function as a function of
+        // coordinates x (should be renamed in grad grad)
         template <int a>
         requires(a >= 0 && a < n_nodes)
         constexpr auto gradient() const
@@ -126,32 +127,16 @@ namespace mito::fem {
             // the pullback of the ambient metric along the element parametrization
             auto g =
                 geometry::pullback_metric<ambient_metric_type>::field(_element.parametrization());
-            // the intrinsic gradient of the a-th shape function on the parametric space
-            auto dphi = operators::gradient(shape_functions.shape<a>(), g);
-            if constexpr (a == 0 or a == 2) {
-                // push the gradient forward to the physical space with the jacobian
-                return _element.jacobian() * dphi;
-            }
-            if constexpr (a == 1 or a == 3) {
-                // push the gradient forward to the physical space with the jacobian
-                return _element.jacobian() * dphi * length();
-            }
-        }
 
-        // get the second derivative of the a-th shape function as a function of coordinates x
-        template <int a>
-        requires(a >= 0 && a < n_nodes)
-        constexpr auto second_derivative() const
-        {
             // the intrinsic second derivative of the a-th shape function on the parametric space
-            auto dphi = shape_functions.dshape2<a>();
+            auto dphi = operators::gradient(shape_functions.dshape1<a>(), g);
             if constexpr (a == 0 or a == 2) {
                 // get the second derivative with respect to physical reference system
-                return dphi / (length() * length());
+                return _element.jacobian() * dphi / length();
             }
             if constexpr (a == 1 or a == 3) {
                 // get the second derivative with respect to physical reference system
-                return dphi / length();
+                return _element.jacobian() * dphi;
             }
         }
 
