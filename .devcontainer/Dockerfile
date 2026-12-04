@@ -87,5 +87,6 @@ WORKDIR ${homedir}
 RUN touch ~/.sudo_as_admin_successful
 # configure git
 RUN git config --global pull.ff only
+RUN git config --global core.autocrlf input
 
 # end of file
