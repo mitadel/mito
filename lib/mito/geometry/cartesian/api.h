@@ -34,6 +34,9 @@ namespace mito::geometry {
 
         // the basis for vector fields (e_0)
         static constexpr auto e_x = basis<coordinates_t>::template e<0>();
+
+        // the basis for tensor fields (e_00)
+        static constexpr auto e_xx = basis<coordinates_t>::template e<0, 0>();
     };
 
     // cartesian geometry in 2D Euclidean space
@@ -63,6 +66,18 @@ namespace mito::geometry {
 
         // the basis for vector fields (e_1)
         static constexpr auto e_y = basis<coordinates_t>::template e<1>();
+
+        // the basis for tensor fields (e_00)
+        static constexpr auto e_xx = basis<coordinates_t>::template e<0, 0>();
+
+        // the basis for tensor fields (e_01)
+        static constexpr auto e_xy = basis<coordinates_t>::template e<0, 1>();
+
+        // the basis for tensor fields (e_10)
+        static constexpr auto e_yx = basis<coordinates_t>::template e<1, 0>();
+
+        // the basis for tensor fields (e_11)
+        static constexpr auto e_yy = basis<coordinates_t>::template e<1, 1>();
     };
 
     // cartesian geometry in 3D Euclidean space
@@ -98,6 +113,33 @@ namespace mito::geometry {
 
         // the basis for vector fields (e_2)
         static constexpr auto e_z = basis<coordinates_t>::template e<2>();
+
+        // the basis for tensor fields (e_00)
+        static constexpr auto e_xx = basis<coordinates_t>::template e<0, 0>();
+
+        // the basis for tensor fields (e_01)
+        static constexpr auto e_xy = basis<coordinates_t>::template e<0, 1>();
+
+        // the basis for tensor fields (e_02)
+        static constexpr auto e_xz = basis<coordinates_t>::template e<0, 2>();
+
+        // the basis for tensor fields (e_10)
+        static constexpr auto e_yx = basis<coordinates_t>::template e<1, 0>();
+
+        // the basis for tensor fields (e_11)
+        static constexpr auto e_yy = basis<coordinates_t>::template e<1, 1>();
+
+        // the basis for tensor fields (e_12)
+        static constexpr auto e_yz = basis<coordinates_t>::template e<1, 2>();
+
+        // the basis for tensor fields (e_20)
+        static constexpr auto e_zx = basis<coordinates_t>::template e<2, 0>();
+
+        // the basis for tensor fields (e_21)
+        static constexpr auto e_zy = basis<coordinates_t>::template e<2, 1>();
+
+        // the basis for tensor fields (e_22)
+        static constexpr auto e_zz = basis<coordinates_t>::template e<2, 2>();
     };
 }
 

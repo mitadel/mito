@@ -21,6 +21,15 @@ namespace mito::geometry {
         {
             return functions::constant<cartesian_coordinates_t<D>>(tensor::e<I, D>);
         }
+
+        // the coordinate basis for tensor fields
+        template <int I, int J>
+        requires(I >= 0 && I < D && J >= 0 && J < D)
+        static constexpr auto e()
+        {
+            return functions::constant<cartesian_coordinates_t<D>>(
+                tensor::unit<tensor::matrix_t<D, D>, I, J>);
+        }
     };
 }
 
