@@ -5,6 +5,9 @@
         "dockerfile": "Dockerfile"
     },
     "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "containerEnv": {
+        "TZ": "${localEnv:TZ}"
+    },
     "customizations": {
         "vscode": {
             "extensions": [

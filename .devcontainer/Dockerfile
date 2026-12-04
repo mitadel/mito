@@ -51,7 +51,7 @@ RUN apt install -y libgtest-dev
 RUN apt install -y libbenchmark-dev
 RUN apt install -y libopenmpi-dev
 RUN apt install -y libmetis-dev
-RUN apt install -y libvtk9-dev
+RUN apt install -y --no-install-recommends libvtk9-dev
 RUN apt install -y petsc-dev
 RUN apt install -y valgrind
 RUN apt install -y libpython3-dev
