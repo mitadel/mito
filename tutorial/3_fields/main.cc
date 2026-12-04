@@ -13,8 +13,17 @@ using namespace mito::fields;
 using namespace mito::operators;
 using namespace mito::tensor;
 
-// the type of coordinates
-using coordinates_t = geometry::cartesian<2>::coordinates_t;
+
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+
+// the {x} and {y} functions in 2D cartesian coordinates
+constexpr auto x = coordinate_system_t::x;
+constexpr auto y = coordinate_system_t::y;
+
+// the {e_x} and {e_y} basis vectors in 2D
+constexpr auto e_x = coordinate_system_t::e_x;
+constexpr auto e_y = coordinate_system_t::e_y;
 
 
 int
@@ -26,23 +35,11 @@ main()
     // report
     channel << "a mito application" << journal::endl;
 
-    // function sin
-    auto sin = functions::sin;
-
-    // function cos
-    auto cos = functions::cos;
-
-    // the {x} function in 2D cartesian coordinates
-    auto x_0 = geometry::cartesian<2>::x;
-
-    // the {y} function in 2D cartesian coordinates
-    auto x_1 = geometry::cartesian<2>::y;
-
     // a vector field
-    auto f = sin(x_0 * x_1) * e_0<2> + cos(x_0 * x_1) * e_1<2>;
+    auto f = functions::sin(x * y) * e_x + functions::cos(x * y) * e_y;
 
     // a point in space
-    auto x = geometry::cartesian<2>::coordinates({ 1.0, -0.5 });
+    auto x = coordinate_system_t::coordinates({ 1.0, -0.5 });
 
     // the divergence of the gradient transposed of {f}
     auto div_grad_T = divergence(transpose(gradient(f)));
