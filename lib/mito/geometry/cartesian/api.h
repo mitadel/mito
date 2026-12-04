@@ -21,20 +21,19 @@ namespace mito::geometry {
         using coordinates_t = cartesian_coordinates_t<1>;
 
         // the Euclidean metric tensor field
-        static constexpr auto euclidean_metric =
-            geometry::euclidean_metric<cartesian_coordinates_t<1>>::field();
+        static constexpr auto euclidean_metric = geometry::euclidean_metric<coordinates_t>::field();
 
         // factory for cartesian coordinates
         static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[1])
         {
-            return geometry::coordinates<cartesian_coordinates_t<1>>(std::move(coord));
+            return geometry::coordinates<coordinates_t>(std::move(coord));
         }
 
         // the function extracting the 0-th coordinate from a cartesian coordinate set
-        static constexpr auto x = functions::component<cartesian_coordinates_t<1>, 0>;
+        static constexpr auto x = functions::component<coordinates_t, 0>;
 
         // the basis for vector fields (e_0)
-        static constexpr auto e_x = basis<cartesian_coordinates_t<1>>::template e<0>();
+        static constexpr auto e_x = basis<coordinates_t>::template e<0>();
     };
 
     // cartesian geometry in 2D Euclidean space
@@ -45,26 +44,25 @@ namespace mito::geometry {
         using coordinates_t = cartesian_coordinates_t<2>;
 
         // the Euclidean metric tensor field
-        static constexpr auto euclidean_metric =
-            geometry::euclidean_metric<cartesian_coordinates_t<2>>::field();
+        static constexpr auto euclidean_metric = geometry::euclidean_metric<coordinates_t>::field();
 
         // factory for cartesian coordinates
         static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[2])
         {
-            return geometry::coordinates<cartesian_coordinates_t<2>>(std::move(coord));
+            return geometry::coordinates<coordinates_t>(std::move(coord));
         }
 
         // the function extracting the 0-th coordinate from a cartesian coordinate set
-        static constexpr auto x = functions::component<cartesian_coordinates_t<2>, 0>;
+        static constexpr auto x = functions::component<coordinates_t, 0>;
 
         // the function extracting the 1-st coordinate from a cartesian coordinate set
-        static constexpr auto y = functions::component<cartesian_coordinates_t<2>, 1>;
+        static constexpr auto y = functions::component<coordinates_t, 1>;
 
         // the basis for vector fields (e_0)
-        static constexpr auto e_x = basis<cartesian_coordinates_t<2>>::template e<0>();
+        static constexpr auto e_x = basis<coordinates_t>::template e<0>();
 
         // the basis for vector fields (e_1)
-        static constexpr auto e_y = basis<cartesian_coordinates_t<2>>::template e<1>();
+        static constexpr auto e_y = basis<coordinates_t>::template e<1>();
     };
 
     // cartesian geometry in 3D Euclidean space
@@ -75,32 +73,31 @@ namespace mito::geometry {
         using coordinates_t = cartesian_coordinates_t<3>;
 
         // the Euclidean metric tensor field
-        static constexpr auto euclidean_metric =
-            geometry::euclidean_metric<cartesian_coordinates_t<3>>::field();
+        static constexpr auto euclidean_metric = geometry::euclidean_metric<coordinates_t>::field();
 
         // factory for cartesian coordinates
         static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[3])
         {
-            return geometry::coordinates<cartesian_coordinates_t<3>>(std::move(coord));
+            return geometry::coordinates<coordinates_t>(std::move(coord));
         }
 
         // the function extracting the 0-th coordinate from a cartesian coordinate set
-        static constexpr auto x = functions::component<cartesian_coordinates_t<3>, 0>;
+        static constexpr auto x = functions::component<coordinates_t, 0>;
 
         // the function extracting the 1-st coordinate from a cartesian coordinate set
-        static constexpr auto y = functions::component<cartesian_coordinates_t<3>, 1>;
+        static constexpr auto y = functions::component<coordinates_t, 1>;
 
         // the function extracting the 2-nd coordinate from a cartesian coordinate set
-        static constexpr auto z = functions::component<cartesian_coordinates_t<3>, 2>;
+        static constexpr auto z = functions::component<coordinates_t, 2>;
 
         // the basis for vector fields (e_0)
-        static constexpr auto e_x = basis<cartesian_coordinates_t<3>>::template e<0>();
+        static constexpr auto e_x = basis<coordinates_t>::template e<0>();
 
         // the basis for vector fields (e_1)
-        static constexpr auto e_y = basis<cartesian_coordinates_t<3>>::template e<1>();
+        static constexpr auto e_y = basis<coordinates_t>::template e<1>();
 
         // the basis for vector fields (e_2)
-        static constexpr auto e_z = basis<cartesian_coordinates_t<3>>::template e<2>();
+        static constexpr auto e_z = basis<coordinates_t>::template e<2>();
     };
 }
 
