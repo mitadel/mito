@@ -63,7 +63,10 @@ main()
     auto environment = linalg::petsc::environment();
 
     // make a channel
-    journal::info_t channel("tests.poisson_square");
+    journal::info_t channel("tutorial.poisson");
+
+    // report
+    channel << "a mito tutorial on poisson's pde" << journal::endl;
 
 
     // READ THE MESH AND ENDOW IT WITH A GEOMETRIC STRUCTURE

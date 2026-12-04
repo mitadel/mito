@@ -33,7 +33,7 @@ main()
     journal::info_t channel("tutorial.fields");
 
     // report
-    channel << "a mito application" << journal::endl;
+    channel << "a mito tutorial on fields" << journal::endl;
 
     // a vector field
     auto f = functions::sin(x * y) * e_x + functions::cos(x * y) * e_y;
