@@ -9,9 +9,7 @@
 
 // strip namespace
 using namespace mito;
-using namespace mito::fields;
 using namespace mito::operators;
-using namespace mito::tensor;
 
 
 // cartesian coordinate system in 2D
