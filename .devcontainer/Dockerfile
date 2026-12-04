@@ -37,6 +37,15 @@ RUN apt install -y vim
 RUN apt install -y sudo
 RUN apt install -y clang-format-21
 
+# install locales and set the default locale to en_US.UTF-8
+RUN apt install -y --no-install-recommends locales && \
+    locale-gen en_US.UTF-8 && \
+    update-locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 
+
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
+
 # install mito dependencies
 RUN apt install -y libgtest-dev
 RUN apt install -y libbenchmark-dev
