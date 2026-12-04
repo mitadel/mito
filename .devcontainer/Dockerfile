@@ -80,9 +80,13 @@ RUN git clone https://github.com/pyre/pyre \
     && rm -rf build
 
 # setup {user} user
+ARG uid=1000
+ARG gid=1000
 ENV USER=${user}
 ENV HOME=${homedir}
-RUN useradd -s /bin/bash --create-home --home-dir $HOME $USER \
+RUN if id ubuntu >/dev/null 2>&1; then userdel -r ubuntu; fi \
+    && groupadd --gid ${gid} ${user} \
+    && useradd -s /bin/bash --uid ${uid} --gid ${gid} --create-home --home-dir $HOME $USER \
     && usermod -aG sudo $USER \
     && chown -R $USER:$USER $HOME
 RUN echo "$USER:password" | chpasswd
