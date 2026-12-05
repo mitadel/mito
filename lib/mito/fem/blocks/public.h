@@ -20,6 +20,7 @@
 #include "api.h"
 
 // classes implementation
+#include "NodalLoadBlock.h"
 #include "ValueGradientBlock.h"
 #include "GradientGradientBlock.h"
 #include "ValueValueBlock.h"
@@ -33,5 +34,6 @@
 
 // the blocks algebra
 #include "algebra.h"
+
 
 // end of file

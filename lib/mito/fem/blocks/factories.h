@@ -9,6 +9,16 @@
 
 namespace mito::fem::blocks {
 
+
+    // nodal load vector block factory
+    template <
+        class elementT, fields::scalar_field_c forcefieldT, fields::scalar_field_c momentfieldT>
+    constexpr auto nodal_load(const forcefieldT & force, const momentfieldT & moment)
+    {
+        // return a nodal load vector block
+        return nodal_load_block<elementT>(force, moment);
+    }
+
     // advection matrix block factory
     template <class elementT, int doe, fields::vector_field_c velocityFieldT>
     constexpr auto advection(const velocityFieldT & velocity)
