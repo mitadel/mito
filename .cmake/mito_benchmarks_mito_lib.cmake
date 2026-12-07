@@ -33,6 +33,8 @@ if(WITH_PETSC)
     mito_benchmark_driver(benchmarks/mito.lib/pdes/poisson.cc)
     # advection-diffusion-reaction boundary value problem
     mito_benchmark_driver(benchmarks/mito.lib/pdes/advection_diffusion_reaction.cc)
+    # heat diffusion initial value problem
+    mito_benchmark_driver(benchmarks/mito.lib/pdes/heat_diffusion.cc)
 endif()
 
 # blocks composition
