@@ -46,6 +46,26 @@ namespace mito::io::vtk {
             return;
         }
 
+        auto write(std::size_t step, mito::real time) const -> void override
+        {
+            // create a new writer
+            auto writer = vtkSmartPointer<vtkXMLUnstructuredGridWriter>::New();
+            // set the name of the output file
+            writer->SetFileName((this->_filename + "_" + std::to_string(step) + ".vtu").data());
+
+            // sign the grid up for writing
+#if VTK_MAJOR_VERSION <= 8
+            writer->SetInput(_grid);
+#else
+            writer->SetInputData(_grid);
+#endif
+            // write the grid to file
+            writer->Write();
+
+            // all done
+            return;
+        }
+
         // accessor for the grid
         auto grid() -> vtk_grid_type & { return _grid; }
 

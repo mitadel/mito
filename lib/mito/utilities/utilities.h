@@ -20,6 +20,13 @@ namespace mito::utilities {
         }
     };
 
+    // utility to pad an int with leading zeros to a given width
+    inline auto pad_with_zeros(int number, int width) -> std::string
+    {
+        // convert the number to a string
+        return std::format("{:0{}}", number, width);
+    }
+
     // struct to check if all types in a parameter pack are distinct
     template <typename... Ts>
     struct all_distinct : std::true_type {};
