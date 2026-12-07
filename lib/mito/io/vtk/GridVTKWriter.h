@@ -23,7 +23,11 @@ namespace mito::io::vtk {
       protected:
         // constructor
         // (protected so this class cannot be instantiated unless by the derived classes)
-        GridVTKWriter(std::string filename) : Writer(filename), _grid(vtk_grid_type::New()) {}
+        GridVTKWriter(std::string filename, int step_number_width = 5) :
+            Writer(filename),
+            _grid(vtk_grid_type::New()),
+            _step_number_width(step_number_width)
+        {}
 
       public:
         auto write() const -> void override
@@ -51,7 +55,9 @@ namespace mito::io::vtk {
             // create a new writer
             auto writer = vtkSmartPointer<vtkXMLUnstructuredGridWriter>::New();
             // set the name of the output file
-            writer->SetFileName((this->_filename + "_" + std::to_string(step) + ".vtu").data());
+            writer->SetFileName(
+                (this->_filename + utilities::pad_with_zeros(step, _step_number_width) + ".vtu")
+                    .data());
 
             // sign the grid up for writing
 #if VTK_MAJOR_VERSION <= 8
@@ -72,6 +78,8 @@ namespace mito::io::vtk {
       protected:
         // the grid
         vtk_grid_type _grid;
+        // the number of digits to use for the step number in the output file name
+        const int _step_number_width;
     };
 
 }    // namespace mito::io::vtk
