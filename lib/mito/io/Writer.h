@@ -20,7 +20,7 @@ namespace mito::io {
         virtual auto write() const -> void = 0;
 
         // the {write} method
-        virtual auto write(std::size_t step, mito::real time) const -> void = 0;
+        virtual auto write(std::size_t step) const -> void = 0;
 
       protected:
         // the name of the output file to be written

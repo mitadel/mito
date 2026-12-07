@@ -152,10 +152,10 @@ namespace mito::io::vtk {
         }
 
         // write the grid with the attached fields
-        auto write(std::size_t step, mito::real time) const -> void
+        auto write(std::size_t step) const -> void
         {
             // delegate to the grid
-            return _grid_writer.write(step, time);
+            return _grid_writer.write(step);
         }
 
       protected:

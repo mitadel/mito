@@ -50,7 +50,7 @@ namespace mito::io::vtk {
             return;
         }
 
-        auto write(std::size_t step, mito::real time) const -> void override
+        auto write(std::size_t step) const -> void override
         {
             // create a new writer
             auto writer = vtkSmartPointer<vtkXMLUnstructuredGridWriter>::New();

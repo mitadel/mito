@@ -4,6 +4,7 @@
 //
 
 #include <mito.h>
+#include <filesystem>
 
 
 // cartesian coordinates in 2D
@@ -167,9 +168,23 @@ main()
     auto time_stepper = mito::timesteppers::sdirk3s3o<linalg_backend_t, stage_solver_t>(
         problem, solver, initial_condition_vector, dt);
 
+    // create output directory
+    std::filesystem::create_directory("output");
+
+    // create the writer
+    // write mesh to vtk file
+    auto writer_solution =
+        mito::io::vtk::field_writer("output/heat_diffusion", function_space, coord_system);
+
     // march to the final time
     for (std::size_t i = 0; i < parameters.n_steps; ++i) {
         time_stepper.march();
+
+        writer_solution.record(
+            problem.transform_vector_to_field<linalg_backend_t>(time_stepper.solution())
+                .nodal_values(),
+            "solution");
+        writer_solution.write(i);
     }
 }
 
