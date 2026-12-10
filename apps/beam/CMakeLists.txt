@@ -8,7 +8,7 @@ project(template)
 find_package(mito)
 
 # schedule main file for compilation
-add_executable(main "main.cc")
+add_executable(main "Euler_Bernouli_beam.cc")
 
 # additional compilation flags
 set(CMAKE_CXX_FLAGS "-fdiagnostics-color=always -Wall -Wextra -pedantic -Werror -Wno-psabi")
