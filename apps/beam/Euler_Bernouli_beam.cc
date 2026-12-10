@@ -7,7 +7,7 @@
 #include <iostream>
 #include <mito.h>
 // Hermith shape functions
-#include "../../lib/mito/fem/elements/beam1/public.h"
+#include "../../lib/mito/fem/elements/euler_bernouli_beam/public.h"
 
 
 // cartesian coordinates in 3D
