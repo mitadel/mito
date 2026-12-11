@@ -9,6 +9,17 @@
 
 namespace mito::fem::blocks {
 
+    // nodal load block
+    template <
+        class elementT, fields::scalar_field_c forcefieldT, fields::scalar_field_c momentfieldT>
+    class NodalLoadBlock;
+
+    // timoshenko stiffness block
+    template <
+        class elementT, class quadratureRuleT, fields::scalar_field_c bendingfieldT,
+        fields::scalar_field_c shearfieldT>
+    class TimoshenkoStiffnessBlock;
+
     // value grad block
     template <class elementT, class quadratureRuleT, fields::vector_field_c coefficientFieldT>
     class ValueGradientBlock;
