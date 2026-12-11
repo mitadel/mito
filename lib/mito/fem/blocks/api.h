@@ -14,6 +14,13 @@ namespace mito::fem::blocks {
         class elementT, fields::scalar_field_c forcefieldT, fields::scalar_field_c momentfieldT>
     constexpr auto nodal_load(const forcefieldT & force, const momentfieldT & moment);
 
+    // timoshenko stiffness matrix factory
+    template <
+        class elementT, int doe = 2 * elementT::degree, fields::scalar_field_c bendingFieldT,
+        fields::scalar_field_c shearFieldT>
+    constexpr auto timoshenko_stiffness(
+        const bendingFieldT & bendingfield, const shearFieldT & shearField);
+
     // advection matrix block factory
     template <
         class elementT, int doe = 2 * elementT::degree - 1, fields::vector_field_c velocityFieldT>

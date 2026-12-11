@@ -7,7 +7,7 @@
 #include <iostream>
 #include <mito.h>
 // Hermith shape functions
-#include "../../lib/mito/fem/elements/beam1/public.h"
+#include "../../lib/mito/fem/elements/timoshenko_beam/public.h"
 
 
 // cartesian coordinates in 3D
@@ -17,10 +17,10 @@ using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
 // simplicial cells in 2D
 using cell_t = mito::geometry::segment_t<3>;
-// third degree finite elements shape function
-constexpr int degree = 3;
+// first degree finite elements shape function
+constexpr int degree = 1;
 // assemble the finite element type
-using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+using finite_element_t = mito::fem::timoshenko_finite_element_family<3>;
 
 // linear system of equations with petsc backend
 using linear_system_t = mito::linalg::petsc::linear_system_t;
@@ -36,7 +36,7 @@ constexpr auto z = mito::geometry::cartesian<3>::z;
 
 
 // MiTo's existing linear shape-function class
-using shape_t = mito::fem::ShapeSegmentHermite;
+using shape_t = mito::fem::ShapeSegmentP1;
 
 // Type of reference coordinates
 using coord_t = shape_t::reference_element_type::parametric_coordinates_type;
@@ -103,11 +103,16 @@ main()
 
     // EI declaration with value 1
     auto EI_value = 1.0;
-    // EI tensor
-    auto EI = EI_value * mito::functions::identity<coordinates_t, 3>();
+    // EI scalar field
+    auto EI = mito::functions::constant<coordinates_t>(EI_value);
 
-    // Stiffness matrix LHS
-    auto K = mito::fem::blocks::stiffness<finite_element_t, 2>(EI);
+    // kGA declaration with value 1
+    auto kGA_value = 10000.0;
+    // kGA scalar field
+    auto kGA = mito::functions::constant<coordinates_t>(kGA_value);
+
+    // Stiffness matrix LHS exatness 1 due to reduced integration
+    auto K = mito::fem::blocks::timoshenko_stiffness<finite_element_t, 1>(EI, kGA);
 
 
     // Total length
@@ -122,18 +127,11 @@ main()
     auto P = 100.0;
     auto M = 1000.0;
 
-    // distributed load
-    auto q = mito::functions::constant<coordinates_t>(100.0);
-    // distributed moment
-    auto mom = 100.0 * mito::functions::sin(std::numbers::pi * x);
-
 
     // Force function
-    auto f = mito::functions::function([P, L, mom](const coordinates_t & x) {
-        if (x[0] == 0.0) {
-            return -mom(x);
-        } else if (x[0] == L) {
-            return P + mom(x);
+    auto f = mito::functions::function([P, L](const coordinates_t & x) {
+        if (x[0] == L) {
+            return P;
         } else {
             return 0.0;
         }
@@ -151,15 +149,8 @@ main()
 
 
     //  Nodal force vector in FEM RHS
-    auto F_nodal = mito::fem::blocks::nodal_load<finite_element_t>(f, m);
+    auto F = mito::fem::blocks::nodal_load<finite_element_t>(f, m);
 
-    // distrbuted force and moment
-    auto dist = q - mito::functions::derivative<0>(mom);
-    // Distributed force vector in FEM RHS
-    auto F_distributed = mito::fem::blocks::source<finite_element_t, 2>(dist);
-
-    // Total Force in FEM RHS
-    auto F = F_nodal + F_distributed;
 
     // create the weak form and populate it with the blocks
     auto weakform = mito::fem::weakform(K, F);

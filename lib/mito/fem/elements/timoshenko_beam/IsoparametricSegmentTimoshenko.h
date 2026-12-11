@@ -8,8 +8,9 @@
 
 
 // DESIGN NOTES
-// Class {IsoparametricSegmentP1} represents a 1-simplex (segment) embedded in a D-dimensional
-// physical space, equipped with linear shape functions defined in the parametric space.
+// Class {IsoparametricSegmentTimoshenko} represents a 1-simplex (segment) embedded in a
+// D-dimensional physical space, equipped with linear shape functions defined in the parametric
+// space.
 
 
 namespace mito::fem {
@@ -103,10 +104,10 @@ namespace mito::fem {
         // get the mesh cell
         constexpr auto cell() const noexcept -> mesh_cell_type { return _element.cell(); }
 
-        // get the shape function associated with local node {a} for deflection
+        // get the shape function associated with local node {a}
         template <int a>
         requires(a >= 0 && a < n_nodes)
-        constexpr auto shape_deflection() const
+        constexpr auto shape() const
         {
             if constexpr (a == 0) {
                 // return the shape functions
@@ -120,29 +121,12 @@ namespace mito::fem {
             }
         }
 
-        // get the shape function associated with local node {a} for rotation of the cross section
-        template <int a>
-        requires(a >= 0 && a < n_nodes)
-        constexpr auto shape_rotation() const
-        {
-            if constexpr (a == 1) {
-                // return the shape functions
-                return shape_functions.shape<0>();
-            } else if constexpr (a == 3) {
-                // return the shape functions
-                return shape_functions.shape<1>();
-            } else {
-                // return zero
-                return mito::functions::zero<parametric_coordinates_type>;
-            }
-        }
-
 
         // get the gradient of the derivative of the a-th shape function as a function of
-        // coordinates x for deflection
+        // coordinates x
         template <int a>
         requires(a >= 0 && a < n_nodes)
-        constexpr auto gradient_deflection() const
+        constexpr auto gradient() const
         {
             // the pullback of the ambient metric along the element parametrization
             auto g =
@@ -164,30 +148,58 @@ namespace mito::fem {
             }
         }
 
-        // get the gradient of the derivative of the a-th shape function as a function of
-        // coordinates x for rotation
+        // get the tangent vector of the element
+        constexpr auto tangent() const
+        {
+            // unit tensor
+            auto e1 = mito::tensor::e_0<1>;
+            // Jacobian vector
+            auto J = _element.jacobian()(parametric_coordinates_type{ 0.0 });
+            // normalized Jacobian being tangent vector
+            return (J / mito::tensor::norm(J)) * e1;
+        }
+
+
+        // get the bending matrix as a function of
+        // coordinates x
         template <int a>
         requires(a >= 0 && a < n_nodes)
-        constexpr auto gradient_rotation() const
+        constexpr auto bending() const
         {
-            // the pullback of the ambient metric along the element parametrization
-            auto g =
-                geometry::pullback_metric<ambient_metric_type>::field(_element.parametrization());
-            if constexpr (a == 1) {
-                // the intrinsic gradient of the a-th shape function on the parametric space
-                auto dphi = operators::gradient(shape_functions.shape<0>(), g);
-                // push the gradient forward to the physical space with the jacobian
-                return _element.jacobian() * dphi;
-            } else if constexpr (a == 3) {
-                // the intrinsic gradient of the a-th shape function on the parametric space
-                auto dphi = operators::gradient(shape_functions.shape<1>(), g);
-                // push the gradient forward to the physical space with the jacobian
-                return _element.jacobian() * dphi;
-            } else {
+
+            if constexpr (a == 0 or a == 2) {
                 // return zero function
-                return mito::functions::constant<parametric_coordinates_type>(
-                    mito::tensor::vector_t<dim>{});
+                return mito::functions::zero<parametric_coordinates_type>;
+
+            } else {
+                // return gradient of the N1 or N2
+                return gradient<a - 1>() * tangent();
             }
+        }
+
+
+        // get the shear matrix as a function of
+        // coordinates x
+        template <int a>
+        requires(a >= 0 && a < n_nodes)
+        constexpr auto shear() const
+        {
+            if constexpr (a == 0 or a == 2) {
+                return gradient<a>() * tangent();
+
+            } else {
+                // return negative N1 and N2
+                return -shape<a - 1>();
+            }
+        }
+
+        // element Length
+        constexpr auto length() const
+        {
+            // zero referencce coordinate
+            auto constexpr o = parametric_coordinates_type{ 0.0 };
+            auto J = _element.jacobian();
+            return mito::tensor::norm(J(o));
         }
 
 

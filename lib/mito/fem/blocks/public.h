@@ -21,6 +21,7 @@
 
 // classes implementation
 #include "NodalLoadBlock.h"
+#include "TimoshenkoStiffnessBlock.h"
 #include "ValueGradientBlock.h"
 #include "GradientGradientBlock.h"
 #include "ValueValueBlock.h"
