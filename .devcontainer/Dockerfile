@@ -35,14 +35,23 @@ RUN apt install -y bash-completion
 RUN apt install -y make
 RUN apt install -y vim
 RUN apt install -y sudo
-RUN apt install -y clang-format-19
+RUN apt install -y clang-format-21
+
+# install locales and set the default locale to en_US.UTF-8
+RUN apt install -y --no-install-recommends locales && \
+    locale-gen en_US.UTF-8 && \
+    update-locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 
+
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
 
 # install mito dependencies
 RUN apt install -y libgtest-dev
 RUN apt install -y libbenchmark-dev
 RUN apt install -y libopenmpi-dev
 RUN apt install -y libmetis-dev
-RUN apt install -y libvtk9-dev
+RUN apt install -y --no-install-recommends libvtk9-dev
 RUN apt install -y petsc-dev
 RUN apt install -y valgrind
 RUN apt install -y libpython3-dev
@@ -52,10 +61,10 @@ RUN apt install -y python3-pytest
 RUN apt install -y pybind11-dev
 RUN apt install -y python3-numpy
 
-# install gcc-14 and g++-14
-RUN apt install -y gcc-14 g++-14
-RUN update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 100
-RUN update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 100
+# install gcc-15 and g++-15
+RUN apt install -y gcc-15 g++-15
+RUN update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-15 100
+RUN update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-15 100
 
 # install pyre
 WORKDIR ${homedir}
@@ -71,9 +80,13 @@ RUN git clone https://github.com/pyre/pyre \
     && rm -rf build
 
 # setup {user} user
+ARG uid=1000
+ARG gid=1000
 ENV USER=${user}
 ENV HOME=${homedir}
-RUN useradd -s /bin/bash --create-home --home-dir $HOME $USER \
+RUN if id ubuntu >/dev/null 2>&1; then userdel -r ubuntu; fi \
+    && groupadd --gid ${gid} ${user} \
+    && useradd -s /bin/bash --uid ${uid} --gid ${gid} --create-home --home-dir $HOME $USER \
     && usermod -aG sudo $USER \
     && chown -R $USER:$USER $HOME
 RUN echo "$USER:password" | chpasswd
@@ -87,5 +100,6 @@ WORKDIR ${homedir}
 RUN touch ~/.sudo_as_admin_successful
 # configure git
 RUN git config --global pull.ff only
+RUN git config --global core.autocrlf input
 
 # end of file

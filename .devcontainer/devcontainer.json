@@ -4,9 +4,10 @@
     "build": {
         "dockerfile": "Dockerfile"
     },
-    "mounts": [
-        "source=${localWorkspaceFolder},target=/home/user/mito,type=bind"
-    ],
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "containerEnv": {
+        "TZ": "${localEnv:TZ}"
+    },
     "customizations": {
         "vscode": {
             "extensions": [
