@@ -1,6 +1,147 @@
 # MiTo
 
-MiTo is a library for solving PDEs with the finite element method on simplicial meshes. This glossary covers the language used for running those solves in parallel.
+MiTo is a library for solving PDEs with the finite element method on simplicial meshes. This glossary covers the language of its topology, geometry and meshes, and of running those solves in parallel.
+
+## Topology
+
+**Vertex**:
+A topological entity of order 0, with an identity and connectivity but no position. Unlike other simplices, a vertex is unoriented.
+
+**Simplex**:
+An oriented segment, triangle or tetrahedron, defined by its connectivity alone.
+_Avoid_: Oriented simplex (except to contrast with a footprint)
+
+**Footprint**:
+The unoriented simplex shared by a simplex and its flip.
+_Avoid_: Unoriented simplex
+
+**Orientation**:
+The sign, +1 or -1, of a simplex relative to its footprint.
+
+**Composition**:
+The ordered N+1 oriented simplices of order N-1 that make up a simplex of order N.
+
+**Flip**:
+The simplex with the same footprint and the opposite orientation.
+
+**Diagonal flip**:
+The replacement of two triangles that share an edge with the two triangles that share the opposite diagonal.
+_Avoid_: Flip, edge flip
+
+**Order**:
+The number N for a simplex or cell with N+1 vertices: 1 for a segment, 2 for a triangle, 3 for a tetrahedron.
+_Avoid_: Dimension, degree
+
+## Geometry
+
+**Point**:
+A fixed location in physical space. A point has an identity but no coordinates of its own: every coordinate map that includes a point agrees on its location.
+_Avoid_: Position
+
+**Node**:
+A vertex bound to a point: a geometric simplex of order 0. A node can exist outside a mesh.
+_Avoid_: Mesh node (as a separate concept), discretization node
+
+**Geometric simplex**:
+A simplex whose vertices are bound to points through nodes. It can exist outside a mesh.
+
+**Dimension**:
+The number of coordinates of physical space. A triangle in 3D space has order 2 and dimension 3.
+
+**Coordinate system**:
+A way of describing locations in space by numbers, such as Cartesian, polar or spherical, together with its coordinate functions and basis.
+_Avoid_: Coordinate type, geometry
+
+**Coordinate map**:
+The assignment of coordinates, in one coordinate system, to a set of points. Converting a coordinate map to another coordinate system changes the coordinates, not the points.
+_Avoid_: Coordinate system, placement, chart
+
+**Metric space**:
+Physical space together with a metric, such as the Euclidean metric. A coordinate system determines how the metric's components are written, but the metric does not depend on it.
+
+**Metric volume form**:
+The volume form that a metric space induces. It gives the measure of a simplex of any order.
+
+**Measure**:
+The size of a geometric simplex, whatever its order: length for a segment, area for a triangle, volume for a tetrahedron.
+_Avoid_: Volume (except for order 3), size
+
+**Reference simplex**:
+The fixed simplex in parametric space from which geometric simplices of the same order are mapped.
+
+**Director**:
+A vector from the first node of a geometric simplex to one of its other nodes. A geometric simplex of order N has N directors.
+
+## Meshes
+
+**Mesh**:
+A collection of cells of the same shape. A mesh need not be conforming.
+_Avoid_: Grid
+
+**Conforming mesh**:
+A mesh in which neighbouring cells share the same nodes along their common subcell. Finite element solves require one.
+
+**Cell**:
+A geometric simplex in its role as one of the pieces of a mesh.
+_Avoid_: Element, mesh element
+
+**Subcell**:
+A lower-order piece of a cell. In purely topological contexts, a subsimplex.
+
+**Facet**:
+A subcell of order one less than its cell: an edge of a triangle, or a face of a tetrahedron.
+
+**Face**:
+A subcell of order 2.
+_Avoid_: Using "face" for a facet of any order
+
+**Edge**:
+A subcell of order 1. "Segment" names the shape; "edge" names its role in a cell.
+
+**Boundary**:
+The facets of a given mesh's cells that do not also appear in that mesh with the opposite orientation. The boundary of a partition includes its cuts with other partitions.
+
+**Filter**:
+The mesh of the oriented subcells of order I of a mesh's cells. A subcell appears once for each time it occurs in a composition, with the orientation it has there, so repetitions are expected.
+_Avoid_: Skeleton, wireframe
+
+**Duplicate**:
+A cell with the same footprint as another cell of the same mesh.
+_Avoid_: Topological duplicate
+
+**Oriented duplicate**:
+A duplicate that also has the same orientation.
+_Avoid_: Geometrical duplicate
+
+**Refinement**:
+The replacement of every cell of a mesh by its subdivision. Refinement keeps a conforming mesh conforming.
+
+**Subdivision**:
+The uniform split of one cell of order N into 2^N cells, using the midpoints of its edges.
+
+**Tetra**:
+The algorithm that refines a mesh of simplices by uniform subdivision, one or more times.
+
+**Physical boundary**:
+The boundary of the full, unpartitioned mesh, where boundary conditions apply.
+
+## Discretization
+
+**Manifold element**:
+A cell equipped with a parametrization in physical space.
+_Avoid_: Element
+
+**Finite element**:
+A manifold element equipped with shape functions and discretization nodes.
+_Avoid_: Element
+
+**Degree**:
+The polynomial degree of a finite element's shape functions.
+_Avoid_: Order
+
+**Discretization node**:
+A node of a finite element, which carries the unknowns of the solve. It need not coincide with a node of the mesh: second-degree triangles also have one on each edge.
+_Avoid_: Node
 
 ## Parallel execution
 
@@ -21,11 +162,11 @@ A discretization node touched by cells from more than one partition.
 _Avoid_: Interface node, halo node, boundary node (that term is reserved for the physical boundary)
 
 **Owner**:
-The single task responsible for a node's equation: the lowest-numbered task whose partition touches the node.
+The single task responsible for a discretization node's equation: the lowest-numbered task whose partition touches that node.
 _Avoid_: Master, home rank
 
 **Owned node**:
-A node whose owner is the current task. Every node is owned by exactly one task.
+A discretization node whose owner is the current task. Every discretization node is owned by exactly one task.
 
 **Global ID**:
 An identifier for a mesh vertex or discretization node that is the same on every task and does not depend on memory addresses.
