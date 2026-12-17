@@ -21,33 +21,26 @@ ENV OMPI_ALLOW_RUN_AS_ROOT=1
 ENV OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
 ENV OMPI_MCA_rmaps_base_oversubscribe=1
 
-# update, upgrade and install everything in one layer, so that the
-# package index is never older than the packages it points to
+# get the latest
 RUN apt-get update && \
     apt-get dist-upgrade -y && \
+    rm -rf /var/lib/apt/lists/*
+
+# install multipurpose packages
+RUN apt-get update && \
     apt-get install -y \
-    bash-completion \
-    clang-format-21 \
-    cmake-curses-gui \
-    g++-15 \
-    gcc-15 \
-    git \
-    libbenchmark-dev \
-    libgtest-dev \
-    libmetis-dev \
-    libopenmpi-dev \
-    libpython3-dev \
-    make \
-    petsc-dev \
-    pybind11-dev \
-    python3-numpy \
-    python3-pytest \
-    sudo \
-    valgrind \
-    vim && \
-    apt-get install -y --no-install-recommends \
-    libvtk9-dev \
-    locales && \
+        bash-completion \
+        clang-format-21 \
+        cmake-curses-gui \
+        git \
+        make \
+        sudo \
+        vim && \
+    rm -rf /var/lib/apt/lists/*
+
+# install locales and set the default locale to en_US.UTF-8
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends locales && \
     locale-gen en_US.UTF-8 && \
     update-locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 && \
     rm -rf /var/lib/apt/lists/*
@@ -56,6 +49,33 @@ ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en
 ENV LC_ALL=en_US.UTF-8
 
+# install mito dependencies
+RUN apt-get update && \
+    apt-get install -y \
+        libbenchmark-dev \
+        libgtest-dev \
+        libmetis-dev \
+        libopenmpi-dev \
+        libpython3-dev \
+        petsc-dev \
+        python3-pytest \
+        valgrind && \
+    apt-get install -y --no-install-recommends libvtk9-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+# install pyre dependencies
+RUN apt-get update && \
+    apt-get install -y \
+        pybind11-dev \
+        python3-numpy && \
+    rm -rf /var/lib/apt/lists/*
+
+# install gcc-15 and g++-15
+RUN apt-get update && \
+    apt-get install -y \
+        g++-15 \
+        gcc-15 && \
+    rm -rf /var/lib/apt/lists/*
 RUN update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-15 100
 RUN update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-15 100
 
