@@ -153,9 +153,9 @@ _Avoid_: Rank, process, worker
 The subset of a mesh's cells assigned to a single task by the mesh partitioner. Partitions do not overlap: every cell belongs to exactly one partition, and each task holds exactly one partition.
 _Avoid_: Subdomain, local mesh, chunk
 
-**Ghost cell**:
-A cell outside a task's partition that touches one of the task's owned nodes. The task assembles over ghost cells so that each of its owned rows is complete.
-_Avoid_: Halo cell, overlap cell
+**Remote contribution**:
+A matrix or vector entry that a task assembles into the row of a discretization node owned by another task. The task sends it to that owner, which adds it to its row.
+_Avoid_: Off-process entry, ghost contribution
 
 **Shared node**:
 A discretization node touched by cells from more than one partition.
