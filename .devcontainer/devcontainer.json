@@ -21,5 +21,9 @@
             ]
         }
     },
-    "remoteUser": "user"
+    "remoteUser": "user",
+    "features": {
+        "ghcr.io/devcontainers/features/node:2.1.2": {},
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+    }
 }
