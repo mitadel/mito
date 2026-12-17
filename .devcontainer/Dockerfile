@@ -3,7 +3,7 @@ ARG user=user
 ARG homedir=/home/${user}
 ARG nprocs=4
 
-FROM ubuntu:latest
+FROM ubuntu:26.04
 
 # to avoid user interaction with tzdata asking for timezone
 ARG DEBIAN_FRONTEND=noninteractive
@@ -21,48 +21,41 @@ ENV OMPI_ALLOW_RUN_AS_ROOT=1
 ENV OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
 ENV OMPI_MCA_rmaps_base_oversubscribe=1
 
-# get the latest
-RUN apt dist-upgrade -y
-
-# update the package repository
-RUN apt update -y
-
-# install multipurpose packages
-RUN apt install -y cmake-curses-gui
-RUN apt install -y git
-RUN apt install -y git-core
-RUN apt install -y bash-completion
-RUN apt install -y make
-RUN apt install -y vim
-RUN apt install -y sudo
-RUN apt install -y clang-format-21
-
-# install locales and set the default locale to en_US.UTF-8
-RUN apt install -y --no-install-recommends locales && \
+# update, upgrade and install everything in one layer, so that the
+# package index is never older than the packages it points to
+RUN apt-get update && \
+    apt-get dist-upgrade -y && \
+    apt-get install -y \
+    bash-completion \
+    clang-format-21 \
+    cmake-curses-gui \
+    g++-15 \
+    gcc-15 \
+    git \
+    libbenchmark-dev \
+    libgtest-dev \
+    libmetis-dev \
+    libopenmpi-dev \
+    libpython3-dev \
+    make \
+    petsc-dev \
+    pybind11-dev \
+    python3-numpy \
+    python3-pytest \
+    sudo \
+    valgrind \
+    vim && \
+    apt-get install -y --no-install-recommends \
+    libvtk9-dev \
+    locales && \
     locale-gen en_US.UTF-8 && \
-    update-locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 
+    update-locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 && \
+    rm -rf /var/lib/apt/lists/*
 
 ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en
 ENV LC_ALL=en_US.UTF-8
 
-# install mito dependencies
-RUN apt install -y libgtest-dev
-RUN apt install -y libbenchmark-dev
-RUN apt install -y libopenmpi-dev
-RUN apt install -y libmetis-dev
-RUN apt install -y --no-install-recommends libvtk9-dev
-RUN apt install -y petsc-dev
-RUN apt install -y valgrind
-RUN apt install -y libpython3-dev
-RUN apt install -y python3-pytest
-
-# install pyre dependencies
-RUN apt install -y pybind11-dev
-RUN apt install -y python3-numpy
-
-# install gcc-15 and g++-15
-RUN apt install -y gcc-15 g++-15
 RUN update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-15 100
 RUN update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-15 100
 
