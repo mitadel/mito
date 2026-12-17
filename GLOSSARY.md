@@ -75,8 +75,8 @@ A vector from the first node of a geometric simplex to one of its other nodes. A
 ## Meshes
 
 **Mesh**:
-A collection of cells of the same shape. A mesh need not be conforming.
-_Avoid_: Grid
+A collection of cells of the same shape. Each vertex of a mesh has exactly one node in that mesh, but different meshes can bind the same vertex to different nodes. A mesh need not be conforming.
+_Avoid_: Grid, DG mesh
 
 **Conforming mesh**:
 A mesh in which neighbouring cells share the same nodes along their common subcell. Finite element solves require one.
@@ -140,8 +140,16 @@ The polynomial degree of a finite element's shape functions.
 _Avoid_: Order
 
 **Discretization node**:
-A node of a finite element, which carries the unknowns of the solve. It need not coincide with a node of the mesh: second-degree triangles also have one on each edge.
+A node of a finite element, which carries the unknowns of the solve. Each discretization node is attached to one subcell of a cell: a vertex, an edge, a face or the cell itself. It need not coincide with a node of the mesh: second-degree triangles also have one on each edge.
 _Avoid_: Node
+
+**Continuous Galerkin**:
+A discretization in which all cells that have a subcell share the discretization nodes attached to it.
+_Avoid_: CG mesh
+
+**Discontinuous Galerkin**:
+A discretization in which each cell has its own discretization nodes, even on the subcells it shares with other cells. One node of the mesh then has several discretization nodes. Discontinuity comes from the discretization, never from the mesh.
+_Avoid_: DG mesh
 
 ## Parallel execution
 
