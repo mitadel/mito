@@ -32,6 +32,10 @@ namespace mito::mesh {
     // class filter
     template <class meshT, int I>
     class Filter;
+
+    // class edge midnodes
+    template <geometry::coordinates_c coordT>
+    class EdgeMidnodes;
 }
 
 
