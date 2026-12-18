@@ -1,6 +1,6 @@
 # MiTo
 
-MiTo is a library for solving PDEs with the finite element method on simplicial meshes. This glossary covers the language of its topology, geometry and meshes, and of running those solves in parallel.
+MiTo is a library for solving PDEs with the finite element method on simplicial meshes. This glossary covers the language of the whole library, from topology, geometry and meshes, through functions, fields and manifolds, to discretization and parallel execution.
 
 ## Topology
 
@@ -72,6 +72,20 @@ The fixed simplex in parametric space from which geometric simplices of the same
 **Director**:
 A vector from the first node of a geometric simplex to one of its other nodes. A geometric simplex of order N has N directors.
 
+## Functions and fields
+
+**Function**:
+A map from inputs of one kind, such as coordinates or scalars, to outputs of another, which can be composed, combined algebraically and differentiated.
+_Avoid_: Functor, lambda
+
+**Field**:
+A function of the coordinates in one coordinate system, whose values are scalars, vectors, tensors or forms.
+_Avoid_: Using "field" for a discrete field
+
+**Operator**:
+A map from fields to fields, such as the gradient or the divergence.
+_Avoid_: Using "operator" for an assembled matrix or a bilinear form
+
 ## Meshes
 
 **Mesh**:
@@ -125,11 +139,32 @@ The algorithm that refines a mesh of simplices by uniform subdivision, one or mo
 **Physical boundary**:
 The boundary of the full, unpartitioned mesh, where boundary conditions apply.
 
-## Discretization
+## Manifolds
+
+**Manifold**:
+A continuous shape in physical space that a mesh approximates.
+_Avoid_: Domain, geometry
+
+**Manifold dimension**:
+The number of independent directions within a manifold: 1 for a curve, 2 for a surface, 3 for a solid. It equals the order of the cells that approximate the manifold.
+_Avoid_: Dimension (reserved for physical space), order (reserved for simplices and cells)
+
+**Submanifold**:
+A manifold whose manifold dimension is less than the dimension of physical space, such as a curve in the plane or a surface in 3D space.
+
+**Parametrization**:
+The map from the reference simplex onto a cell in physical space.
+_Avoid_: Chart, isoparametric map
+
+**Atlas**:
+The collection of parametrizations, one per cell, that covers a manifold.
+_Avoid_: Chart (for its members)
 
 **Manifold element**:
 A cell equipped with a parametrization in physical space.
 _Avoid_: Element
+
+## Discretization
 
 **Finite element**:
 A manifold element equipped with shape functions and discretization nodes.
@@ -142,6 +177,10 @@ _Avoid_: Order
 **Discretization node**:
 A node of a finite element, which carries the unknowns of the solve. Each discretization node is attached to one subcell of a cell: a vertex, an edge, a face or the cell itself. It need not coincide with a node of the mesh: second-degree triangles also have one on each edge.
 _Avoid_: Node
+
+**Discrete field**:
+Values attached to the nodes or discretization nodes of a mesh, one for each.
+_Avoid_: Field
 
 **Continuous Galerkin**:
 A discretization in which all cells that have a subcell share the discretization nodes attached to it.
