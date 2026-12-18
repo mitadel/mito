@@ -17,4 +17,4 @@ Single-context: one root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain
 Load the guidance relevant to the task:
 
 - Design or refactoring: [Engineering principles](docs/agents/engineering.md)
-- Comments, docstrings, or other agent-facing docs: [Documentation](docs/agents/documentation.md)
+- Comments, doc comments, or other agent-facing docs: [Documentation](docs/agents/documentation.md)
