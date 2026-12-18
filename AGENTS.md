@@ -18,3 +18,5 @@ Load the guidance relevant to the task:
 
 - Design or refactoring: [Engineering principles](docs/agents/engineering.md)
 - Comments, doc comments, or other agent-facing docs: [Documentation](docs/agents/documentation.md)
+- Writing or reviewing C++: [C++ module conventions](docs/agents/cpp-conventions.md)
+- Building, registering or running tests: [Building and testing](docs/agents/testing.md)
