@@ -7,6 +7,8 @@
 #pragma once
 
 // externals
+#include <algorithm>
+#include <map>
 #include <ranges>
 #include <unordered_map>
 

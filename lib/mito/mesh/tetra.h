@@ -13,24 +13,26 @@ namespace mito::mesh {
     // edge gets the same node at its midpoint and the refined mesh stays conforming
     template <geometry::coordinates_c coordT>
     class EdgeMidnodes {
-      public:
+      private:
         // the spatial dimension
         static constexpr int D = coordT::dim;
+
+      public:
         // the node type
         using node_type = geometry::node_t<D>;
 
       public:
         // constructor
         explicit EdgeMidnodes(geometry::coordinate_system_t<coordT> & coordinate_system) :
-            _coordinate_system(coordinate_system),
-            _midnodes()
+            _coordinate_system(coordinate_system)
         {}
 
         // return the node at the midpoint of the edge {node_a}-{node_b}, creating it the first
         // time the edge is seen (in either orientation)
         auto midnode(const node_type & node_a, const node_type & node_b) -> node_type
         {
-            // key the edge by its unordered pair of nodes
+            // key the edge by its unordered pair of nodes (nodes are ordered by identity, not by
+            // position)
             auto edge = std::pair<node_type, node_type>(std::minmax(node_a, node_b));
 
             // if the midpoint of this edge already has a node, reuse it
@@ -75,7 +77,7 @@ namespace mito::mesh {
             return;
         }
 
-        // otherwise recursively subdivide the four cells
+        // otherwise recursively subdivide the two cells
         subdivide(node_0, node_01, midnodes, subdivided_mesh, n_refinements - 1);
         subdivide(node_01, node_1, midnodes, subdivided_mesh, n_refinements - 1);
 
@@ -165,7 +167,7 @@ namespace mito::mesh {
             return;
         }
 
-        // otherwise recursively subdivide the four cells
+        // otherwise recursively subdivide the eight cells
         subdivide(node_0, node_01, node_02, node_03, midnodes, subdivided_mesh, n_refinements - 1);
         subdivide(node_1, node_01, node_13, node_12, midnodes, subdivided_mesh, n_refinements - 1);
         subdivide(node_2, node_02, node_12, node_23, midnodes, subdivided_mesh, n_refinements - 1);
@@ -179,7 +181,7 @@ namespace mito::mesh {
         return;
     }
 
-    // refine {mesh} {n_refinements} times by splitting every simplex at the midpoints of its edges;
+    // refine {mesh} {n_refinements} times by splitting every cell at the midpoints of its edges;
     // cells that share an edge share its midpoint node, so a conforming mesh stays conforming
     template <class cellT, geometry::coordinates_c coordT>
     auto tetra(
