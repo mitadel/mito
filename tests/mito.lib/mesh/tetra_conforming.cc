@@ -10,7 +10,8 @@
 
 // count the distinct nodes of a mesh
 template <class cellT>
-auto count_nodes(const mito::mesh::mesh_t<cellT> & mesh) -> int
+auto
+count_nodes(const mito::mesh::mesh_t<cellT> & mesh) -> int
 {
     std::set<mito::geometry::node_t<cellT::dim>> nodes;
     mito::mesh::get_nodes(mesh, nodes);

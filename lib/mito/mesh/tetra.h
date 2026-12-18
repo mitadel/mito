@@ -60,8 +60,8 @@ namespace mito::mesh {
     requires(coordT::dim == D)
     auto subdivide(
         const geometry::node_t<D> & node_0, const geometry::node_t<D> & node_1,
-        EdgeMidnodes<coordT> & midnodes,
-        mesh_t<geometry::segment_t<D>> & subdivided_mesh, int n_refinements) -> void
+        EdgeMidnodes<coordT> & midnodes, mesh_t<geometry::segment_t<D>> & subdivided_mesh,
+        int n_refinements) -> void
     {
         // compute the middle node of the segment 0->1
         auto node_01 = midnodes.midnode(node_0, node_1);
@@ -129,8 +129,8 @@ namespace mito::mesh {
     auto subdivide(
         const geometry::node_t<D> & node_0, const geometry::node_t<D> & node_1,
         const geometry::node_t<D> & node_2, const geometry::node_t<D> & node_3,
-        EdgeMidnodes<coordT> & midnodes,
-        mesh_t<geometry::tetrahedron_t<D>> & subdivided_mesh, int n_refinements) -> void
+        EdgeMidnodes<coordT> & midnodes, mesh_t<geometry::tetrahedron_t<D>> & subdivided_mesh,
+        int n_refinements) -> void
     {
         // compute the middle point of the segment 0->1
         auto node_01 = midnodes.midnode(node_0, node_1);
@@ -215,12 +215,12 @@ namespace mito::mesh {
             const auto & nodes = cell.nodes();
 
             // helper function to expand array to parameter pack
-            constexpr auto _subdivide =
-                []<size_t... J>(
-                    const auto & nodes, EdgeMidnodes<coordT> & midnodes,
-                    mesh_t<cellT> & subdivided_mesh, int n_refinements, std::index_sequence<J...>) {
-                    return subdivide(nodes[J]..., midnodes, subdivided_mesh, n_refinements);
-                };
+            constexpr auto _subdivide = []<size_t... J>(
+                                            const auto & nodes, EdgeMidnodes<coordT> & midnodes,
+                                            mesh_t<cellT> & subdivided_mesh, int n_refinements,
+                                            std::index_sequence<J...>) {
+                return subdivide(nodes[J]..., midnodes, subdivided_mesh, n_refinements);
+            };
 
             // recursively subdivide the cell identified by these vertices
             _subdivide(
