@@ -1,6 +1,6 @@
 # MiTo
 
-MiTo is a library for solving PDEs with the finite element method on simplicial meshes. This glossary covers the language of the whole library, from topology, geometry and meshes, through functions, fields and manifolds, to discretization and parallel execution.
+MiTo is a library for solving PDEs with the finite element method on simplicial meshes. This glossary covers the language of the whole library, from topology, geometry and meshes, through functions, fields and manifolds, to discretization, weak forms, linear systems and parallel execution.
 
 ## Topology
 
@@ -175,7 +175,7 @@ The polynomial degree of a finite element's shape functions.
 _Avoid_: Order
 
 **Discretization node**:
-A node of a finite element, which carries the unknowns of the solve. Each discretization node is attached to one subcell of a cell: a vertex, an edge, a face or the cell itself. It need not coincide with a node of the mesh: second-degree triangles also have one on each edge.
+A node of a finite element, which carries degrees of freedom. Each discretization node is attached to one subcell of a cell: a vertex, an edge, a face or the cell itself. It need not coincide with a node of the mesh: second-degree triangles also have one on each edge.
 _Avoid_: Node
 
 **Discrete field**:
@@ -189,6 +189,98 @@ _Avoid_: CG mesh
 **Discontinuous Galerkin**:
 A discretization in which each cell has its own discretization nodes, even on the subcells it shares with other cells. One node of the mesh then has several discretization nodes. Discontinuity comes from the discretization, never from the mesh.
 _Avoid_: DG mesh
+
+**Shape function**:
+One of the polynomials on the reference simplex of a finite element, one for each of its discretization nodes.
+
+**Isoparametric**:
+Said of a finite element whose parametrization is built from its own shape functions.
+_Avoid_: Isoparametric map (the map is a parametrization)
+
+**Quadrature rule**:
+A set of quadrature points on a reference simplex, each with a weight, that approximates integrals over a cell.
+
+**Quadrature point**:
+A point of a quadrature rule, given in parametric coordinates.
+
+**Function space**:
+The finite elements of one kind that cover a manifold, together with the constraints on their discretization nodes.
+_Avoid_: FE space, discretization
+
+**Degree of freedom**:
+One scalar unknown carried by a discretization node. A scalar field has one per discretization node; a vector field has several.
+_Avoid_: Unknown (as a noun)
+
+**Finite element field**:
+A discrete field on the discretization nodes of a function space, read through its shape functions as a field over the manifold.
+_Avoid_: FEM field, nodal field
+
+**Localization**:
+The restriction of a field to one finite element, as a function of parametric coordinates.
+
+## Constraints
+
+**Constraint**:
+A rule that prescribes the values of some degrees of freedom of a function space.
+
+**Dirichlet condition**:
+A constraint that prescribes the values of a field at the discretization nodes of a given mesh, usually part of the physical boundary.
+
+**Constrained node**:
+A discretization node whose value a constraint prescribes. It gets no equation number.
+_Avoid_: Boundary node
+
+**Free node**:
+A discretization node that no constraint prescribes. Each of its degrees of freedom gets an equation number.
+_Avoid_: Interior node
+
+## Weak forms
+
+**Weak form**:
+A pair of blocks: a bilinear block for the left-hand side and a linear block for the right-hand side.
+_Avoid_: Weakform, variational form
+
+**Block**:
+An integral term of a weak form, whose evaluation on a finite element gives an elementary matrix (a bilinear block) or an elementary vector (a linear block). Blocks can be added and multiplied.
+_Avoid_: Using "block" for a sub-matrix, kernel, integrand
+
+**Evaluation**:
+The computation of a block on one finite element, which gives an elementary matrix or an elementary vector.
+_Avoid_: Assembly (reserved for the global sum)
+
+**Elementary matrix**:
+The contribution of a bilinear block on one finite element, indexed by its discretization nodes.
+_Avoid_: Local matrix, element matrix
+
+**Elementary vector**:
+The contribution of a linear block on one finite element, indexed by its discretization nodes.
+_Avoid_: Elementary right-hand side, local vector, element vector
+
+**Assembly**:
+The summing of elementary matrices and elementary vectors into the linear system, by equation number. Constrained nodes contribute no rows.
+
+**Equation number**:
+The row of the linear system assigned to a degree of freedom of a free node.
+_Avoid_: DOF index
+
+## Linear systems and solvers
+
+**Discrete system**:
+A weak form posed on a function space, together with its equation numbers and its linear system.
+
+**Linear system**:
+The matrix, right-hand side and solution vector of a discrete system.
+_Avoid_: Matrix system
+
+**Linear solver**:
+What turns a discrete system into a finite element field: it assembles the linear system, solves it and reads back the solution.
+
+**Matrix solver**:
+The backend algorithm that solves a linear system, such as a Krylov method.
+_Avoid_: Linear solver
+
+**Backend**:
+The external linear algebra library behind a linear system, such as PETSc.
 
 ## Parallel execution
 
