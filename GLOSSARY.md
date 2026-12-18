@@ -1,6 +1,6 @@
 # MiTo
 
-MiTo is a library for solving PDEs with the finite element method on simplicial meshes. This glossary covers the language of the whole library, from topology, geometry and meshes, through functions, fields and manifolds, to discretization, weak forms, linear systems and parallel execution.
+MiTo is a C++/Python framework for high performance computational modeling of multi-physics systems. This glossary covers the language of the whole framework, from topology, geometry and meshes, through functions, fields and manifolds, to discretization, weak forms, linear systems and parallel execution.
 
 ## Topology
 
