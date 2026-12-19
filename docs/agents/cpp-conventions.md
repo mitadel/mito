@@ -2,7 +2,7 @@
 
 Each module under `lib/mito/<module>/` follows the same layout. Match it when adding code, and check it when reviewing.
 
-- **Standard headers**: a module's `externals.h` includes every standard header the module uses directly (e.g. `<map>` for a `std::map`), even when another module's `externals.h` already pulls it in.
+- **Dependencies**: a module's `externals.h` includes every header the module uses directly, even when another module's `externals.h` already pulls it in. Standard headers (`<map>` for a `std::map`) and third-party headers (`<pyre/tensor.h>`, `<mpi.h>`) go under `// externals`; other MiTo modules go under `// support`, through their top-level header (`"../mesh.h"`).
 - **Classes**: one class per `ClassName.h` (with a `ClassName.icc` for out-of-line definitions), declared in `forward.h` with a snake-case `*_t` alias when callers name the type (`Mesh` / `mesh_t`). `public.h` includes the header. Callers construct classes through `factories.h` or the free functions in `api.h`, not through the constructor.
 - **Class members**: publish type information under full names (`dim`, `node_type`), and keep the one-letter shorthands for the dimension and order (`D`, `N`) private.
 - **Constructors**: the initializer list names only the members that need a value other than their default.
