@@ -6,10 +6,10 @@
 // template class with parameter pack
 template <typename T, class packingT, int... I>
 class Tensor {
-public:
+  public:
     static constexpr int N = sizeof...(I);
     // dimensions (the maximum index value for each index)
-    static constexpr std::array<int, N> dims { I... };
+    static constexpr std::array<int, N> dims{ I... };
     static constexpr int size = dims.size();
 };
 
@@ -25,8 +25,10 @@ struct generator<T, packingT, arr, std::index_sequence<I...>> {
 
 class bogus {};
 
-int main() {
-    constexpr std::array<int, 3> dims { 1, 2, 3 };
+int
+main()
+{
+    constexpr std::array<int, 3> dims{ 1, 2, 3 };
 
     constexpr generator<double, bogus, dims>::type tensor;
 
