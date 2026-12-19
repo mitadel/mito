@@ -18,7 +18,13 @@
                 "wayou.vscode-todo-highlight",
                 "ms-vscode.cpptools-extension-pack",
                 "ms-vscode.cmake-tools"
-            ]
+            ],
+            "settings": {
+                "C_Cpp.clang_format_path": "clang-format",
+                "[cpp]": {
+                    "editor.formatOnSave": true
+                }
+            }
         }
     },
     "remoteUser": "user",

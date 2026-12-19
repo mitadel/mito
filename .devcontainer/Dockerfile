@@ -3,6 +3,8 @@ ARG user=user
 ARG homedir=/home/${user}
 ARG nprocs=4
 
+# keep this tag in step with the {container} of .github/workflows/clang-format.yaml,
+# so the editor and CI format with the same default {clang-format}
 FROM ubuntu:26.04
 
 # to avoid user interaction with tzdata asking for timezone
@@ -30,7 +32,7 @@ RUN apt-get update && \
 RUN apt-get update && \
     apt-get install -y \
         bash-completion \
-        clang-format-21 \
+        clang-format \
         cmake-curses-gui \
         gh \
         git \
