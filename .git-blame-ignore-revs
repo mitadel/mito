@@ -1,2 +1,5 @@
 # reformat C++ sources with the image's {clang-format}
 5daecdac53ebad4335a6bcc8507ea6380e766af0
+
+# store text files with LF line endings
+70d25d7876a2265ae2a392a17770420a9b901cd5
