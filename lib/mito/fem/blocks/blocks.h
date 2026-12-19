@@ -9,6 +9,46 @@
 
 namespace mito::fem::blocks {
 
+
+    // nodal load vector block
+    template <
+        class elementT, fields::scalar_field_c forcefieldT, fields::scalar_field_c momentfieldT>
+    using nodal_load_block_t = NodalLoadBlock<elementT, forcefieldT, momentfieldT>;
+
+    // nodal load vector block factory
+    template <
+        class elementT, fields::scalar_field_c forcefieldT, fields::scalar_field_c momentfieldT>
+    constexpr auto nodal_load_block(
+        const forcefieldT & forcefield, const momentfieldT & momentfield)
+    {
+        // all done
+        return nodal_load_block_t<elementT, forcefieldT, momentfieldT>(forcefield, momentfield);
+    }
+
+
+    // timoshenko stiffness matrix block
+    template <
+        class elementT, class quadratureRuleT, fields::scalar_field_c bendingfieldT,
+        fields::scalar_field_c shearfieldT>
+    using timoshenko_stiffness_block_t =
+        TimoshenkoStiffnessBlock<elementT, quadratureRuleT, bendingfieldT, shearfieldT>;
+
+    // timoshenko stiffness matrix block factory
+    template <
+        class elementT, int doe, fields::scalar_field_c bendingFieldT,
+        fields::scalar_field_c shearFieldT>
+    constexpr auto timoshenko_stiffness_block(
+        const bendingFieldT & bendingfield, const shearFieldT & shearfield)
+    {
+        // select an appropriate quadrature rule for the block
+        using quadrature_rule_type = quadrature::quadrature_rule_t<
+            quadrature::GAUSS, typename elementT::mesh_cell_type::reference_simplex_type, doe>;
+
+        // all done
+        return timoshenko_stiffness_block_t<
+            elementT, quadrature_rule_type, bendingFieldT, shearFieldT>(bendingfield, shearfield);
+    }
+
     // value grad matrix block
     template <class elementT, class quadratureRuleT, fields::vector_field_c coefficientFieldT>
     using value_gradient_block_t = ValueGradientBlock<elementT, quadratureRuleT, coefficientFieldT>;
