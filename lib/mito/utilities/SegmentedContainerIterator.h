@@ -65,11 +65,12 @@ namespace mito::utilities {
         }
 
         // dereference (case non reference-counted object)
-        constexpr auto operator*() const
-            -> resource_type & requires(!reference_countable_c<resource_type>) {
-                // return the resource
-                return *(_segmented_iterator.ptr());
-            }
+        constexpr auto operator*() const -> resource_type &
+        requires(!reference_countable_c<resource_type>)
+        {
+            // return the resource
+            return *(_segmented_iterator.ptr());
+        }
 
         // operator->
         constexpr auto operator->() const noexcept -> pointer_type

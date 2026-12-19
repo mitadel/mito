@@ -18,7 +18,8 @@ TEST(Topology, Triangle)
     auto tri = mito::topology::triangle({ vertex0, vertex1, vertex2 });
     // check that the vertices of the triangle are a positive permutation of the combination
     // that was requested
-    EXPECT_EQ(mito::utilities::permutation_sign(tri->vertices(), { vertex0, vertex1, vertex2 }), +1);
+    EXPECT_EQ(
+        mito::utilities::permutation_sign(tri->vertices(), { vertex0, vertex1, vertex2 }), +1);
 
     // build triangle with a combination of vertices
     tri = mito::topology::triangle({ vertex1, vertex2, vertex0 });
