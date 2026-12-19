@@ -47,9 +47,7 @@ main()
     mito::AddDirichletBC("boundary subset: field vector2D to real", &myFunctionVector2DtoReal);
 
     mito::field<mito::tensor::vector_t<2>, mito::real> myOtherFunctionVector2DtoReal{
-        [](const mito::tensor::vector_t<2> & x, mito::real t) {
-            return (x[0] - 1) * (x[1] + 1);
-        }
+        [](const mito::tensor::vector_t<2> & x, mito::real t) { return (x[0] - 1) * (x[1] + 1); }
     };
     mito::AddDirichletBC(
         "boundary subset: other field vector2D to real", myOtherFunctionVector2DtoReal);

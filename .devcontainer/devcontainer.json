@@ -23,10 +23,18 @@
                 "donjayamanne.githistory",
                 "github.vscode-pull-request-github",
                 "sonarsource.sonarlint-vscode"
-            ]
+            ],
+            "settings": {
+                "C_Cpp.clang_format_path": "clang-format",
+                "[cpp]": {
+                    "editor.formatOnSave": true
+                }
+            }
         }
     },
     "remoteUser": "user",
+    // runs in {workspaceFolder}: let {git blame} skip the commits listed in .git-blame-ignore-revs
+    "postCreateCommand": "git config blame.ignoreRevsFile .git-blame-ignore-revs",
     "features": {
         // claude code, with its state persisted across rebuilds
         "./claude-code": {}

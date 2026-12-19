@@ -1,2 +1,5 @@
+# Normalize line endings: store text files with LF in the repository and check them out with LF
+* text=auto eol=lf
+
 *.icc linguist-language=C++
 *.cppm linguist-language=C++

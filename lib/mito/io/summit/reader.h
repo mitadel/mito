@@ -86,8 +86,9 @@ namespace mito::io::summit {
                                          std::index_sequence<I...>) {
                 // insert in the mesh a geometric simplex with a new instance of the nodes riding on
                 // same vertex and same point
-                mesh.insert({ geometry::node_t<cellT::dim>(
-                    nodes[index[I]]->vertex(), nodes[index[I]]->point())... });
+                mesh.insert(
+                    { geometry::node_t<cellT::dim>(
+                        nodes[index[I]]->vertex(), nodes[index[I]]->point())... });
             };
 
             // insert the nodes in the mesh
