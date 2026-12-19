@@ -28,13 +28,17 @@ jobs:
           apt-get update
           echo " -- install clang-format and git"
           apt-get install -y clang-format git
+        env:
+          DEBIAN_FRONTEND: noninteractive
 
       - name: checkout mito
         uses: actions/checkout@v7
         with:
           ref: ${{github.event.pull_request.head.sha}}
 
+      # bash, so that {pipefail} fails the step if {git ls-files} does
       - name: check formatting
+        shell: bash
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           clang-format --version
