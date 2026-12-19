@@ -7,4 +7,4 @@ Each module under `lib/mito/<module>/` follows the same layout. Match it when ad
 - **Class members**: publish type information under full names (`dim`, `node_type`), and keep the one-letter shorthands for the dimension and order (`D`, `N`) private.
 - **Constructors**: the initializer list names only the members that need a value other than their default.
 - **Comments**: each declaration and each block of statements gets a one-line lowercase comment saying what it is or does, and a function ends with `// all done` before its final `return`.
-- **Formatting**: `clang-format-21` with the repo's `.clang-format`.
+- **Formatting**: the repo's `.clang-format`, applied with whichever clang-format the system provides (`clang-format`, or a versioned `clang-format-<version>` when that is all that is installed).
