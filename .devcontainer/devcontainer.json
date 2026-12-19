@@ -6,8 +6,14 @@
     },
     "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
     "containerEnv": {
-        "TZ": "${localEnv:TZ:UTC}"
+        "TZ": "${localEnv:TZ:UTC}",
+        // keep {.claude.json} inside the persisted directory too
+        "CLAUDE_CONFIG_DIR": "/home/user/.claude"
     },
+    // persist claude code sessions, settings and login across rebuilds
+    "mounts": [
+        "source=claude-code-config-${devcontainerId},target=/home/user/.claude,type=volume"
+    ],
     "customizations": {
         "vscode": {
             "extensions": [

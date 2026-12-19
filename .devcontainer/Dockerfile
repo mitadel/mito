@@ -112,6 +112,8 @@ USER ${user}
 WORKDIR ${homedir}
 # remove annoying message on how to run a sudo command
 RUN touch ~/.sudo_as_admin_successful
+# create the claude code config directory so the volume mounted on it is owned by {user}
+RUN mkdir -p ~/.claude
 # configure git
 RUN git config --global pull.ff only
 RUN git config --global core.autocrlf input
