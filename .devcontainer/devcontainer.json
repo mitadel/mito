@@ -23,7 +23,12 @@
                 "streetsidesoftware.code-spell-checker",
                 "wayou.vscode-todo-highlight",
                 "ms-vscode.cpptools-extension-pack",
-                "ms-vscode.cmake-tools"
+                "ms-vscode.cmake-tools",
+                "josetr.cmake-language-support-vscode",
+                "arturock.gitstash",
+                "donjayamanne.githistory",
+                "github.vscode-pull-request-github",
+                "sonarsource.sonarlint-vscode"
             ]
         }
     },
