@@ -6,7 +6,7 @@
     },
     "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
     "containerEnv": {
-        "TZ": "${localEnv:TZ}"
+        "TZ": "${localEnv:TZ:UTC}"
     },
     "customizations": {
         "vscode": {
