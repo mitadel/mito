@@ -44,12 +44,11 @@ main()
 
     // read the mesh of a square in 2D
     std::ifstream fileStream("square.summit");
-    auto mesh = mito::io::summit::reader<cell_t>(fileStream, coord_system);
+    auto original_mesh = mito::io::summit::reader<cell_t>(fileStream, coord_system);
 
-    // // TOFIX: tetra does not work with the current implementation
-    // // do one tetra mesh refinement
-    // const auto subdivisions = 1;
-    // auto mesh = mito::mesh::tetra(original_mesh, coord_system, subdivisions);
+    // do one tetra mesh refinement
+    const auto subdivisions = 1;
+    auto mesh = mito::mesh::tetra(original_mesh, coord_system, subdivisions);
 
     // create the body manifold
     auto manifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
