@@ -28,6 +28,8 @@
         }
     },
     "remoteUser": "user",
+    // runs in {workspaceFolder}: let {git blame} skip the commits listed in .git-blame-ignore-revs
+    "postCreateCommand": "git config blame.ignoreRevsFile .git-blame-ignore-revs",
     "features": {
         "ghcr.io/devcontainers/features/node:2.1.2": {},
         "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
