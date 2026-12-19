@@ -20,7 +20,6 @@
 #include "Mesh.h"
 #include "Boundary.h"
 #include "Filter.h"
-#include "EdgeMidnodes.h"
 
 // factories implementation
 #include "factories.h"
