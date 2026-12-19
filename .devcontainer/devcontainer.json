@@ -6,14 +6,8 @@
     },
     "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
     "containerEnv": {
-        "TZ": "${localEnv:TZ:UTC}",
-        // keep {.claude.json} inside the persisted directory too
-        "CLAUDE_CONFIG_DIR": "/home/user/.claude"
+        "TZ": "${localEnv:TZ:UTC}"
     },
-    // persist claude code sessions, settings and login across rebuilds
-    "mounts": [
-        "source=claude-code-config-${devcontainerId},target=/home/user/.claude,type=volume"
-    ],
     "customizations": {
         "vscode": {
             "extensions": [
@@ -34,7 +28,7 @@
     },
     "remoteUser": "user",
     "features": {
-        "ghcr.io/devcontainers/features/node:2.1.2": {},
-        "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+        // claude code, with its state persisted across rebuilds
+        "./claude-code": {}
     }
 }
