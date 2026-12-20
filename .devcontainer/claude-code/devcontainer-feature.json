@@ -4,7 +4,7 @@
     "name": "claude code",
     "description": "installs claude code and persists its sessions, settings and login across rebuilds",
     "dependsOn": {
-        "ghcr.io/devcontainers/features/node:2.1.2": {},
+        "ghcr.io/devcontainers/features/node:2": {},
         "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
     },
     "containerEnv": {
