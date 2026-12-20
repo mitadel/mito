@@ -9,20 +9,19 @@ using coordinates_t = mito::geometry::cartesian<3>::coordinates_t;
 
 TEST(Mesh, FilterBall)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the mesh of a ball
     std::ifstream fileStream("ball.summit");
-    auto mesh =
-        mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_map);
 
     // mesh faces
     auto mesh_faces = mito::mesh::filter<2>(mesh);
 
 #ifdef WITH_VTK
     // write mesh to vtk file
-    mito::io::vtk::grid_writer("ball_internal_faces", mesh_faces, coord_system).write();
+    mito::io::vtk::grid_writer("ball_internal_faces", mesh_faces, coord_map).write();
 #endif
 
     // mesh wireframe
@@ -30,7 +29,7 @@ TEST(Mesh, FilterBall)
 
 #ifdef WITH_VTK
     // write mesh to vtk file
-    mito::io::vtk::grid_writer("ball_wireframe", wireframe, coord_system).write();
+    mito::io::vtk::grid_writer("ball_wireframe", wireframe, coord_map).write();
 #endif
 
     // mesh wireframe
@@ -47,6 +46,6 @@ TEST(Mesh, FilterBall)
 
 #ifdef WITH_VTK
     // write mesh to vtk file
-    mito::io::vtk::grid_writer("sphere_wireframe", boundary_wireframe, coord_system).write();
+    mito::io::vtk::grid_writer("sphere_wireframe", boundary_wireframe, coord_map).write();
 #endif
 }

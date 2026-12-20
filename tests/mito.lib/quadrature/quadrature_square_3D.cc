@@ -40,8 +40,8 @@ TEST(Quadrature, Square)
         (0,0)           (1,0)
     */
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 3D
     auto mesh = mito::mesh::mesh<mito::geometry::triangle_t<3>>();
@@ -54,11 +54,11 @@ TEST(Quadrature, Square)
     constexpr auto x_4 = coordinate_system_t::coordinates({ 0.0, 1.0, 0.0 });
 
     // create nodes
-    auto node_0 = mito::geometry::node(coord_system, x_0);
-    auto node_1 = mito::geometry::node(coord_system, x_1);
-    auto node_2 = mito::geometry::node(coord_system, x_2);
-    auto node_3 = mito::geometry::node(coord_system, x_3);
-    auto node_4 = mito::geometry::node(coord_system, x_4);
+    auto node_0 = mito::geometry::node(coord_map, x_0);
+    auto node_1 = mito::geometry::node(coord_map, x_1);
+    auto node_2 = mito::geometry::node(coord_map, x_2);
+    auto node_3 = mito::geometry::node(coord_map, x_3);
+    auto node_4 = mito::geometry::node(coord_map, x_4);
 
     // insert triangles in mesh
     mesh.insert({ node_0, node_1, node_3 });
@@ -72,7 +72,7 @@ TEST(Quadrature, Square)
     constexpr auto normal_field = mito::functions::constant<coordinates_t>(normal_vector);
 
     // create a submanifold on {mesh} with the appropriate normal fields
-    auto manifold = mito::manifolds::submanifold(mesh, coord_system, normal_field);
+    auto manifold = mito::manifolds::submanifold(mesh, coord_map, normal_field);
 
     // This instantiates a quad rule on the cells (pairing cell type and degree of exactness)
     auto integrator = mito::quadrature::integrator<GAUSS, 2 /* degree of exactness */>(manifold);

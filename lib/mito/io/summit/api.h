@@ -10,9 +10,9 @@
 namespace mito::io::summit {
 
     // mesh writer alias
-    template <mesh::mesh_c meshT, geometry::coordinate_system_c coordSystemT>
-    requires(utilities::same_dim_c<meshT, coordSystemT>)
-    using mesh_writer_t = MeshSummitWriter<meshT, coordSystemT>;
+    template <mesh::mesh_c meshT, geometry::coordinate_map_c coordMapT>
+    requires(utilities::same_dim_c<meshT, coordMapT>)
+    using mesh_writer_t = MeshSummitWriter<meshT, coordMapT>;
 
     // the type of mesh (either CG or DG)
     enum GalerkinMeshType { CG, DG };

@@ -9,20 +9,20 @@
 
 namespace mito::geometry {
 
-    // factory for coordinate system
+    // factory for coordinate map
     template <coordinates_c coordT>
-    constexpr auto coordinate_system()
+    constexpr auto coordinate_map()
     {
-        return coordinate_system_t<coordT>();
+        return coordinate_map_t<coordT>();
     }
 
-    // factory for building a new coordinate system of coordinate type {coordT2} from an existing
-    // coordinate system of coordinate type {coordT1}
+    // factory converting a coordinate map in coordinates {coordT1} to coordinates {coordT2}: the
+    // points stay the same, their coordinates change
     template <coordinates_c coordT2, coordinates_c coordT1>
-    constexpr auto coordinate_system(const coordinate_system_t<coordT1> & coord_sys)
-        -> coordinate_system_t<coordT2>
+    constexpr auto coordinate_map(const coordinate_map_t<coordT1> & coord_map)
+        -> coordinate_map_t<coordT2>
     {
-        return coordinate_system_t<coordT2>(coord_sys);
+        return coordinate_map_t<coordT2>(coord_map);
     }
 
     // point cloud factory
@@ -34,7 +34,7 @@ namespace mito::geometry {
 
     // node factory
     template <coordinates_c coordT>
-    constexpr auto node(coordinate_system_t<coordT> & coordinate_system, const coordT & coords)
+    constexpr auto node(coordinate_map_t<coordT> & coordinate_map, const coordT & coords)
         -> node_t<coordT::dim>
     {
         // the dimension of the physical space
@@ -44,7 +44,7 @@ namespace mito::geometry {
         // instantiate a point
         auto point = cloud.point();
         // place it in space
-        coordinate_system.place(point, coords);
+        coordinate_map.place(point, coords);
         // instantiate a vertex
         auto vertex = topology::vertex();
         // instantiate a node binding a vertex to a point

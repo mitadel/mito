@@ -9,9 +9,9 @@
 
 namespace mito::io::vtk {
 
-    template <mesh::mesh_c meshT, geometry::coordinate_system_c coordSystemT, class vtkGridWriterT>
+    template <mesh::mesh_c meshT, geometry::coordinate_map_c coordMapT, class vtkGridWriterT>
     requires(
-        utilities::same_dim_c<meshT, coordSystemT> && utilities::same_dim_c<meshT, vtkGridWriterT>)
+        utilities::same_dim_c<meshT, coordMapT> && utilities::same_dim_c<meshT, vtkGridWriterT>)
     class MeshVTKWriter : public vtkGridWriterT {
       public:
         // the grid type
@@ -20,8 +20,8 @@ namespace mito::io::vtk {
         using grid_writer_type = vtkGridWriterT;
 
       private:
-        // the coordinate system type
-        using coord_system_type = coordSystemT;
+        // the coordinate map type
+        using coord_map_type = coordMapT;
         // the dimension of the physical space
         static constexpr int D = grid_type::dim;
         // the type of node
@@ -31,7 +31,7 @@ namespace mito::io::vtk {
         using nodes_type = std::unordered_map<node_type, int, utilities::hash_function<node_type>>;
 
       private:
-        auto _create_vtk_grid(const grid_type & mesh, const coord_system_type & coordinate_system)
+        auto _create_vtk_grid(const grid_type & mesh, const coord_map_type & coordinate_map)
         {
             // vtk points and cells
             auto pointsVtk = vtkSmartPointer<vtkPoints>::New();
@@ -48,7 +48,7 @@ namespace mito::io::vtk {
                     // if the point was inserted the map (i.e. not a duplicate)
                     if (inserted) {
                         // insert the new vtk point
-                        insert_vtk_point(coordinate_system.coordinates(node->point()), pointsVtk);
+                        insert_vtk_point(coordinate_map.coordinates(node->point()), pointsVtk);
                         // update global index for the vtk point
                         ++indexPointVtk;
                     }
@@ -89,10 +89,10 @@ namespace mito::io::vtk {
 
       public:
         MeshVTKWriter(
-            std::string filename, const grid_type & mesh, const coord_system_type & coord_system) :
+            std::string filename, const grid_type & mesh, const coord_map_type & coord_map) :
             grid_writer_type(filename)
         {
-            _create_vtk_grid(mesh, coord_system);
+            _create_vtk_grid(mesh, coord_map);
         }
 
         // accessor for the nodes

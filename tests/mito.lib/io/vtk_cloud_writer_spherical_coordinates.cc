@@ -17,8 +17,8 @@ TEST(VtkWriter, CloudSphericalCoordinates)
     // an empty point cloud
     auto & cloud = mito::geometry::point_cloud<3>();
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // number of sampled azimuthal angles in the range [0, 2 * pi]
     int N_theta = 10;
@@ -38,10 +38,10 @@ TEST(VtkWriter, CloudSphericalCoordinates)
 
             // create a point at (r, theta, phi)
             const auto point = cloud.point();
-            coord_system.place(point, { r, phi, theta });
+            coord_map.place(point, { r, phi, theta });
         }
     }
 
     // write point cloud to vtk file
-    mito::io::vtk::grid_writer("sphere_cloud_spherical_coordinates", cloud, coord_system).write();
+    mito::io::vtk::grid_writer("sphere_cloud_spherical_coordinates", cloud, coord_map).write();
 }

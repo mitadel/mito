@@ -32,12 +32,12 @@ TEST(Quadrature, LoadMeshTrianglesMPI)
     // the simulation representative
     auto & simulation = mito::simulation::simulation();
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // load mesh
     std::ifstream fileStream("square.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_map);
 
     // number of partitions
     auto n_tasks = simulation.context().n_tasks();
@@ -49,7 +49,7 @@ TEST(Quadrature, LoadMeshTrianglesMPI)
     auto mesh_partition = mito::mesh::metis::partition(mesh, n_tasks, task_id);
 
     // build the manifold on the partitioned mesh
-    auto manifold = mito::manifolds::manifold(mesh_partition, coord_system, metric_space_t::w);
+    auto manifold = mito::manifolds::manifold(mesh_partition, coord_map, metric_space_t::w);
 
     // instantiate a scalar field
     auto f = mito::functions::cos(x_0 * x_1);

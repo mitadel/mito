@@ -25,13 +25,13 @@ using mito::tensor::_;
 
 auto
 length(
-    const auto & w, const mito::geometry::coordinate_system_t<coordinates_t> & coordinate_system,
+    const auto & w, const mito::geometry::coordinate_map_t<coordinates_t> & coordinate_map,
     const mito::geometry::node_t<2> & v0, const mito::geometry::node_t<2> & v1)
     -> mito::tensor::scalar_t
 {
     // get vertex coordinates
-    auto x0 = coordinate_system.coordinates(v0->point());
-    auto x1 = coordinate_system.coordinates(v1->point());
+    auto x0 = coordinate_map.coordinates(v0->point());
+    auto x1 = coordinate_map.coordinates(v1->point());
 
     // build director vector
     auto director0 = x1 - x0;
@@ -50,8 +50,8 @@ TEST(Tensor, EuclideanSubmanifoldMetric2D)
     constexpr auto dx = mito::tensor::one_form(e_x);
     constexpr auto dy = mito::tensor::one_form(e_y);
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // pick two sets of coordinates
     constexpr auto x_0 = coordinate_system_t::coordinates({ 0.0, 0.0 });
@@ -70,14 +70,14 @@ TEST(Tensor, EuclideanSubmanifoldMetric2D)
     constexpr auto wS = w(normal_vector, _);
 
     // build nodes of a line segment
-    auto node_0 = mito::geometry::node(coord_system, x_0);
-    auto node_1 = mito::geometry::node(coord_system, x_1);
+    auto node_0 = mito::geometry::node(coord_map, x_0);
+    auto node_1 = mito::geometry::node(coord_map, x_1);
 
     // check that the length of the line segment is correct
-    EXPECT_DOUBLE_EQ(5.0, length(wS, coord_system, node_0, node_1));
+    EXPECT_DOUBLE_EQ(5.0, length(wS, coord_map, node_0, node_1));
 
     // check that the odd permutation of the vertices gives a negative length
-    EXPECT_DOUBLE_EQ(-5.0, length(wS, coord_system, node_1, node_0));
+    EXPECT_DOUBLE_EQ(-5.0, length(wS, coord_map, node_1, node_0));
 
     // the normal form to the submanifold
     constexpr auto normal_form = mito::tensor::one_form(normal_vector);
@@ -93,7 +93,7 @@ TEST(Tensor, EuclideanSubmanifoldMetric2D)
 // helper to test a single segment: computes the restricted volume form and verifies length
 auto
 test_segment(
-    mito::geometry::coordinate_system_t<coordinates_t> & coord_system, const auto & w,
+    mito::geometry::coordinate_map_t<coordinates_t> & coord_map, const auto & w,
     const coordinates_t & x0, const coordinates_t & x1, double expected_length) -> void
 {
     // compute tangent and normal vectors
@@ -114,14 +114,14 @@ test_segment(
     auto wS = w(normal_vector, _);
 
     // build nodes
-    auto node_0 = mito::geometry::node(coord_system, x0);
-    auto node_1 = mito::geometry::node(coord_system, x1);
+    auto node_0 = mito::geometry::node(coord_map, x0);
+    auto node_1 = mito::geometry::node(coord_map, x1);
 
     // check length (positive orientation)
-    EXPECT_NEAR(expected_length, length(wS, coord_system, node_0, node_1), 1.0e-14);
+    EXPECT_NEAR(expected_length, length(wS, coord_map, node_0, node_1), 1.0e-14);
 
     // check length (negative orientation)
-    EXPECT_NEAR(-expected_length, length(wS, coord_system, node_1, node_0), 1.0e-14);
+    EXPECT_NEAR(-expected_length, length(wS, coord_map, node_1, node_0), 1.0e-14);
 }
 
 
@@ -134,8 +134,8 @@ TEST(Tensor, EuclideanSubmanifoldMetric2DEdgeCases)
     // the 2D metric volume element
     constexpr auto w = mito::tensor::wedge(dx, dy);
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // define test cases: (x0, y0), (x1, y1), expected_length
     // covering various orientations and edge cases
@@ -174,7 +174,7 @@ TEST(Tensor, EuclideanSubmanifoldMetric2DEdgeCases)
         SCOPED_TRACE(tc.description);
         auto x0 = coordinate_system_t::coordinates({ tc.x0, tc.y0 });
         auto x1 = coordinate_system_t::coordinates({ tc.x1, tc.y1 });
-        test_segment(coord_system, w, x0, x1, tc.expected_length);
+        test_segment(coord_map, w, x0, x1, tc.expected_length);
     }
 }
 

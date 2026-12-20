@@ -10,8 +10,8 @@
 namespace mito::io {
 
     // class that writes a mesh to file in {summit} format
-    template <mesh::mesh_c meshT, geometry::coordinate_system_c coordSystemT>
-    requires(utilities::same_dim_c<meshT, coordSystemT>)
+    template <mesh::mesh_c meshT, geometry::coordinate_map_c coordMapT>
+    requires(utilities::same_dim_c<meshT, coordMapT>)
     class MeshSummitWriter : public Writer {
 
       private:
@@ -19,12 +19,12 @@ namespace mito::io {
         using mesh_type = meshT;
         // the cell type
         using cell_type = typename mesh_type::cell_type;
-        // the coordinate system type
-        using coord_system_type = coordSystemT;
+        // the coordinate map type
+        using coord_map_type = coordMapT;
         // the dimension of the physical space
         static constexpr int D = mesh_type::dim;
         // the type of point
-        using point_type = typename coord_system_type::point_type;
+        using point_type = typename coord_map_type::point_type;
         // the type of a collection of points (points are mapped to indices; points that are shared
         // among multiple elements have the same index)
         using points_type =
@@ -33,11 +33,11 @@ namespace mito::io {
       public:
         // constructor
         MeshSummitWriter(
-            std::string filename, const mesh_type & mesh, const coord_system_type & coord_system,
+            std::string filename, const mesh_type & mesh, const coord_map_type & coord_map,
             std::string element_type) :
             Writer(filename),
             _mesh(mesh),
-            _coord_system(coord_system),
+            _coord_map(coord_map),
             _points(),
             _element_type(element_type)
         {
@@ -87,7 +87,7 @@ namespace mito::io {
 
             // write the points to file in an order determined by their index
             for (const auto & point : points_vector) {
-                const auto & coord = _coord_system.coordinates(point);
+                const auto & coord = _coord_map.coordinates(point);
                 outfile << std::setprecision(15);
                 for (int d = 0; d < D; ++d)
                     outfile << coord[d] << " ";
@@ -115,8 +115,8 @@ namespace mito::io {
         // a const reference to the mesh
         const mesh_type & _mesh;
 
-        // a const reference to the coordinate system
-        const coord_system_type & _coord_system;
+        // a const reference to the coordinate map
+        const coord_map_type & _coord_map;
 
         // a collection of points in the mesh
         points_type _points;

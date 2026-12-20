@@ -39,7 +39,7 @@ namespace mito::discrete {
     // mesh field factory from a continuous field
     template <fields::field_c fieldT>
     constexpr auto mesh_field(
-        const mesh::mesh_c auto & mesh, const geometry::coordinate_system_c auto & coord_system,
+        const mesh::mesh_c auto & mesh, const geometry::coordinate_map_c auto & coord_map,
         const fieldT & field, std::string name);
 
     // point field factory

@@ -43,7 +43,7 @@ namespace mito::manifolds {
             // the number of quadrature points per element
             constexpr int n_quads = quadrature_rule_type::npoints;
 
-            // get cell parametrization under the manifold's coordinate system
+            // get cell parametrization under the manifold's coordinate map
             const auto phi = _parametrized_element.parametrization();
             // compute the derivative of the cell parametrization
             const auto J = functions::derivative(phi);

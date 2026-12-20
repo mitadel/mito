@@ -22,13 +22,13 @@ test()
     int reread_mesh_nodes = 0;
 
     {
-        // the coordinate system
-        auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+        // the coordinate map
+        auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
         // read summit mesh
         std::ifstream fileStream("rectangle.summit");
         auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>, galerkinT>(
-            fileStream, coord_system);
+            fileStream, coord_map);
 
         // get the original number of mesh cells
         original_mesh_cells = mesh.nCells();
@@ -38,16 +38,16 @@ test()
             mito::discrete::mesh_field<mito::tensor::scalar_t>(mesh, "field").size();
 
         // write summit mesh
-        mito::io::summit::writer("rectangle_summit_to_summit", mesh, coord_system);
+        mito::io::summit::writer("rectangle_summit_to_summit", mesh, coord_map);
     }
     {
-        // the coordinate system
-        auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+        // the coordinate map
+        auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
         // read the written summit mesh
         std::ifstream fileStream("rectangle_summit_to_summit.summit");
         auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>, galerkinT>(
-            fileStream, coord_system);
+            fileStream, coord_map);
 
         // erase rectangle copy file
         std::remove("rectangle_copy.summit");
@@ -61,7 +61,7 @@ test()
 
 #ifdef WITH_VTK
         // write mesh to vtk file
-        mito::io::vtk::grid_writer("rectangle_summit_to_summit", mesh, coord_system).write();
+        mito::io::vtk::grid_writer("rectangle_summit_to_summit", mesh, coord_map).write();
 #endif
     }
 

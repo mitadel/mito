@@ -18,8 +18,8 @@ using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
 TEST(Geometry, Triangle3D)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // build nodes
     constexpr auto x_0 = coordinate_system_t::coordinates({ 0.0, 0.0, 0.0 });
@@ -27,9 +27,9 @@ TEST(Geometry, Triangle3D)
     constexpr auto x_2 = coordinate_system_t::coordinates({ 1.0, 1.0, 1.0 });
 
     // build nodes of a triangle (counterclockwise order)
-    auto node_0 = mito::geometry::node(coord_system, x_0);
-    auto node_1 = mito::geometry::node(coord_system, x_1);
-    auto node_2 = mito::geometry::node(coord_system, x_2);
+    auto node_0 = mito::geometry::node(coord_map, x_0);
+    auto node_1 = mito::geometry::node(coord_map, x_1);
+    auto node_2 = mito::geometry::node(coord_map, x_2);
 
     // build triangle with a positive volume (reference triangle)
     auto triangle = mito::geometry::triangle(node_0, node_1, node_2);
@@ -42,7 +42,7 @@ TEST(Geometry, Triangle3D)
     constexpr auto w = metric_space_t::w;
 
     // get the director edges of this triangle and the point where they stem from
-    auto [point, directors] = mito::geometry::directors(triangle, coord_system);
+    auto [point, directors] = mito::geometry::directors(triangle, coord_map);
 
     // strip namespace from the placeholder for forms contractions
     using mito::tensor::_;

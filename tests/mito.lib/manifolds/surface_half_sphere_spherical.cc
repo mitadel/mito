@@ -20,23 +20,22 @@ static constexpr auto e_r =
 
 TEST(Manifolds, HalfSphereSpherical)
 {
-    // the coordinate system
-    auto cartesian_coord_system = mito::geometry::coordinate_system<cartesian_coordinates_t>();
+    // the coordinate map
+    auto cartesian_coord_map = mito::geometry::coordinate_map<cartesian_coordinates_t>();
 
     // read the mesh of a sphere
     std::ifstream fileStream("bottom_half_sphere.summit");
     auto mesh =
-        mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, cartesian_coord_system);
+        mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, cartesian_coord_map);
 
     // perform change of coordinates from cartesian to spherical
-    auto coord_system =
-        mito::geometry::coordinate_system<spherical_coordinates_t>(cartesian_coord_system);
+    auto coord_map = mito::geometry::coordinate_map<spherical_coordinates_t>(cartesian_coord_map);
 
     // the normal field to the submanifold
     constexpr auto normal_field = e_r;
 
     // create a submanifold on {mesh} with the appropriate normal field
-    auto manifold = mito::manifolds::submanifold(mesh, coord_system, normal_field);
+    auto manifold = mito::manifolds::submanifold(mesh, coord_map, normal_field);
 
     // compute the area of the manifold
     mito::tensor::scalar_t area = manifold.volume();

@@ -13,22 +13,22 @@ using coordinate_system_t = mito::geometry::cartesian<2>;
 using coordinates_t = coordinate_system_t::coordinates_t;
 
 
-TEST(CoordinateSystem, Cartesian)
+TEST(CoordinateMap, Cartesian)
 {
     // an empty cloud of points in 2D
     auto & point_cloud = mito::geometry::point_cloud<2>();
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // create and place two points
     auto point0 = point_cloud.point();
     auto point1 = point_cloud.point();
-    coord_system.place(point0, { 0.0, 1.0 });
-    coord_system.place(point1, { 1.0, 0.0 });
+    coord_map.place(point0, { 0.0, 1.0 });
+    coord_map.place(point1, { 1.0, 0.0 });
 
-    EXPECT_EQ(coordinate_system_t::coordinates({ 0.0, 1.0 }), coord_system.coordinates(point0));
-    EXPECT_EQ(coordinate_system_t::coordinates({ 1.0, 0.0 }), coord_system.coordinates(point1));
+    EXPECT_EQ(coordinate_system_t::coordinates({ 0.0, 1.0 }), coord_map.coordinates(point0));
+    EXPECT_EQ(coordinate_system_t::coordinates({ 1.0, 0.0 }), coord_map.coordinates(point1));
 }
 
 

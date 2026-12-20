@@ -14,13 +14,13 @@ using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
 
 TEST(VtkWriter, Mesh2D)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read summit mesh
     std::ifstream fileStream("rectangle.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_map);
 
     // write mesh to vtk file
-    mito::io::vtk::grid_writer("rectangle", mesh, coord_system).write();
+    mito::io::vtk::grid_writer("rectangle", mesh, coord_map).write();
 }

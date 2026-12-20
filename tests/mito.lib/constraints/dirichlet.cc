@@ -28,12 +28,12 @@ TEST(Constraints, Dirichlet)
     // make a channel
     journal::info_t channel("tests.dirichlet_constraints");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the mesh of a unit disk in 2D
     std::ifstream fileStream("disk_cartesian.summit");
-    auto mesh = mito::io::summit::reader<cell_t>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<cell_t>(fileStream, coord_map);
 
     // the value of the Dirichlet boundary condition
     auto bc_value = mito::functions::sqrt(x * x + y * y);
@@ -51,7 +51,7 @@ TEST(Constraints, Dirichlet)
         // loop on all the nodes of the cell
         for (const auto & node : nodes) {
             // get the position of the node
-            auto position = coord_system.coordinates(node->point());
+            auto position = coord_map.coordinates(node->point());
             // expect that the value of the Dirichlet boundary condition is equal to the radius of
             // the disk up to a reasonable tolerance
             EXPECT_NEAR(bc_value(position), 1.0, 1.e-12);

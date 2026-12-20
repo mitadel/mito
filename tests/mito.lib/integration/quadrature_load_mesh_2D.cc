@@ -25,13 +25,13 @@ TEST(Quadrature, LoadMeshTriangles)
     // make a channel
     journal::info_t channel("tests.quadrature");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // load mesh
     std::ifstream fileStream("square.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_system);
-    auto manifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_map);
+    auto manifold = mito::manifolds::manifold(mesh, coord_map, metric_space_t::w);
 
     // instantiate a scalar field
     auto f = mito::functions::cos(x_0 * x_1);

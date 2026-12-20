@@ -88,15 +88,15 @@ test_gradient_consistency(const auto & element)
 
 TEST(Fem, IsoparametricEmbeddedSegment)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system_t<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map_t<coordinates_t>();
 
-    // an atlas under the coordinate system
-    auto atlas = mito::manifolds::atlas<cell_t>(coord_system);
+    // an atlas under the coordinate map
+    auto atlas = mito::manifolds::atlas<cell_t>(coord_map);
 
     // build nodes for a diagonal segment from (0,0) to (3,4) - length 5
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 3.0, 4.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 3.0, 4.0 });
 
     // make a geometric simplex
     auto segment = mito::geometry::segment(node_0, node_1);

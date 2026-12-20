@@ -15,18 +15,18 @@ using coordinates_t = coordinate_system_t::coordinates_t;
 
 TEST(Barycenter, Segment1D)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // build two nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0 });
 
     // build a segment embedded in 1D
     auto segment = mito::geometry::segment(node_0, node_1);
 
     // compute the barycenter position
-    auto barycenter = mito::geometry::barycenter(segment, coord_system);
+    auto barycenter = mito::geometry::barycenter(segment, coord_map);
 
     // check that the barycenter position is correct
     EXPECT_TRUE(barycenter == coordinate_system_t::coordinates({ 0.5 }));

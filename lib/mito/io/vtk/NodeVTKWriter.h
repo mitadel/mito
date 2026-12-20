@@ -13,10 +13,10 @@ namespace mito::io::vtk {
     // should be generalized to write on any discretization node type, including nodes of higher
     // order elements
     template <
-        fem::function_space_c functionSpaceT, geometry::coordinate_system_c coordSystemT,
+        fem::function_space_c functionSpaceT, geometry::coordinate_map_c coordMapT,
         class vtkGridWriterT>
     requires(
-        utilities::same_dim_c<functionSpaceT, coordSystemT>
+        utilities::same_dim_c<functionSpaceT, coordMapT>
         && utilities::same_dim_c<functionSpaceT, vtkGridWriterT>)
     class NodeVTKWriter : public vtkGridWriterT {
       public:
@@ -28,8 +28,8 @@ namespace mito::io::vtk {
       private:
         // the element type
         using element_type = typename grid_type::finite_element_type::mesh_cell_type::simplex_type;
-        // the coordinate system type
-        using coord_system_type = coordSystemT;
+        // the coordinate map type
+        using coord_map_type = coordMapT;
         // the dimension of the physical space
         static constexpr int D = grid_type::dim;
         // the type of node
@@ -40,7 +40,7 @@ namespace mito::io::vtk {
 
       private:
         auto _create_vtk_grid(
-            const grid_type & function_space, const coord_system_type & coordinate_system)
+            const grid_type & function_space, const coord_map_type & coordinate_map)
         {
             // vtk points and cells
             auto pointsVtk = vtkSmartPointer<vtkPoints>::New();
@@ -60,7 +60,7 @@ namespace mito::io::vtk {
                     // if the point was inserted the map (i.e. not a duplicate)
                     if (inserted) {
                         // insert the new vtk point
-                        insert_vtk_point(coordinate_system.coordinates(node->point()), pointsVtk);
+                        insert_vtk_point(coordinate_map.coordinates(node->point()), pointsVtk);
                         // update global index for the vtk point
                         ++indexPointVtk;
                     }
@@ -104,10 +104,10 @@ namespace mito::io::vtk {
       public:
         NodeVTKWriter(
             std::string filename, const grid_type & function_space,
-            const coord_system_type & coord_system) :
+            const coord_map_type & coord_map) :
             grid_writer_type(filename)
         {
-            _create_vtk_grid(function_space, coord_system);
+            _create_vtk_grid(function_space, coord_map);
         }
 
         // accessor for the nodes

@@ -40,19 +40,19 @@ main()
     // make a channel
     journal::info_t channel("tests.poisson_square");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the mesh of a square in 2D
     std::ifstream fileStream("square.summit");
-    auto original_mesh = mito::io::summit::reader<cell_t>(fileStream, coord_system);
+    auto original_mesh = mito::io::summit::reader<cell_t>(fileStream, coord_map);
 
     // do one tetra mesh refinement
     const auto subdivisions = 1;
-    auto mesh = mito::mesh::tetra(original_mesh, coord_system, subdivisions);
+    auto mesh = mito::mesh::tetra(original_mesh, coord_map, subdivisions);
 
     // create the body manifold
-    auto manifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
+    auto manifold = mito::manifolds::manifold(mesh, coord_map, metric_space_t::w);
 
     // get the boundary mesh
     auto boundary_mesh = mito::mesh::boundary(mesh);
@@ -116,11 +116,11 @@ main()
 
 #ifdef WITH_VTK
     // the forcing term mesh field on the mesh (for visualization)
-    auto forcing = mito::discrete::mesh_field(mesh, coord_system, f, "forcing term");
+    auto forcing = mito::discrete::mesh_field(mesh, coord_map, f, "forcing term");
     // the exact solution mesh field on the mesh (for visualization)
-    auto exact_solution = mito::discrete::mesh_field(mesh, coord_system, u_ex, "exact solution");
+    auto exact_solution = mito::discrete::mesh_field(mesh, coord_map, u_ex, "exact solution");
     // write mesh to vtk file
-    auto writer = mito::io::vtk::field_writer("poisson_square_data", mesh, coord_system);
+    auto writer = mito::io::vtk::field_writer("poisson_square_data", mesh, coord_map);
     // sign {forcing} up with the writer
     writer.record(forcing);
     // sign {exact_solution} up with the writer
@@ -130,7 +130,7 @@ main()
 
     // write mesh to vtk file
     auto writer_solution =
-        mito::io::vtk::field_writer("poisson_square_solution", function_space, coord_system);
+        mito::io::vtk::field_writer("poisson_square_solution", function_space, coord_map);
     // sign {solution} up with the writer
     writer_solution.record(solution.nodal_values(), "numerical solution");
     // write output file

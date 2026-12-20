@@ -68,15 +68,15 @@ main(int argc, char ** argv)
     // make a channel
     journal::info_t channel("blocks.composition");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the mesh of a square in 2D
     std::ifstream fileStream("square.summit");
-    auto mesh = mito::io::summit::reader<cell_t>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<cell_t>(fileStream, coord_map);
 
     // create the body manifold
-    auto manifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
+    auto manifold = mito::manifolds::manifold(mesh, coord_map, metric_space_t::w);
 
     // get the boundary mesh
     auto boundary_mesh = mito::mesh::boundary(mesh);

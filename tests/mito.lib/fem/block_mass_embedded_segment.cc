@@ -19,16 +19,16 @@ using cell_t = mito::geometry::segment_t<2>;
 
 TEST(Fem, BlockMassEmbeddedSegment)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system_t<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map_t<coordinates_t>();
 
-    // an atlas under the coordinate system
-    auto atlas = mito::manifolds::atlas<cell_t>(coord_system);
+    // an atlas under the coordinate map
+    auto atlas = mito::manifolds::atlas<cell_t>(coord_map);
 
     // build nodes (unit-length diagonal segment embedded in 2D)
     constexpr auto inv_sqrt2 = 1.0 / std::sqrt(2.0);
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { inv_sqrt2, inv_sqrt2 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { inv_sqrt2, inv_sqrt2 });
 
     // make a geometric simplex
     auto segment = mito::geometry::segment(node_0, node_1);

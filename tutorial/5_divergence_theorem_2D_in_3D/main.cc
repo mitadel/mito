@@ -47,8 +47,8 @@ main()
     // the divergence of {f}
     auto div = divergence(f);
 
-    // the coordinate system
-    auto coord_system = geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 3D
     auto mesh = mesh::mesh<geometry::triangle_t<3>>();
@@ -71,11 +71,11 @@ main()
     */
 
     // build nodes
-    auto node_0 = geometry::node(coord_system, { 0.0, 0.0, 0.0 });
-    auto node_1 = geometry::node(coord_system, { 1.0, 0.0, 0.0 });
-    auto node_2 = geometry::node(coord_system, { 1.0, 1.0, 0.0 });
-    auto node_3 = geometry::node(coord_system, { 0.5, 0.5, 0.0 });
-    auto node_4 = geometry::node(coord_system, { 0.0, 1.0, 0.0 });
+    auto node_0 = geometry::node(coord_map, { 0.0, 0.0, 0.0 });
+    auto node_1 = geometry::node(coord_map, { 1.0, 0.0, 0.0 });
+    auto node_2 = geometry::node(coord_map, { 1.0, 1.0, 0.0 });
+    auto node_3 = geometry::node(coord_map, { 0.5, 0.5, 0.0 });
+    auto node_4 = geometry::node(coord_map, { 0.0, 1.0, 0.0 });
 
     // populate the mesh
     mesh.insert({ node_0, node_1, node_3 });
@@ -84,7 +84,7 @@ main()
     mesh.insert({ node_4, node_0, node_3 });
 
     // create the body manifold
-    auto bodyManifold = manifolds::submanifold(mesh, coord_system, e_2);
+    auto bodyManifold = manifolds::submanifold(mesh, coord_map, e_2);
     // create the body integrator
     auto bodyIntegrator = quadrature::integrator<GAUSS, 2>(bodyManifold);
 
@@ -105,7 +105,7 @@ main()
     auto boundary_mesh = mesh::boundary(mesh);
 
     // the boundary manifold
-    auto boundary_manifold = manifolds::submanifold(boundary_mesh, coord_system, e_2, n);
+    auto boundary_manifold = manifolds::submanifold(boundary_mesh, coord_map, e_2, n);
 
     // the boundary integrator
     auto boundary_integrator = quadrature::integrator<GAUSS, 2>(boundary_manifold);

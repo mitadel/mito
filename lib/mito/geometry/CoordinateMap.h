@@ -10,7 +10,7 @@
 namespace mito::geometry {
 
     template <coordinates_c coordT>
-    class CoordinateSystem {
+    class CoordinateMap {
       public:
         // a set of coordinates
         using coordinates_type = coordT;
@@ -28,36 +28,36 @@ namespace mito::geometry {
 
       public:
         // constructor
-        constexpr CoordinateSystem() : _coordinates_map() {}
+        constexpr CoordinateMap() : _coordinates_map() {}
 
         // constructor for change of coordinates
         template <coordinates_c otherCoordT>
         requires(coordT::dim == otherCoordT::dim)
-        constexpr CoordinateSystem(const CoordinateSystem<otherCoordT> & other_coord_sys) :
+        constexpr CoordinateMap(const CoordinateMap<otherCoordT> & other_coord_map) :
             _coordinates_map()
         {
-            // loop on the points and coordinates of the other coordinate system
-            for (const auto & [point, coord] : other_coord_sys) {
+            // loop on the points and coordinates of the other coordinate map
+            for (const auto & [point, coord] : other_coord_map) {
                 // store the same point with the transformed coordinates
                 place(point, transform_coordinates<coordT>(coord));
             }
         }
 
         // destructor
-        constexpr ~CoordinateSystem() = default;
+        constexpr ~CoordinateMap() = default;
 
       private:
         // delete copy constructor
-        constexpr CoordinateSystem(const CoordinateSystem<coordT> &) = delete;
+        constexpr CoordinateMap(const CoordinateMap<coordT> &) = delete;
 
         // delete move constructor
-        constexpr CoordinateSystem(CoordinateSystem<coordT> &&) noexcept = delete;
+        constexpr CoordinateMap(CoordinateMap<coordT> &&) noexcept = delete;
 
         // delete assignment operator
-        constexpr void operator=(const CoordinateSystem<coordT> &) = delete;
+        constexpr void operator=(const CoordinateMap<coordT> &) = delete;
 
         // delete move assignment operator
-        constexpr void operator=(CoordinateSystem<coordT> &&) noexcept = delete;
+        constexpr void operator=(CoordinateMap<coordT> &&) noexcept = delete;
 
       public:
         // place the {point} at location {coord}
@@ -69,9 +69,9 @@ namespace mito::geometry {
             // if the point was not inserted, then it is a duplicate
             if (ret.second == false) {
                 // report
-                journal::firewall_t firewall("geometry::CoordinateSystem::place");
+                journal::firewall_t firewall("geometry::CoordinateMap::place");
                 firewall << journal::at(__HERE__)
-                         << "Duplicate coordinates for same point in coordinate system."
+                         << "Duplicate coordinates for same point in coordinate map."
                          << journal::endl;
                 // do not allow duplicates for now
                 assert(false);

@@ -13,15 +13,15 @@ namespace mito::geometry {
     template <coordinates_c coordsT>
     class MetricSpace;
 
-    // class coordinate system
+    // class coordinate map
     template <coordinates_c coordT>
-    class CoordinateSystem;
+    class CoordinateMap;
 
-    // concept of a coordinate system
+    // concept of a coordinate map
     template <class F>
-    concept coordinate_system_c = requires(F c) {
-        // require that F only binds to {CoordinateSystem} specializations
-        []<coordinates_c coordT>(const CoordinateSystem<coordT> &) {
+    concept coordinate_map_c = requires(F c) {
+        // require that F only binds to {CoordinateMap} specializations
+        []<coordinates_c coordT>(const CoordinateMap<coordT> &) {
         }(c);
     };
 

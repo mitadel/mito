@@ -17,18 +17,18 @@ using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
 TEST(Manifolds, ElementView)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 2D
     auto mesh = mito::mesh::mesh<mito::geometry::triangle_t<2>>();
 
     // build nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0, 0.0 });
-    auto node_2 = mito::geometry::node(coord_system, { 1.0, 1.0 });
-    auto node_3 = mito::geometry::node(coord_system, { 0.5, 0.5 });
-    auto node_4 = mito::geometry::node(coord_system, { 0.0, 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0, 0.0 });
+    auto node_2 = mito::geometry::node(coord_map, { 1.0, 1.0 });
+    auto node_3 = mito::geometry::node(coord_map, { 0.5, 0.5 });
+    auto node_4 = mito::geometry::node(coord_map, { 0.0, 1.0 });
 
     // insert triangles in mesh
     mesh.insert({ node_0, node_1, node_3 });
@@ -37,7 +37,7 @@ TEST(Manifolds, ElementView)
     mesh.insert({ node_4, node_0, node_3 });
 
     // create a manifold on {mesh} with the appropriate metric volume form
-    auto manifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
+    auto manifold = mito::manifolds::manifold(mesh, coord_map, metric_space_t::w);
 
     // compute the volume of the manifold
     auto area = 0.0;
@@ -49,7 +49,7 @@ TEST(Manifolds, ElementView)
         // get the metric volume form of this element
         auto w = e.metric_volume_form();
         // get the director edges of this cell and the point where they stem from
-        auto [point, directors] = mito::geometry::directors(e.cell(), coord_system);
+        auto [point, directors] = mito::geometry::directors(e.cell(), coord_map);
         // compute the area of the cell
         area += 1.0 / 2 * w(point)(directors);
     }

@@ -101,10 +101,10 @@ PYBIND11_MODULE(mito, m)
         ;
 
 
-    // alias for a coordinate system in 2D
-    using coordinate_system_2D_t = mito::geometry::coordinate_system_t<coordinates_2D_t>;
-    // the mito coordinate system 2D
-    mito::py::class_<coordinate_system_2D_t>(m, "CoordinateSystem2D")
+    // alias for a coordinate map in 2D
+    using coordinate_map_2D_t = mito::geometry::coordinate_map_t<coordinates_2D_t>;
+    // the mito coordinate map 2D
+    mito::py::class_<coordinate_map_2D_t>(m, "CoordinateMap2D")
         // the default constructor
         .def(mito::py::init<>())
         // done
@@ -118,12 +118,11 @@ PYBIND11_MODULE(mito, m)
     // the mito Mesh interface
     mito::py::class_<mesh_triangle_2D_t>(m, "SimplicialMesh2D")
         // the default constructor
-        .def(mito::py::init([](std::string filename, coordinate_system_2D_t & coord_system) {
+        .def(mito::py::init([](std::string filename, coordinate_map_2D_t & coord_map) {
             // create an input stream
             auto fileStream = std::ifstream(filename);
             // read the mesh
-            return mesh_triangle_2D_t(
-                mito::io::summit::reader<cell_2D_t>(fileStream, coord_system));
+            return mesh_triangle_2D_t(mito::io::summit::reader<cell_2D_t>(fileStream, coord_map));
         }))
         // accessors
         // the cells; read-only property
@@ -146,9 +145,9 @@ PYBIND11_MODULE(mito, m)
         .def(
             // the implementation
             mito::py::init(
-                [](const mesh_triangle_2D_t & mesh, const coordinate_system_2D_t & coord_system) {
+                [](const mesh_triangle_2D_t & mesh, const coordinate_map_2D_t & coord_map) {
                     // create the manifold
-                    return mito::manifolds::manifold(mesh, coord_system, euclidean_metric_2D_t::w);
+                    return mito::manifolds::manifold(mesh, coord_map, euclidean_metric_2D_t::w);
                 }))
         // done
         ;

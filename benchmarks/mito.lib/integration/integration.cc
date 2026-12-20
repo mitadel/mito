@@ -42,17 +42,17 @@ main()
             (0,0)           (1,0)
         */
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 2D
     auto mesh = mito::mesh::mesh<mito::geometry::triangle_t<2>>();
 
     // build nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0, 0.0 });
-    auto node_2 = mito::geometry::node(coord_system, { 1.0, 1.0 });
-    auto node_3 = mito::geometry::node(coord_system, { 0.0, 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0, 0.0 });
+    auto node_2 = mito::geometry::node(coord_map, { 1.0, 1.0 });
+    auto node_3 = mito::geometry::node(coord_map, { 0.0, 1.0 });
 
     // insert cells in the mesh
     auto & cell0 = mesh.insert({ node_0, node_1, node_3 });
@@ -68,10 +68,10 @@ main()
 
     // do tetra mesh refinement
     const auto subdivisions = 2;
-    auto tetra_mesh = mito::mesh::tetra(mesh, coord_system, subdivisions);
+    auto tetra_mesh = mito::mesh::tetra(mesh, coord_map, subdivisions);
 
     // create manifold from the mesh
-    auto manifold = mito::manifolds::manifold(tetra_mesh, coord_system, metric_space_t::w);
+    auto manifold = mito::manifolds::manifold(tetra_mesh, coord_map, metric_space_t::w);
 
     // instantiate a scalar field
     auto f = mito::functions::cos(x_0 * x_1);

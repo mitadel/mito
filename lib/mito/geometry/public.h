@@ -33,7 +33,7 @@
 #include "coordinate_transformation.h"
 
 // classes implementation
-#include "CoordinateSystem.h"
+#include "CoordinateMap.h"
 #include "Point.h"
 #include "ReferenceSimplex.h"
 #include "GeometricSimplex.h"

@@ -13,23 +13,23 @@ using coordinates_t = mito::geometry::cartesian<3>::coordinates_t;
 
 TEST(Tetra, ZeroSubdivisions)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of tetrahedra in 3D
     auto mesh = mito::mesh::mesh<mito::geometry::tetrahedron_t<3>>();
 
     // vertices for one single tetrahedron
-    auto vertex0 = mito::geometry::node(coord_system, { 0.0, 0.0, 0.0 });
-    auto vertex1 = mito::geometry::node(coord_system, { 1.0, 0.0, 0.0 });
-    auto vertex2 = mito::geometry::node(coord_system, { 0.0, 1.0, 0.0 });
-    auto vertex3 = mito::geometry::node(coord_system, { 0.0, 0.0, 1.0 });
+    auto vertex0 = mito::geometry::node(coord_map, { 0.0, 0.0, 0.0 });
+    auto vertex1 = mito::geometry::node(coord_map, { 1.0, 0.0, 0.0 });
+    auto vertex2 = mito::geometry::node(coord_map, { 0.0, 1.0, 0.0 });
+    auto vertex3 = mito::geometry::node(coord_map, { 0.0, 0.0, 1.0 });
 
     // insert a tetrahedron in the mesh
     mesh.insert({ vertex0, vertex1, vertex2, vertex3 });
 
     // generate tetra mesh with 0 subdivisions
-    auto tetra_mesh = mito::mesh::tetra(mesh, coord_system, 0);
+    auto tetra_mesh = mito::mesh::tetra(mesh, coord_map, 0);
 
     // assert that the refined mesh has the same number of elements than the original one
     EXPECT_EQ(tetra_mesh.nCells(), mesh.nCells());

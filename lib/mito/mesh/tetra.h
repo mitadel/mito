@@ -23,8 +23,8 @@ namespace mito::mesh {
 
       public:
         // constructor
-        explicit EdgeMidnodes(geometry::coordinate_system_t<coordT> & coordinate_system) :
-            _coordinate_system(coordinate_system)
+        explicit EdgeMidnodes(geometry::coordinate_map_t<coordT> & coordinate_map) :
+            _coordinate_map(coordinate_map)
         {}
 
         // return the node at the midpoint of the edge {node_a}-{node_b}, creating it the first
@@ -42,7 +42,7 @@ namespace mito::mesh {
 
             // otherwise, create a new node at the midpoint and remember it
             auto node = geometry::node(
-                _coordinate_system, _coordinate_system.midpoint(node_a->point(), node_b->point()));
+                _coordinate_map, _coordinate_map.midpoint(node_a->point(), node_b->point()));
             _midnodes.emplace(edge, node);
 
             // all done
@@ -51,7 +51,7 @@ namespace mito::mesh {
 
       private:
         // the coordinate system where the midpoints are placed
-        geometry::coordinate_system_t<coordT> & _coordinate_system;
+        geometry::coordinate_map_t<coordT> & _coordinate_map;
         // the map from each edge (its nodes, sorted) to its midpoint node
         std::map<std::pair<node_type, node_type>, node_type> _midnodes;
     };
@@ -185,7 +185,7 @@ namespace mito::mesh {
     // cells that share an edge share its midpoint node, so a conforming mesh stays conforming
     template <class cellT, geometry::coordinates_c coordT>
     auto tetra(
-        const mesh_t<cellT> & mesh, geometry::coordinate_system_t<coordT> & coordinate_system,
+        const mesh_t<cellT> & mesh, geometry::coordinate_map_t<coordT> & coordinate_map,
         int n_refinements = 1) -> mesh_t<cellT>
     {
         // instantiate a new (empty) mesh for the refined mesh
@@ -206,7 +206,7 @@ namespace mito::mesh {
         }
 
         // the midpoint nodes, shared across all cells and refinement levels
-        EdgeMidnodes<coordT> midnodes(coordinate_system);
+        EdgeMidnodes<coordT> midnodes(coordinate_map);
 
         // loop on the cells of the mesh
         for (const auto & cell : mesh.cells()) {

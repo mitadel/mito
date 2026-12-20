@@ -48,18 +48,18 @@ TEST(Quadrature, Square)
         (0,0)           (1,0)
     */
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 2D
     auto mesh = mito::mesh::mesh<mito::geometry::triangle_t<2>>();
 
     // create nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0, 0.0 });
-    auto node_2 = mito::geometry::node(coord_system, { 1.0, 1.0 });
-    auto node_3 = mito::geometry::node(coord_system, { 0.5, 0.5 });
-    auto node_4 = mito::geometry::node(coord_system, { 0.0, 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0, 0.0 });
+    auto node_2 = mito::geometry::node(coord_map, { 1.0, 1.0 });
+    auto node_3 = mito::geometry::node(coord_map, { 0.5, 0.5 });
+    auto node_4 = mito::geometry::node(coord_map, { 0.0, 1.0 });
 
     // insert triangles in mesh
     mesh.insert({ node_0, node_1, node_3 });
@@ -68,7 +68,7 @@ TEST(Quadrature, Square)
     mesh.insert({ node_4, node_0, node_3 });
 
     // This instantiates a quad rule on the cells (pairing cell type and degree of exactness)
-    auto bodyManifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
+    auto bodyManifold = mito::manifolds::manifold(mesh, coord_map, metric_space_t::w);
     auto bodyIntegrator =
         mito::quadrature::integrator<GAUSS, 2 /* degree of exactness */>(bodyManifold);
 

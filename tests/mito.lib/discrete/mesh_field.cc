@@ -15,12 +15,12 @@ using coordinates_t = mito::geometry::cartesian<3>::coordinates_t;
 
 TEST(Discretization, NodalFieldSphere)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the mesh of a sphere
     std::ifstream fileStream("sphere.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, coord_map);
 
     // a mesh field on the mesh
     auto mesh_field = mito::discrete::mesh_field<mito::tensor::vector_t<3>>(mesh, "normal");
@@ -37,14 +37,14 @@ TEST(Discretization, NodalFieldSphere)
     // fill information in mesh field
     for (auto & [node, value] : mesh_field) {
         // get the coordinates of the node
-        auto & coordinates = coord_system.coordinates(node->point());
+        auto & coordinates = coord_map.coordinates(node->point());
         // compute the value of the normal field at those coordinates
         value = normal_field(coordinates);
     }
 
 #ifdef WITH_VTK
     // write mesh to vtk file
-    auto writer = mito::io::vtk::field_writer("sphere_mesh_field", mesh, coord_system);
+    auto writer = mito::io::vtk::field_writer("sphere_mesh_field", mesh, coord_map);
     // sign {mesh_field} up with the writer
     writer.record(mesh_field);
     // write output file

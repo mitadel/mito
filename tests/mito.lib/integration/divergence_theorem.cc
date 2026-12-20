@@ -55,18 +55,18 @@ TEST(DivergenceTheorem, Mesh2D)
         (0,0)           (1,0)
     */
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 2D
     auto mesh = mito::mesh::mesh<mito::geometry::triangle_t<2>>();
 
     // build nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0, 0.0 });
-    auto node_2 = mito::geometry::node(coord_system, { 1.0, 1.0 });
-    auto node_3 = mito::geometry::node(coord_system, { 0.5, 0.5 });
-    auto node_4 = mito::geometry::node(coord_system, { 0.0, 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0, 0.0 });
+    auto node_2 = mito::geometry::node(coord_map, { 1.0, 1.0 });
+    auto node_3 = mito::geometry::node(coord_map, { 0.5, 0.5 });
+    auto node_4 = mito::geometry::node(coord_map, { 0.0, 1.0 });
 
     // populate the mesh
     mesh.insert({ node_0, node_1, node_3 });
@@ -75,7 +75,7 @@ TEST(DivergenceTheorem, Mesh2D)
     mesh.insert({ node_4, node_0, node_3 });
 
     // create the body manifold
-    auto bodyManifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
+    auto bodyManifold = mito::manifolds::manifold(mesh, coord_map, metric_space_t::w);
     // create the body integrator
     auto bodyIntegrator =
         mito::quadrature::integrator<GAUSS, 2 /* degree of exactness */>(bodyManifold);
@@ -101,7 +101,7 @@ TEST(DivergenceTheorem, Mesh2D)
     auto boundary_mesh = mito::mesh::boundary(mesh);
 
     // the boundary manifold
-    auto boundary_manifold = mito::manifolds::submanifold(boundary_mesh, coord_system, n);
+    auto boundary_manifold = mito::manifolds::submanifold(boundary_mesh, coord_map, n);
 
     // the boundary integrator
     auto boundary_integrator =

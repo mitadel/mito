@@ -14,31 +14,29 @@ namespace mito::io::vtk {
     class GridVTKWriter;
 
     // class mesh writer
-    template <mesh::mesh_c meshT, geometry::coordinate_system_c coordSystemT, class vtkGridWriterT>
+    template <mesh::mesh_c meshT, geometry::coordinate_map_c coordMapT, class vtkGridWriterT>
     requires(
-        utilities::same_dim_c<meshT, coordSystemT> && utilities::same_dim_c<meshT, vtkGridWriterT>)
+        utilities::same_dim_c<meshT, coordMapT> && utilities::same_dim_c<meshT, vtkGridWriterT>)
     class MeshVTKWriter;
 
     // class point cloud writer
     template <
-        geometry::point_cloud_c cloudT, geometry::coordinate_system_c coordSystemT,
-        class vtkGridWriterT>
+        geometry::point_cloud_c cloudT, geometry::coordinate_map_c coordMapT, class vtkGridWriterT>
     requires(
-        utilities::same_dim_c<cloudT, coordSystemT>
-        && utilities::same_dim_c<cloudT, vtkGridWriterT>)
+        utilities::same_dim_c<cloudT, coordMapT> && utilities::same_dim_c<cloudT, vtkGridWriterT>)
     class PointCloudVTKWriter;
 
     // class node writer
     template <
-        fem::function_space_c functionSpaceT, geometry::coordinate_system_c coordSystemT,
+        fem::function_space_c functionSpaceT, geometry::coordinate_map_c coordMapT,
         class vtkGridWriterT>
     requires(
-        utilities::same_dim_c<functionSpaceT, coordSystemT>
+        utilities::same_dim_c<functionSpaceT, coordMapT>
         && utilities::same_dim_c<functionSpaceT, vtkGridWriterT>)
     class NodeVTKWriter;
 
     // class field writer
-    template <class gridWriterT, geometry::coordinate_system_c coordSystemT>
+    template <class gridWriterT, geometry::coordinate_map_c coordMapT>
     class FieldVTKWriter;
 
 #ifdef WITH_PARALLEL_VTK

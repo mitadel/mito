@@ -22,12 +22,12 @@ TEST(Quadrature, Segment2D)
     // make a channel
     journal::info_t channel("tests.quadrature_segment_2D");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // build nodes for a diagonal segment from (0,0) to (3,4) - length 5
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 3.0, 4.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 3.0, 4.0 });
 
     // make a geometric simplex
     auto segment = mito::geometry::segment(node_0, node_1);
@@ -50,7 +50,7 @@ TEST(Quadrature, Segment2D)
         [w, normal_field](const coordinates_t & x) { return w(x)(normal_field(x), _); });
 
     // This instantiates a quad rule on the cells (pairing cell type and degree of exactness)
-    auto manifold = mito::manifolds::manifold(mesh, coord_system, wS);
+    auto manifold = mito::manifolds::manifold(mesh, coord_map, wS);
 
     // a scalar field
     auto f_one = mito::functions::constant<coordinates_t>(1.0);
