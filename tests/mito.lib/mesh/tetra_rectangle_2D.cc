@@ -32,11 +32,11 @@ TEST(Tetra, Rectangle)
     EXPECT_EQ(tetra_mesh.nCells(), std::pow(4, subdivisions) * mesh.nCells());
 
     // loop over the mesh cells
-    auto volume = 0.0;
+    auto area = 0.0;
     for (const auto & cell : tetra_mesh.cells()) {
-        volume += mito::geometry::volume(cell, coord_system, metric_space_t::w);
+        area += mito::geometry::area(cell, coord_system, metric_space_t::w);
     }
 
     // check that the result of the calculation is correct
-    EXPECT_DOUBLE_EQ(volume, 0.00125);
+    EXPECT_DOUBLE_EQ(area, 0.00125);
 }

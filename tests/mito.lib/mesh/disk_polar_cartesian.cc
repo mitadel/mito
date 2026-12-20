@@ -32,7 +32,7 @@ area(std::string mesh_file_name) -> mito::tensor::scalar_t
     // loop over the mesh cells
     auto area = 0.0;
     for (const auto & cell : mesh.cells()) {
-        area += mito::geometry::volume(cell, coord_system, metric_space_t::w);
+        area += mito::geometry::area(cell, coord_system, metric_space_t::w);
     }
 
     // all done

@@ -74,20 +74,56 @@ namespace mito::geometry {
         return _directors(simplex, coordinate_system, tensor::make_integer_sequence<N>{});
     }
 
-    // computes the volume of {cell} given a coordinate system and a volume form
+    // computes the measure of {simplex} (length, area or volume, depending on its order) given a
+    // coordinate system and the metric volume form
     template <int N, int D, coordinates_c coordT>
     requires(coordT::dim == D)
-    constexpr auto volume(
+    constexpr auto measure(
         const geometric_simplex_t<N, D> & simplex, const coordinate_system_t<coordT> & coord_system,
         const /*TOFIX: tensor::p_form_field_c*/ auto & volume_form) -> tensor::scalar_t
     {
         // get the director edges of this cell and the point where they stem from
         auto [point, directors] = mito::geometry::directors(simplex, coord_system);
-        // compute the volume of a N-order simplicial cell as (1/N!) times the volume form
-        // contracted with the cell directors
-        auto volume = 1.0 / mito::tensor::factorial<N>() * volume_form(point)(directors);
+        // compute the measure of a N-order simplex as (1/N!) times the volume form contracted with
+        // the simplex directors
+        auto measure = 1.0 / mito::tensor::factorial<N>() * volume_form(point)(directors);
         // all done
-        return volume;
+        return measure;
+    }
+
+    // computes the length of {segment} given a coordinate system and the metric volume form
+    template <int D, coordinates_c coordT>
+    requires(coordT::dim == D)
+    constexpr auto length(
+        const geometric_simplex_t<1, D> & segment, const coordinate_system_t<coordT> & coord_system,
+        const /*TOFIX: tensor::p_form_field_c*/ auto & volume_form) -> tensor::scalar_t
+    {
+        // all done
+        return measure<1, D>(segment, coord_system, volume_form);
+    }
+
+    // computes the area of {triangle} given a coordinate system and the metric volume form
+    template <int D, coordinates_c coordT>
+    requires(coordT::dim == D)
+    constexpr auto area(
+        const geometric_simplex_t<2, D> & triangle,
+        const coordinate_system_t<coordT> & coord_system,
+        const /*TOFIX: tensor::p_form_field_c*/ auto & volume_form) -> tensor::scalar_t
+    {
+        // all done
+        return measure<2, D>(triangle, coord_system, volume_form);
+    }
+
+    // computes the volume of {tetrahedron} given a coordinate system and the metric volume form
+    template <int D, coordinates_c coordT>
+    requires(coordT::dim == D)
+    constexpr auto volume(
+        const geometric_simplex_t<3, D> & tetrahedron,
+        const coordinate_system_t<coordT> & coord_system,
+        const /*TOFIX: tensor::p_form_field_c*/ auto & volume_form) -> tensor::scalar_t
+    {
+        // all done
+        return measure<3, D>(tetrahedron, coord_system, volume_form);
     }
 
     // builds a geometric simplex based on a topological simplex {simplex} with the vertex-point
