@@ -102,10 +102,13 @@ function(mito_test_driver_pytest_check testfile)
     # register the test
     mito_test_driver(${testfile})
 
+    # generate the name of the test case that writes the output
+    mito_test_testcase(testWriter ${testfile})
+
     # generate the name of the target for the test
     mito_target_name(targetTest ${testfile})
 
-    # generate the name of the target for checking the output
+    # generate the name of the test case for checking the output
     string(APPEND targetScript "${targetTest}.pytest")
 
     # assemble the full path to the python file that does the check
@@ -122,10 +125,10 @@ function(mito_test_driver_pytest_check testfile)
         COMMAND ${BASH_PROGRAM} -c "pytest -v ${filepath}" WORKING_DIRECTORY ${test_workdir}
     )
 
-    # specify the order of execution
-    set_property(TEST ${targetScript} PROPERTY
-        DEPENDS ${targetTest}
-    )
+    # make the writer a fixture of the checker, so that the checker runs after the writer even
+    # under {ctest -j}, pulls the writer in when selected alone, and is skipped if the writer fails
+    set_property(TEST ${testWriter} PROPERTY FIXTURES_SETUP ${targetScript})
+    set_property(TEST ${targetScript} PROPERTY FIXTURES_REQUIRED ${targetScript})
 
     # register the runtime environment requirements
     set_property(TEST ${targetScript} PROPERTY ENVIRONMENT
