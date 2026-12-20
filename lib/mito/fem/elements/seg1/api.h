@@ -9,7 +9,7 @@
 
 namespace mito::fem {
 
-    // specialization of {isoparametric_finite_element_t} for first order segments
+    // specialization of {isoparametric_finite_element_t} on segments with degree-1 shape functions
     template <int D>
     struct isoparametric_finite_element_t<geometry::segment_t<D>, 1> {
 

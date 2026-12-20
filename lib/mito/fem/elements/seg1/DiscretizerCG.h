@@ -9,7 +9,7 @@
 
 namespace mito::fem {
 
-    // discretizer specialization for a segment in D dimensions with order 1 continuous Galerkin
+    // discretizer specialization for a segment in D dimensions with degree-1 continuous Galerkin
     template <int D>
     struct Discretizer<
         isoparametric_finite_element_t<geometry::segment_t<D>, 1>, discretization_t::CG> {
