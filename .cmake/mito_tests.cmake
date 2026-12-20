@@ -93,6 +93,9 @@ function(mito_test_driver_mpi testfile slots)
         ${MPIEXEC_PREFLAGS} $<TARGET_FILE:${target}> ${MPIEXEC_POSTFLAGS} ${ARGN}
         WORKING_DIRECTORY ${test_workdir})
 
+    # reserve one core per MPI rank, so that {ctest -j} does not oversubscribe the machine
+    set_property(TEST ${testname} PROPERTY PROCESSORS ${slots})
+
   # all done
 endfunction()
 

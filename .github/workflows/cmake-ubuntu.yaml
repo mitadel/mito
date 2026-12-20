@@ -174,7 +174,7 @@ jobs:
       - name: test mito
         run: |
           echo " -- testing mito"
-          ctest --output-on-failure -E postgres.ext
+          ctest --output-on-failure -j "$(nproc)" -E postgres.ext
         working-directory: ${{runner.temp}}/build
 
       - name: check mito app template
