@@ -23,13 +23,7 @@
                 "donjayamanne.githistory",
                 "github.vscode-pull-request-github",
                 "sonarsource.sonarlint-vscode"
-            ],
-            "settings": {
-                "C_Cpp.clang_format_path": "clang-format",
-                "[cpp]": {
-                    "editor.formatOnSave": true
-                }
-            }
+            ]
         }
     },
     "remoteUser": "user",
