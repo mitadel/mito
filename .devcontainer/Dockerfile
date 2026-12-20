@@ -34,7 +34,6 @@ RUN apt-get update && \
         bash-completion \
         clang-format \
         cmake-curses-gui \
-        gh \
         git \
         make \
         sudo \
