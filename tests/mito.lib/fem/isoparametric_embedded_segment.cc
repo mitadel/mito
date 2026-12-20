@@ -131,14 +131,14 @@ TEST(Fem, IsoparametricEmbeddedSegment)
         // assemble the finite element type
         using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
-        // first order isoparametric finite element on the embedded segment
+        // degree-1 isoparametric finite element on the embedded segment
         auto element_p1 = mito::fem::finite_element<finite_element_t>(
             element, { discretization_node_0, discretization_node_1 });
 
-        // check that first order shape functions are a partition of unity
+        // check that degree-1 shape functions are a partition of unity
         test_partition_of_unity(element_p1);
 
-        // check that the gradients of first order shape functions sum to 0.0
+        // check that the gradients of degree-1 shape functions sum to 0.0
         test_gradient_consistency(element_p1);
 
         // check the gradient values at the midpoint for the (0,0) to (3,4) segment

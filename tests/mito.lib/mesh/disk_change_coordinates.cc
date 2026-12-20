@@ -22,7 +22,7 @@ area_change_coordinates(std::string mesh_file_name) -> mito::tensor::scalar_t
     // a {coordT1} coordinate map
     auto coord_map = mito::geometry::coordinate_map<coordT1>();
 
-    // read the mesh in its native coordinates system {coordT1}
+    // read the mesh in its native coordinate system {coordT1}
     auto filestream = std::ifstream(mesh_file_name);
     auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(filestream, coord_map);
 

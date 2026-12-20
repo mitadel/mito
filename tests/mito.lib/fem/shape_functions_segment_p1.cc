@@ -7,7 +7,7 @@
 #include <mito.h>
 
 
-// first order shape functions type
+// degree-1 shape functions type
 using shape_t = mito::fem::ShapeSegmentP1;
 // the parametric coordinates type
 using parametric_coordinates_type = shape_t::reference_element_type::parametric_coordinates_type;
@@ -15,7 +15,7 @@ using parametric_coordinates_type = shape_t::reference_element_type::parametric_
 
 TEST(Fem, ShapeSegmentP1)
 {
-    // first order shape functions
+    // degree-1 shape functions
     constexpr auto element = shape_t();
 
     // node 0 in parametric coordinates

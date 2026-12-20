@@ -18,7 +18,7 @@ namespace mito::manifolds {
         using cell_type = cellT;
         // typedef for a set of coordinates
         using coordinates_type = coordsT;
-        // typedef for a coordinates system
+        // the coordinate map type
         using coordinate_map_type = geometry::coordinate_map_t<coordinates_type>;
 
       public:

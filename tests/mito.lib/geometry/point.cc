@@ -36,7 +36,7 @@ TEST(Point, TestPoint)
     // check that the computed distance of the two points is correct
     EXPECT_DOUBLE_EQ(mito::geometry::distance(point_0, point_1, coord_map), std::sqrt(2.0));
 
-    // transform coordinates to a polar coordinate map
+    // convert the coordinate map to polar coordinates
     auto polar_coord_map = mito::geometry::coordinate_map<polar_coordinates_t>(coord_map);
 
     // check the distances do not change

@@ -38,7 +38,7 @@ namespace mito::manifolds {
         using cells_type = mesh_type::cells_type;
         // typedef for the atlas
         using atlas_type = atlas_t<cell_type, coordinates_type>;
-        // typedef for a coordinates system
+        // the coordinate map type
         using coordinate_map_type = atlas_type::coordinate_map_type;
 
       public:

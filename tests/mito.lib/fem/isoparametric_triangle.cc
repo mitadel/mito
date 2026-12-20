@@ -119,14 +119,14 @@ TEST(Fem, IsoparametricTriangle)
         // assemble the finite element type
         using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
-        // first order isoparametric finite element
+        // degree-1 isoparametric finite element
         auto element_p1 = mito::fem::finite_element<finite_element_t>(
             element, { discretization_node_0, discretization_node_1, discretization_node_2 });
 
-        // check that first order shape functions are a partition of unity
+        // check that degree-1 shape functions are a partition of unity
         test_partition_of_unity(element_p1);
 
-        // check that the gradients of first order shape functions sum to 0.0
+        // check that the gradients of degree-1 shape functions sum to 0.0
         test_gradient_consistency(element_p1);
     }
 
@@ -144,15 +144,15 @@ TEST(Fem, IsoparametricTriangle)
         // assemble the finite element type
         using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
-        // second order isoparametric finite element
+        // degree-2 isoparametric finite element
         auto element_p2 = mito::fem::finite_element<finite_element_t>(
             element, { discretization_node_0, discretization_node_1, discretization_node_2,
                        discretization_node_3, discretization_node_4, discretization_node_5 });
 
-        // check that second order shape functions are a partition of unity
+        // check that degree-2 shape functions are a partition of unity
         test_partition_of_unity(element_p2);
 
-        // check that the gradients of second order shape functions sum to 0.0
+        // check that the gradients of degree-2 shape functions sum to 0.0
         test_gradient_consistency(element_p2);
     }
 

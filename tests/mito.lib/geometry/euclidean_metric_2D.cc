@@ -30,7 +30,7 @@ area(
     auto director0 = x1 - x0;
     auto director1 = x2 - x0;
 
-    // compute volume of triangle
+    // compute area of triangle
     auto area = 1. / 2. * w(director0, director1);
 
     // all done

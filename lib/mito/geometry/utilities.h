@@ -9,7 +9,7 @@
 
 namespace mito::geometry {
 
-    // compute the barycenter of a cell, given a geometry
+    // compute the barycenter of a cell, given a coordinate map
     template <class cellT, coordinates_c coordT>
     constexpr auto barycenter(const cellT & cell, const coordinate_map_t<coordT> & coordinate_map)
         -> coordT
@@ -77,11 +77,11 @@ namespace mito::geometry {
     template <int N, int D, coordinates_c coordT>
     requires(coordT::dim == D)
     constexpr auto measure(
-        const geometric_simplex_t<N, D> & simplex, const coordinate_map_t<coordT> & coord_map,
+        const geometric_simplex_t<N, D> & simplex, const coordinate_map_t<coordT> & coordinate_map,
         const /*TOFIX: tensor::p_form_field_c*/ auto & volume_form) -> tensor::scalar_t
     {
         // get the director edges of this cell and the point where they stem from
-        auto [point, directors] = mito::geometry::directors(simplex, coord_map);
+        auto [point, directors] = mito::geometry::directors(simplex, coordinate_map);
         // compute the measure of a N-order simplex as (1/N!) times the volume form contracted with
         // the simplex directors
         auto measure = 1.0 / mito::tensor::factorial<N>() * volume_form(point)(directors);
