@@ -31,6 +31,9 @@
     "postCreateCommand": "git config blame.ignoreRevsFile .git-blame-ignore-revs",
     "features": {
         // claude code, with its state persisted across rebuilds
-        "./claude-code": {}
+        "./claude-code": {},
+        // the github cli, from github's own releases: ubuntu's {gh} lags far behind, and versions
+        // that still query the retired Projects (classic) fail in {gh issue view} and {gh pr edit}
+        "ghcr.io/devcontainers/features/github-cli:1": {}
     }
 }
