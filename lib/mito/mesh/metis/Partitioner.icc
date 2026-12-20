@@ -40,17 +40,17 @@ mito::mesh::metis::Partitioner<meshT>::_populate_vertices_map(const mesh_type & 
 
 template <class meshT>
 auto
-mito::mesh::metis::Partitioner<meshT>::_populate_element_connectivity(
+mito::mesh::metis::Partitioner<meshT>::_populate_cell_connectivity(
     const auto & cells, const auto & vertex_to_id) -> auto
 {
     // get the total number of cells in the mesh
-    int n_elements = std::size(cells);
+    int n_cells = std::size(cells);
 
-    // number of vertices per element in this mesh type
-    int n_vertices_per_element = mesh_type::n_vertices;
+    // number of vertices per cell in this mesh type
+    int n_vertices_per_cell = mesh_type::n_vertices;
 
-    // the element connectivity
-    std::vector<int> element_connectivity(n_elements * n_vertices_per_element);
+    // the cell connectivity
+    std::vector<int> cell_connectivity(n_cells * n_vertices_per_cell);
 
     // cell counter
     int e = 0;
@@ -59,8 +59,8 @@ mito::mesh::metis::Partitioner<meshT>::_populate_element_connectivity(
         // node counter
         int v = 0;
         for (const auto & node : cell.nodes()) {
-            // populate element connectivity with the id of each of its vertices
-            element_connectivity[n_vertices_per_element * e + v] = vertex_to_id.at(node->vertex());
+            // populate cell connectivity with the id of each of its vertices
+            cell_connectivity[n_vertices_per_cell * e + v] = vertex_to_id.at(node->vertex());
             // increment
             ++v;
         }
@@ -70,29 +70,28 @@ mito::mesh::metis::Partitioner<meshT>::_populate_element_connectivity(
     }
 
     // all done
-    return element_connectivity;
+    return cell_connectivity;
 }
 
 template <class meshT>
 auto
 mito::mesh::metis::Partitioner<meshT>::_metis_paint_partition(
-    std::vector<int> & element_connectivity, int n_vertices, int n_elements, int n_partitions)
-    -> auto
+    std::vector<int> & cell_connectivity, int n_vertices, int n_cells, int n_partitions) -> auto
 {
     // idx_t objval;
-    std::vector<idx_t> painting(n_elements, 0);
+    std::vector<idx_t> painting(n_cells, 0);
 
-    // METIS common nodes that two elements must share to be considered adjacent elements
+    // METIS common nodes that two cells must share to be considered adjacent cells
     // NOTE: not general: n_common is equal to simplex order only in case of simplicial cells
     int n_common = mesh_type::order;
 
-    // number of vertices per element in this mesh type
-    int n_vertices_per_element = mesh_type::n_vertices;
+    // number of vertices per cell in this mesh type
+    int n_vertices_per_cell = mesh_type::n_vertices;
 
-    std::vector<int> element_index(n_elements + 1, 0);
+    std::vector<int> cell_index(n_cells + 1, 0);
     int node_index = 0;
-    for (size_t i = 0; i < std::size(element_index); ++i, node_index += n_vertices_per_element) {
-        element_index[i] = node_index;
+    for (size_t i = 0; i < std::size(cell_index); ++i, node_index += n_vertices_per_cell) {
+        cell_index[i] = node_index;
     }
 
     // Define the options for METIS
@@ -106,8 +105,8 @@ mito::mesh::metis::Partitioner<meshT>::_metis_paint_partition(
     std::vector<int> npart(n_vertices, 0);
 
     [[maybe_unused]] int metisResult = METIS_PartMeshDual(
-        &n_elements, &n_vertices, element_index.data(), element_connectivity.data(), NULL, NULL,
-        &n_common, &n_partitions, NULL, options, &edgecut, painting.data(), npart.data());
+        &n_cells, &n_vertices, cell_index.data(), cell_connectivity.data(), NULL, NULL, &n_common,
+        &n_partitions, NULL, options, &edgecut, painting.data(), npart.data());
 
     // assert that metis ran correctly
     assert(metisResult == 1);
@@ -124,7 +123,7 @@ mito::mesh::metis::Partitioner<meshT>::_create_partitioned_mesh(
     // an empty mesh of same type of the original mesh
     mesh_type partitioned_mesh;
 
-    // fill in partitioned mesh with the element with painting {n_rank}
+    // fill in partitioned mesh with the cells with painting {n_rank}
     int e = 0;
     for (const auto & cell : cells) {
         // if the painting matches the {n_rank} requested
@@ -164,17 +163,17 @@ mito::mesh::metis::Partitioner<meshT>::partition(
     // get the mesh cells
     auto & cells = mesh.cells();
 
-    // populate elements connectivity
-    auto connectivity = _populate_element_connectivity(cells, vertex_to_id);
+    // populate the cell connectivity
+    auto connectivity = _populate_cell_connectivity(cells, vertex_to_id);
 
     // get the total number of cells in the mesh
-    int n_elements = std::size(cells);
+    int n_cells = std::size(cells);
 
     // get the total number of vertices in the mesh
     int n_vertices = std::size(vertex_to_id);
 
     // call metis partitioner
-    auto painting = _metis_paint_partition(connectivity, n_vertices, n_elements, n_partitions);
+    auto painting = _metis_paint_partition(connectivity, n_vertices, n_cells, n_partitions);
 
     // create a subdivision of {mesh} with the computed {painting}
     auto partitioned_mesh = _create_partitioned_mesh(cells, painting, n_rank);

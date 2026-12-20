@@ -17,7 +17,7 @@ namespace mito::mesh {
         using cell_type = cellT;
         // publish the order of the cell
         static constexpr int order = cell_type::order;
-        // publish the number of vertices per element
+        // publish the number of vertices per cell
         static constexpr int n_vertices = cell_type::n_vertices;
         // the type of vertex
         using vertex_type = cell_type::vertex_type;
