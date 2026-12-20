@@ -12,22 +12,24 @@ using namespace mito::fields;
 using namespace mito::operators;
 using mito::quadrature::GAUSS;
 
-// the type of coordinates
-using coordinates_t = geometry::cartesian<3>::coordinates_t;
+// cartesian coordinate system in 3D
+using coordinate_system_t = geometry::cartesian<3>;
+// cartesian coordinates in 3D
+using coordinates_t = coordinate_system_t::coordinates_t;
 
 // the {x} function in 3D cartesian coordinates
-constexpr auto x_0 = geometry::cartesian<3>::x;
+constexpr auto x_0 = coordinate_system_t::x;
 // the {y} function in 3D cartesian coordinates
-constexpr auto x_1 = geometry::cartesian<3>::y;
+constexpr auto x_1 = coordinate_system_t::y;
 // the {z} function in 3D cartesian coordinates
-constexpr auto x_2 = geometry::cartesian<3>::z;
+constexpr auto x_2 = coordinate_system_t::z;
 
 // the {e_0} unit vector in 3D
-constexpr auto e_0 = geometry::cartesian<3>::e_x;
+constexpr auto e_0 = coordinate_system_t::e_x;
 // the {e_1} unit vector in 3D
-constexpr auto e_1 = geometry::cartesian<3>::e_y;
+constexpr auto e_1 = coordinate_system_t::e_y;
 // the {e_2} unit vector in 3D
-constexpr auto e_2 = geometry::cartesian<3>::e_z;
+constexpr auto e_2 = coordinate_system_t::e_z;
 
 
 int

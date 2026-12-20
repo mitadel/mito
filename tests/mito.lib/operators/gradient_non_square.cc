@@ -7,9 +7,17 @@
 #include <mito/operators.h>
 
 
+// cartesian coordinate system in 3D
+using coordinate_system_t = mito::geometry::cartesian<3>;
 // the type of coordinates
-using coordinates_t = mito::geometry::cartesian<3>::coordinates_t;
+using coordinates_t = coordinate_system_t::coordinates_t;
 
+// the {x} function in 3D
+constexpr auto x0 = coordinate_system_t::x;
+// the {y} function in 3D
+constexpr auto x1 = coordinate_system_t::y;
+// the {z} function in 3D
+constexpr auto x2 = coordinate_system_t::z;
 
 // the basis for vectors in 2D
 static constexpr auto e_0 = mito::tensor::e_0<2>;
@@ -36,15 +44,6 @@ TEST(Gradient, NonSquare)
 
     // the cosine function
     constexpr auto cos = mito::functions::cos;
-
-    // the {x} function in 3D
-    constexpr auto x0 = mito::geometry::cartesian<3>::x;
-
-    // the {y} function in 3D
-    constexpr auto x1 = mito::geometry::cartesian<3>::y;
-
-    // the {z} function in 3D
-    constexpr auto x2 = mito::geometry::cartesian<3>::z;
 
     // a vector field
     constexpr auto f = (sin(x0 * x1) + x2) * e_0 + (cos(x0 * x1) - x2) * e_1;

@@ -10,9 +10,15 @@
 #include <mito/operators.h>
 
 
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
 // the type of coordinates
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+using coordinates_t = coordinate_system_t::coordinates_t;
 
+// the {x} function in 2D
+constexpr auto x0 = coordinate_system_t::x;
+// the {y} function in 2D
+constexpr auto x1 = coordinate_system_t::y;
 
 auto
 random_coordinate()
@@ -41,10 +47,6 @@ laplacian_baseline(const coordinates_t & x)
 auto
 laplacian_mito(const coordinates_t & x)
 {
-    // the {x} function in 2D
-    constexpr auto x0 = mito::geometry::cartesian<2>::x;
-    // the {y} function in 2D
-    constexpr auto x1 = mito::geometry::cartesian<2>::y;
 
     // a scalar field
     constexpr auto f = mito::functions::pow<4>(x0 * x1);

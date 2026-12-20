@@ -12,8 +12,10 @@ using mito::tensor::vector_t;
 using mito::real;
 using mito::quadrature::GAUSS;
 
-// cartesian coordinates in 3D
-using coordinates_t = mito::geometry::cartesian<3>::coordinates_t;
+// cartesian coordinate system in 3D
+using coordinate_system_t = mito::geometry::cartesian<3>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 
 
 TEST(Quadrature, Square)
@@ -45,11 +47,11 @@ TEST(Quadrature, Square)
     auto mesh = mito::mesh::mesh<mito::geometry::triangle_t<3>>();
 
     // build coordinates
-    constexpr auto x_0 = mito::geometry::cartesian<3>::coordinates({ 0.0, 0.0, 0.0 });
-    constexpr auto x_1 = mito::geometry::cartesian<3>::coordinates({ 1.0, 0.0, 1.0 });
-    constexpr auto x_2 = mito::geometry::cartesian<3>::coordinates({ 1.0, 1.0, 1.0 });
-    constexpr auto x_3 = mito::geometry::cartesian<3>::coordinates({ 0.5, 0.5, 0.5 });
-    constexpr auto x_4 = mito::geometry::cartesian<3>::coordinates({ 0.0, 1.0, 0.0 });
+    constexpr auto x_0 = coordinate_system_t::coordinates({ 0.0, 0.0, 0.0 });
+    constexpr auto x_1 = coordinate_system_t::coordinates({ 1.0, 0.0, 1.0 });
+    constexpr auto x_2 = coordinate_system_t::coordinates({ 1.0, 1.0, 1.0 });
+    constexpr auto x_3 = coordinate_system_t::coordinates({ 0.5, 0.5, 0.5 });
+    constexpr auto x_4 = coordinate_system_t::coordinates({ 0.0, 1.0, 0.0 });
 
     // create nodes
     auto node_0 = mito::geometry::node(coord_system, x_0);

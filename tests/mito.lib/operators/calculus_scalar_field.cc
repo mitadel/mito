@@ -7,8 +7,15 @@
 #include <mito/operators.h>
 
 
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
 // the type of coordinates
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+using coordinates_t = coordinate_system_t::coordinates_t;
+
+// the {x} function in 2D
+constexpr auto x0 = coordinate_system_t::x;
+// the {y} function in 2D
+constexpr auto x1 = coordinate_system_t::y;
 
 
 // the basis for vectors in 2D
@@ -25,10 +32,6 @@ TEST(Laplacian, ScalarFields)
     constexpr auto sin = mito::functions::sin;
     // the cosine function
     constexpr auto cos = mito::functions::cos;
-    // the {x} function in 2D
-    constexpr auto x0 = mito::geometry::cartesian<2>::x;
-    // the {y} function in 2D
-    constexpr auto x1 = mito::geometry::cartesian<2>::y;
 
     // a scalar field
     constexpr auto f = sin(x0 * x1);

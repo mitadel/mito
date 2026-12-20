@@ -7,8 +7,10 @@
 #include <mito/geometry.h>
 
 
-// cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 
 
 TEST(Barycenter, Triangle2D)
@@ -28,7 +30,7 @@ TEST(Barycenter, Triangle2D)
     auto barycenter = mito::geometry::barycenter(triangle, coord_system);
 
     // check that the barycenter position is correct
-    EXPECT_TRUE(barycenter == mito::geometry::cartesian<2>::coordinates({ 0.5, 1.0 / 6.0 }));
+    EXPECT_TRUE(barycenter == coordinate_system_t::coordinates({ 0.5, 1.0 / 6.0 }));
 
     // all done
     return;

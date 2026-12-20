@@ -7,15 +7,17 @@
 #include <mito.h>
 
 
-// cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 // the euclidean metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
 // the {x} function in 2D
-constexpr auto x_0 = mito::geometry::cartesian<2>::x;
+constexpr auto x_0 = coordinate_system_t::x;
 // the {y} function in 2D
-constexpr auto x_1 = mito::geometry::cartesian<2>::y;
+constexpr auto x_1 = coordinate_system_t::y;
 
 
 TEST(Quadrature, LoadMeshTriangles)

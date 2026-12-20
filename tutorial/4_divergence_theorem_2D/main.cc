@@ -12,20 +12,24 @@ using namespace mito::fields;
 using namespace mito::operators;
 using mito::quadrature::GAUSS;
 
-// the type of coordinates
-using coordinates_t = geometry::cartesian<2>::coordinates_t;
-// the euclidean metric space type
-using metric_space_t = geometry::euclidean_metric_space<coordinates_t>;
+
+// cartesian coordinate system in 2D
+using coordinate_system_t = geometry::cartesian<2>;
+// cartesian coordinates in 2D
+using coordinates_t = coordinate_system_t::coordinates_t;
 
 // the {x} function in 2D cartesian coordinates
-constexpr auto x_0 = geometry::cartesian<2>::x;
+constexpr auto x_0 = coordinate_system_t::x;
 // the {y} function in 2D cartesian coordinates
-constexpr auto x_1 = geometry::cartesian<2>::y;
+constexpr auto x_1 = coordinate_system_t::y;
 
 // the {e_0} unit vector in 2D
-constexpr auto e_0 = geometry::cartesian<2>::e_x;
+constexpr auto e_0 = coordinate_system_t::e_x;
 // the {e_1} unit vector in 2D
-constexpr auto e_1 = geometry::cartesian<2>::e_y;
+constexpr auto e_1 = coordinate_system_t::e_y;
+
+// the euclidean metric space type
+using metric_space_t = geometry::euclidean_metric_space<coordinates_t>;
 
 
 int

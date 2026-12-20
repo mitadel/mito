@@ -7,8 +7,10 @@
 #include <mito/geometry.h>
 
 
-// cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 
 
 TEST(CoordinateSystem, Cartesian)
@@ -25,10 +27,8 @@ TEST(CoordinateSystem, Cartesian)
     coord_system.place(point0, { 0.0, 1.0 });
     coord_system.place(point1, { 1.0, 0.0 });
 
-    EXPECT_EQ(
-        mito::geometry::cartesian<2>::coordinates({ 0.0, 1.0 }), coord_system.coordinates(point0));
-    EXPECT_EQ(
-        mito::geometry::cartesian<2>::coordinates({ 1.0, 0.0 }), coord_system.coordinates(point1));
+    EXPECT_EQ(coordinate_system_t::coordinates({ 0.0, 1.0 }), coord_system.coordinates(point0));
+    EXPECT_EQ(coordinate_system_t::coordinates({ 1.0, 0.0 }), coord_system.coordinates(point1));
 }
 
 

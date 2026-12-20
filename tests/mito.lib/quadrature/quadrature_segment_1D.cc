@@ -7,8 +7,14 @@
 #include <mito/quadrature.h>
 
 
-// cartesian coordinates in 1D
-using coordinates_t = mito::geometry::cartesian<1>::coordinates_t;
+// cartesian coordinate system in 1D
+using coordinate_system_t = mito::geometry::cartesian<1>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
+
+// the {x} function in 1D
+constexpr auto x_0 = coordinate_system_t::x;
+
 // the euclidean metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
@@ -16,9 +22,6 @@ using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 using mito::tensor::vector_t;
 using mito::real;
 using mito::quadrature::GAUSS;
-
-// the {x} function in 1D
-constexpr auto x_0 = mito::geometry::cartesian<1>::x;
 
 
 TEST(Quadrature, Segment)

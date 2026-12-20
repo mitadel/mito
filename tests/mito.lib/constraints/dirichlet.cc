@@ -9,16 +9,18 @@
 #include <mito/io.h>
 
 
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
 // the type of coordinates
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+using coordinates_t = coordinate_system_t::coordinates_t;
 // the type of cell
 using cell_t = mito::geometry::triangle_t<2>;
 
 
 // the function extracting the x component of a 2D vector
-constexpr auto x = mito::geometry::cartesian<2>::x;
+constexpr auto x = coordinate_system_t::x;
 // the function extracting the y component of a 2D vector
-constexpr auto y = mito::geometry::cartesian<2>::y;
+constexpr auto y = coordinate_system_t::y;
 
 
 TEST(Constraints, Dirichlet)

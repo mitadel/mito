@@ -7,8 +7,10 @@
 #include <mito.h>
 
 
-// cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 // the euclidean metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
@@ -19,9 +21,9 @@ constexpr int degree = 1;
 // assemble the finite element type
 using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 // the x scalar field in 2D
-constexpr auto x = mito::geometry::cartesian<2>::x;
+constexpr auto x = coordinate_system_t::x;
 // the y scalar field in 2D
-constexpr auto y = mito::geometry::cartesian<2>::y;
+constexpr auto y = coordinate_system_t::y;
 
 
 TEST(Fem, FemField)

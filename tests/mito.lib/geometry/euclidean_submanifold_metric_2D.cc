@@ -9,8 +9,10 @@
 #include <vector>
 
 
-// cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 
 // the basis for vectors
 static constexpr auto e_x = mito::tensor::e_0<2>;
@@ -52,8 +54,8 @@ TEST(Tensor, EuclideanSubmanifoldMetric2D)
     auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
 
     // pick two sets of coordinates
-    constexpr auto x_0 = mito::geometry::cartesian<2>::coordinates({ 0.0, 0.0 });
-    constexpr auto x_1 = mito::geometry::cartesian<2>::coordinates({ 3.0, 4.0 });
+    constexpr auto x_0 = coordinate_system_t::coordinates({ 0.0, 0.0 });
+    constexpr auto x_1 = coordinate_system_t::coordinates({ 3.0, 4.0 });
 
     // assemble the normal vector to the submanifold from tangent
     constexpr auto tangent_vector = x_1 - x_0;
@@ -170,8 +172,8 @@ TEST(Tensor, EuclideanSubmanifoldMetric2DEdgeCases)
     // run all test cases
     for (const auto & tc : test_cases) {
         SCOPED_TRACE(tc.description);
-        auto x0 = mito::geometry::cartesian<2>::coordinates({ tc.x0, tc.y0 });
-        auto x1 = mito::geometry::cartesian<2>::coordinates({ tc.x1, tc.y1 });
+        auto x0 = coordinate_system_t::coordinates({ tc.x0, tc.y0 });
+        auto x1 = coordinate_system_t::coordinates({ tc.x1, tc.y1 });
         test_segment(coord_system, w, x0, x1, tc.expected_length);
     }
 }
