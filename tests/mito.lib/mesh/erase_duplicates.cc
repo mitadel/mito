@@ -27,41 +27,41 @@ TEST(Mesh, EraseDuplicates)
     // insert a triangle in mesh
     mesh.insert({ node_0, node_1, node_2 });
 
-    // insert a geometrical duplicate (which is also a topological duplicate)
+    // insert an oriented duplicate (which is also a duplicate)
     mesh.insert({ node_0, node_1, node_2 });
 
     // expect to find 2 cells in the mesh
     EXPECT_EQ(mesh.nCells(), 2);
 
-    // erase geometrical duplicates
-    mesh.erase_geometrical_duplicates();
+    // erase oriented duplicates
+    mesh.erase_oriented_duplicates();
 
     // expect to find 1 cell in the mesh
     EXPECT_EQ(mesh.nCells(), 1);
 
-    // insert a geometrical duplicate (which is also a topological duplicate)
+    // insert an oriented duplicate (which is also a duplicate)
     mesh.insert({ node_0, node_1, node_2 });
 
     // expect to find 2 cells in the mesh
     EXPECT_EQ(mesh.nCells(), 2);
 
-    // erase topological duplicates
-    mesh.erase_topological_duplicates();
+    // erase duplicates
+    mesh.erase_duplicates();
 
     // expect to find 1 cell in the mesh
     EXPECT_EQ(mesh.nCells(), 1);
 
-    // insert a topological duplicate (which is not a geometrical duplicate)
+    // insert a duplicate (which is not an oriented duplicate)
     mesh.insert({ node_1, node_0, node_2 });
 
-    // erase geometrical duplicates
-    mesh.erase_geometrical_duplicates();
+    // erase oriented duplicates
+    mesh.erase_oriented_duplicates();
 
-    // expect to find 1 cell in the mesh
+    // expect to find 2 cells in the mesh
     EXPECT_EQ(mesh.nCells(), 2);
 
-    // erase topological duplicates
-    mesh.erase_topological_duplicates();
+    // erase duplicates
+    mesh.erase_duplicates();
 
     // expect to find 1 cell in the mesh
     EXPECT_EQ(mesh.nCells(), 1);
