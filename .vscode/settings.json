@@ -8,6 +8,7 @@
     "cSpell.words": [
         "submanifold"
     ],
+    "C_Cpp.clang_format_path": "clang-format",
     "[cpp]": {
         "editor.defaultFormatter": "ms-vscode.cpptools"
     },

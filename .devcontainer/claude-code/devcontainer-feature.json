@@ -1,0 +1,20 @@
+{
+    "id": "claude-code",
+    "version": "1.0.0",
+    "name": "claude code",
+    "description": "installs claude code and persists its sessions, settings and login across rebuilds",
+    "dependsOn": {
+        "ghcr.io/devcontainers/features/node:2": {},
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+    },
+    "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/home/user/.claude"
+    },
+    "mounts": [
+        {
+            "source": "claude-code-config-${devcontainerId}",
+            "target": "/home/user/.claude",
+            "type": "volume"
+        }
+    ]
+}
