@@ -93,6 +93,9 @@ function(mito_test_driver_mpi testfile slots)
         ${MPIEXEC_PREFLAGS} $<TARGET_FILE:${target}> ${MPIEXEC_POSTFLAGS} ${ARGN}
         WORKING_DIRECTORY ${test_workdir})
 
+    # reserve one core per MPI rank, so that {ctest -j} does not oversubscribe the machine
+    set_property(TEST ${testname} PROPERTY PROCESSORS ${slots})
+
   # all done
 endfunction()
 
@@ -102,11 +105,14 @@ function(mito_test_driver_pytest_check testfile)
     # register the test
     mito_test_driver(${testfile})
 
+    # generate the name of the test case that writes the output
+    mito_test_testcase(testWriter ${testfile})
+
     # generate the name of the target for the test
     mito_target_name(targetTest ${testfile})
 
-    # generate the name of the target for checking the output
-    string(APPEND targetScript "${targetTest}.pytest")
+    # generate the name of the test case for checking the output
+    string(APPEND testChecker "${targetTest}.pytest")
 
     # assemble the full path to the python file that does the check
     get_filename_component(dir ${testfile} DIRECTORY)
@@ -118,17 +124,17 @@ function(mito_test_driver_pytest_check testfile)
     set(test_workdir ${CMAKE_CURRENT_SOURCE_DIR}/tests/input)
 
     # make a test case that checks the output
-    add_test(NAME ${targetScript}
+    add_test(NAME ${testChecker}
         COMMAND ${BASH_PROGRAM} -c "pytest -v ${filepath}" WORKING_DIRECTORY ${test_workdir}
     )
 
-    # specify the order of execution
-    set_property(TEST ${targetScript} PROPERTY
-        DEPENDS ${targetTest}
-    )
+    # make the writer a fixture of the checker, so that the checker runs after the writer even
+    # under {ctest -j}, pulls the writer in when selected alone, and is skipped if the writer fails
+    set_property(TEST ${testWriter} PROPERTY FIXTURES_SETUP ${testChecker})
+    set_property(TEST ${testChecker} PROPERTY FIXTURES_REQUIRED ${testChecker})
 
     # register the runtime environment requirements
-    set_property(TEST ${targetScript} PROPERTY ENVIRONMENT
+    set_property(TEST ${testChecker} PROPERTY ENVIRONMENT
         PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}/tests/scripts
     )
 
