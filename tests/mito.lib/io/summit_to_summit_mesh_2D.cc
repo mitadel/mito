@@ -50,7 +50,7 @@ test()
             fileStream, coord_map);
 
         // erase rectangle copy file
-        std::remove("rectangle_copy.summit");
+        std::remove("rectangle_summit_to_summit.summit");
 
         // get the reread number of mesh cells
         reread_mesh_cells = mesh.nCells();
