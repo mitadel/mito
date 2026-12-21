@@ -28,7 +28,7 @@ random_coordinate()
     // a truly random number
     auto rand_num = static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX);
     // a point in 2D space
-    return mito::geometry::coordinates<coordinates_t>({ rand_num, rand_num });
+    return coordinate_system_t::coordinates({ rand_num, rand_num });
 }
 
 

@@ -16,7 +16,7 @@ TEST(CoordinateTransformation, CartesianPolar)
     using polar_coord_t = mito::geometry::polar::coordinates_t;
 
     // create a set of coordinates
-    auto coord_cart_A = mito::geometry::coordinates<cartesian_coord_t>({ 1.0, 1.0 });
+    auto coord_cart_A = mito::geometry::cartesian<2>::coordinates({ 1.0, 1.0 });
 
     // transform it to polar coordinates
     auto coord_polar_A = transform_coordinates<polar_coord_t>(coord_cart_A);
@@ -29,7 +29,7 @@ TEST(CoordinateTransformation, CartesianPolar)
     EXPECT_DOUBLE_EQ(coord_cart_A[1], coord_cart_back_A[1]);
 
     // create another set of coordinates
-    auto coord_cart_B = mito::geometry::coordinates<cartesian_coord_t>({ 1.0, 0.0 });
+    auto coord_cart_B = mito::geometry::cartesian<2>::coordinates({ 1.0, 0.0 });
 
     // transform it to polar coordinates
     auto coord_polar_B = transform_coordinates<polar_coord_t>(coord_cart_B);
@@ -65,7 +65,7 @@ TEST(CoordinateTransformation, CartesianSpherical)
     using spherical_coord_t = mito::geometry::spherical::coordinates_t;
 
     // create a set of coordinates
-    auto coord_cart_A = mito::geometry::coordinates<cartesian_coord_t>({ 1.0, 1.0, 1.0 });
+    auto coord_cart_A = mito::geometry::cartesian<3>::coordinates({ 1.0, 1.0, 1.0 });
 
     // transform it to polar coordinates
     auto coord_spherical_A = transform_coordinates<spherical_coord_t>(coord_cart_A);
@@ -79,7 +79,7 @@ TEST(CoordinateTransformation, CartesianSpherical)
     EXPECT_DOUBLE_EQ(coord_cart_A[2], coord_cart_back_A[2]);
 
     // create another set of coordinates
-    auto coord_cart_B = mito::geometry::coordinates<cartesian_coord_t>({ 0.5, 0.0, 1.0 });
+    auto coord_cart_B = mito::geometry::cartesian<3>::coordinates({ 0.5, 0.0, 1.0 });
 
     // transform it to polar coordinates
     auto coord_spherical_B = transform_coordinates<spherical_coord_t>(coord_cart_B);

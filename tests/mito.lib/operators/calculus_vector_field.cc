@@ -45,7 +45,7 @@ TEST(Laplacian, VectorFields)
     constexpr auto g = sin(x0 * x1) * e_0 + cos(x0 * x1) * e_1;
 
     // a point in space
-    constexpr auto x = mito::geometry::coordinates<coordinates_t>({ pi_sixth, pi_fourth });
+    constexpr auto x = coordinate_system_t::coordinates({ pi_sixth, pi_fourth });
 
     // the gradient of {g}
     constexpr auto gradient = mito::operators::gradient(g);

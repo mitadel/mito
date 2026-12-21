@@ -39,7 +39,7 @@ TEST(Identities, DivGrad)
     constexpr auto f = sin(x0 * x1) * e_0 + cos(x0 * x1) * e_1;
 
     // a point in space
-    constexpr auto x = mito::geometry::coordinates<coordinates_t>({ pi_sixth, pi_fourth });
+    constexpr auto x = coordinate_system_t::coordinates({ pi_sixth, pi_fourth });
 
     // the divergence of the gradient transposed of {f}
     constexpr auto div_grad_T =

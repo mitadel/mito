@@ -49,7 +49,7 @@ TEST(Gradient, NonSquare)
     constexpr auto f = (sin(x0 * x1) + x2) * e_0 + (cos(x0 * x1) - x2) * e_1;
 
     // a point in space
-    constexpr auto x = mito::geometry::coordinates<coordinates_t>({ pi_sixth, pi_fourth, 1.0 });
+    constexpr auto x = coordinate_system_t::coordinates({ pi_sixth, pi_fourth, 1.0 });
 
     // the gradient of {f}
     constexpr auto gradient = mito::operators::gradient(f);
