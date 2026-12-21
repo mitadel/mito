@@ -23,18 +23,18 @@ namespace mito::geometry {
         // alias {dim} for internal purposes
         static constexpr int D = dim;
         // a map between points and their coordinates
-        using coordinates_map_type =
+        using point_coordinates_type =
             std::unordered_map<point_type, coordinates_type, utilities::hash_function<point_type>>;
 
       public:
         // constructor
-        constexpr CoordinateMap() : _coordinates_map() {}
+        constexpr CoordinateMap() : _point_coordinates() {}
 
         // constructor for change of coordinates
         template <coordinates_c otherCoordT>
         requires(coordT::dim == otherCoordT::dim)
         constexpr CoordinateMap(const CoordinateMap<otherCoordT> & other_coord_map) :
-            _coordinates_map()
+            _point_coordinates()
         {
             // loop on the points and coordinates of the other coordinate map
             for (const auto & [point, coord] : other_coord_map) {
@@ -65,7 +65,7 @@ namespace mito::geometry {
         constexpr auto insert(const point_type & point, const coordinates_type & coord) -> void
         {
             // record the new point-coordinates pair
-            auto ret = _coordinates_map.emplace(point, coord);
+            auto ret = _point_coordinates.emplace(point, coord);
 
             // if the point was not inserted, then it is a duplicate
             if (ret.second == false) {
@@ -86,7 +86,7 @@ namespace mito::geometry {
         constexpr auto coordinates(const point_type & point) const -> const coordinates_type &
         {
             // look-up the coordinates of the point in the map
-            return _coordinates_map.at(point);
+            return _point_coordinates.at(point);
         }
 
         // get the zero coordinates
@@ -101,12 +101,12 @@ namespace mito::geometry {
         }
 
         // support for ranged for loops
-        constexpr auto begin() const { return std::begin(_coordinates_map); }
-        constexpr auto end() const { return std::end(_coordinates_map); }
+        constexpr auto begin() const { return std::begin(_point_coordinates); }
+        constexpr auto end() const { return std::end(_point_coordinates); }
 
       private:
         // the coordinates of all points
-        coordinates_map_type _coordinates_map;
+        point_coordinates_type _point_coordinates;
     };
 
 }    // namespace mito
