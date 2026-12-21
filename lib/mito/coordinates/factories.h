@@ -10,6 +10,8 @@
 namespace mito::geometry {
 
     // factory for coordinates from brace-enclosed initializer list
+    // NOTE: user code reaches it through the factory of a coordinate system, e.g.
+    // {cartesian<2>::coordinates({ 1.0, 0.0 })}
     template <coordinates_c coordT>
     constexpr auto coordinates(mito::tensor::scalar_t (&&coords)[coordT::dim])
     {

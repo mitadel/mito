@@ -19,10 +19,7 @@ namespace mito::geometry {
         static constexpr int dim = coordinates_t::dim;
 
         // factory for spherical coordinates
-        static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[3])
-        {
-            return geometry::coordinates<coordinates_t>(std::move(coord));
-        }
+        static constexpr auto coordinates = &geometry::coordinates<coordinates_t>;
 
         // the function extracting the {r} coordinate from a spherical coordinate set
         static constexpr auto r = functions::component<coordinates_t, 0>;

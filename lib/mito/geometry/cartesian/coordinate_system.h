@@ -13,7 +13,7 @@ namespace mito::geometry {
     template <int D>
     struct cartesian;
 
-    // cartesian geometry in 1D Euclidean space
+    // the cartesian coordinate system in 1D
     template <>
     struct cartesian<1> {
 
@@ -24,10 +24,7 @@ namespace mito::geometry {
         static constexpr int dim = coordinates_t::dim;
 
         // factory for cartesian coordinates
-        static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[1])
-        {
-            return geometry::coordinates<coordinates_t>(std::move(coord));
-        }
+        static constexpr auto coordinates = &geometry::coordinates<coordinates_t>;
 
         // the function extracting the 0-th coordinate from a cartesian coordinate set
         static constexpr auto x = functions::component<coordinates_t, 0>;
@@ -39,7 +36,7 @@ namespace mito::geometry {
         static constexpr auto e_xx = basis<coordinates_t>::template e<0, 0>();
     };
 
-    // cartesian geometry in 2D Euclidean space
+    // the cartesian coordinate system in 2D
     template <>
     struct cartesian<2> {
 
@@ -50,10 +47,7 @@ namespace mito::geometry {
         static constexpr int dim = coordinates_t::dim;
 
         // factory for cartesian coordinates
-        static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[2])
-        {
-            return geometry::coordinates<coordinates_t>(std::move(coord));
-        }
+        static constexpr auto coordinates = &geometry::coordinates<coordinates_t>;
 
         // the function extracting the 0-th coordinate from a cartesian coordinate set
         static constexpr auto x = functions::component<coordinates_t, 0>;
@@ -80,7 +74,7 @@ namespace mito::geometry {
         static constexpr auto e_yy = basis<coordinates_t>::template e<1, 1>();
     };
 
-    // cartesian geometry in 3D Euclidean space
+    // the cartesian coordinate system in 3D
     template <>
     struct cartesian<3> {
 
@@ -91,10 +85,7 @@ namespace mito::geometry {
         static constexpr int dim = coordinates_t::dim;
 
         // factory for cartesian coordinates
-        static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[3])
-        {
-            return geometry::coordinates<coordinates_t>(std::move(coord));
-        }
+        static constexpr auto coordinates = &geometry::coordinates<coordinates_t>;
 
         // the function extracting the 0-th coordinate from a cartesian coordinate set
         static constexpr auto x = functions::component<coordinates_t, 0>;
