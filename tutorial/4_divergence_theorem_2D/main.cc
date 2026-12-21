@@ -23,9 +23,9 @@ constexpr auto x_0 = coordinate_system_t::x;
 // the {y} function in 2D cartesian coordinates
 constexpr auto x_1 = coordinate_system_t::y;
 
-// the {e_0} unit vector in 2D
+// the {e_0} coordinate basis vector in 2D
 constexpr auto e_0 = coordinate_system_t::e_x;
-// the {e_1} unit vector in 2D
+// the {e_1} coordinate basis vector in 2D
 constexpr auto e_1 = coordinate_system_t::e_y;
 
 // the euclidean metric space type

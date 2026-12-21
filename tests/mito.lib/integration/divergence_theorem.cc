@@ -22,9 +22,9 @@ using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 constexpr auto x0 = coordinate_system_t::x;
 // the {y} function in 2D
 constexpr auto x1 = coordinate_system_t::y;
-// the function returning the constant e0 unit vector in 2D
+// the function returning the e0 coordinate basis vector in 2D
 constexpr auto e0 = coordinate_system_t::e_x;
-// the function returning the constant e1 unit vector in 2D
+// the function returning the e1 coordinate basis vector in 2D
 constexpr auto e1 = coordinate_system_t::e_y;
 
 TEST(DivergenceTheorem, Mesh2D)

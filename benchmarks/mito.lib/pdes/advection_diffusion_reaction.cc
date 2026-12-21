@@ -28,7 +28,7 @@ using matrix_solver_t = mito::linalg::petsc::ksp_t;
 // the x and y scalar fields in 2D
 constexpr auto x = coordinate_system_t::x;
 constexpr auto y = coordinate_system_t::y;
-// the unit vectors in 2D
+// the coordinate basis vectors in 2D
 constexpr auto e_x = coordinate_system_t::e_x;
 constexpr auto e_y = coordinate_system_t::e_y;
 

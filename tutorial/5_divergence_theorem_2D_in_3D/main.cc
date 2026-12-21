@@ -24,11 +24,11 @@ constexpr auto x_1 = coordinate_system_t::y;
 // the {z} function in 3D cartesian coordinates
 constexpr auto x_2 = coordinate_system_t::z;
 
-// the {e_0} unit vector in 3D
+// the {e_0} coordinate basis vector in 3D
 constexpr auto e_0 = coordinate_system_t::e_x;
-// the {e_1} unit vector in 3D
+// the {e_1} coordinate basis vector in 3D
 constexpr auto e_1 = coordinate_system_t::e_y;
-// the {e_2} unit vector in 3D
+// the {e_2} coordinate basis vector in 3D
 constexpr auto e_2 = coordinate_system_t::e_z;
 
 
