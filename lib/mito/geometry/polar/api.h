@@ -14,11 +14,14 @@ namespace mito::geometry {
         // polar coordinates
         using coordinates_t = polar_coordinates_t;
 
-        // the Euclidean metric tensor field
-        static constexpr auto euclidean_metric = geometry::euclidean_metric<coordinates_t>::field();
+        // the dimension of the coordinate system
+        static constexpr int dim = coordinates_t::dim;
 
         // factory for polar coordinates
-        static constexpr auto coordinates = &geometry::coordinates<coordinates_t>;
+        static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[2])
+        {
+            return geometry::coordinates<coordinates_t>(std::move(coord));
+        }
 
         // the function extracting the {r} coordinate from a polar coordinate set
         static constexpr auto r = functions::component<coordinates_t, 0>;

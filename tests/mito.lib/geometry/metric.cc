@@ -12,11 +12,13 @@ TEST(Metric, Cartesian)
     // a point in space
     constexpr auto point = mito::geometry::cartesian<2>::coordinates({ 2.0, 1.0 });
 
+    // the type of cartesian coordinates
+    using coordinates_type = mito::geometry::cartesian<2>::coordinates_t;
+
     // the Euclidean metric in cartesian coordinates
-    constexpr auto euclidean_metric = mito::geometry::cartesian<2>::euclidean_metric;
+    constexpr auto euclidean_metric = mito::geometry::euclidean_metric_space<coordinates_type>::g;
 
     // check that the metric is compatible with the type of coordinates
-    using coordinates_type = mito::geometry::cartesian<2>::coordinates_t;
     static_assert(
         mito::geometry::compatible_metric_c<decltype(euclidean_metric), coordinates_type>);
 
@@ -32,11 +34,13 @@ TEST(Metric, Polar)
     // a point in space
     constexpr auto point = mito::geometry::polar::coordinates({ r, 3.0 });
 
+    // the type of polar coordinates
+    using coordinates_type = mito::geometry::polar::coordinates_t;
+
     // the Euclidean metric in polar coordinates
-    constexpr auto polar_metric = mito::geometry::polar::euclidean_metric;
+    constexpr auto polar_metric = mito::geometry::euclidean_metric_space<coordinates_type>::g;
 
     // check that the metric is compatible with the type of coordinates
-    using coordinates_type = mito::geometry::polar::coordinates_t;
     static_assert(mito::geometry::compatible_metric_c<decltype(polar_metric), coordinates_type>);
 
     // check that the metric field at a point is e_rr + r^2 e_tt
@@ -53,11 +57,13 @@ TEST(Metric, Spherical)
     // a point in space
     constexpr auto point = mito::geometry::spherical::coordinates({ r, theta, 3.0 });
 
+    // the type of spherical coordinates
+    using coordinates_type = mito::geometry::spherical::coordinates_t;
+
     // the Euclidean metric in spherical coordinates
-    constexpr auto spherical_metric = mito::geometry::spherical::euclidean_metric;
+    constexpr auto spherical_metric = mito::geometry::euclidean_metric_space<coordinates_type>::g;
 
     // check that the metric is compatible with the type of coordinates
-    using coordinates_type = mito::geometry::spherical::coordinates_t;
     static_assert(
         mito::geometry::compatible_metric_c<decltype(spherical_metric), coordinates_type>);
 

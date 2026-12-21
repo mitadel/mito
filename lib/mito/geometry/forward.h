@@ -70,6 +70,16 @@ namespace mito::geometry {
         }(c);
     };
 
+    // concept of a coordinate system: a way of describing locations in space by numbers (e.g.
+    // {cartesian<D>}, {polar} or {spherical}), with its type of coordinates, of dimension {dim},
+    // and a factory for a set of coordinates
+    template <class F>
+    concept coordinate_system_c =
+        coordinates_c<typename F::coordinates_t> && (F::dim == F::coordinates_t::dim)
+        && requires(tensor::scalar_t (&&coords)[F::dim]) {
+               { F::coordinates(std::move(coords)) } -> std::same_as<typename F::coordinates_t>;
+           };
+
     // concept of a metric compatible with a given coordinate system
     template <class metricT, class coordsT>
     concept compatible_metric_c =

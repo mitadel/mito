@@ -20,8 +20,8 @@ namespace mito::geometry {
         // the type of cartesian coordinates in 1D
         using coordinates_t = cartesian_coordinates_t<1>;
 
-        // the Euclidean metric tensor field
-        static constexpr auto euclidean_metric = geometry::euclidean_metric<coordinates_t>::field();
+        // the dimension of the coordinate system
+        static constexpr int dim = coordinates_t::dim;
 
         // factory for cartesian coordinates
         static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[1])
@@ -46,8 +46,8 @@ namespace mito::geometry {
         // the type of cartesian coordinates in 2D
         using coordinates_t = cartesian_coordinates_t<2>;
 
-        // the Euclidean metric tensor field
-        static constexpr auto euclidean_metric = geometry::euclidean_metric<coordinates_t>::field();
+        // the dimension of the coordinate system
+        static constexpr int dim = coordinates_t::dim;
 
         // factory for cartesian coordinates
         static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[2])
@@ -87,8 +87,8 @@ namespace mito::geometry {
         // the type of cartesian coordinates in 3D
         using coordinates_t = cartesian_coordinates_t<3>;
 
-        // the Euclidean metric tensor field
-        static constexpr auto euclidean_metric = geometry::euclidean_metric<coordinates_t>::field();
+        // the dimension of the coordinate system
+        static constexpr int dim = coordinates_t::dim;
 
         // factory for cartesian coordinates
         static constexpr auto coordinates(mito::tensor::scalar_t (&&coord)[3])
