@@ -22,8 +22,7 @@ TEST(Metric, Cartesian)
     constexpr auto euclidean_metric = mito::geometry::euclidean_metric_space<coordinates_t>::g;
 
     // check that the metric is compatible with the type of coordinates
-    static_assert(
-        mito::geometry::compatible_metric_c<decltype(euclidean_metric), coordinates_t>);
+    static_assert(mito::geometry::compatible_metric_c<decltype(euclidean_metric), coordinates_t>);
 
     // check that the metric field at a point is the identity
     static_assert(euclidean_metric(point) == mito::tensor::diagonal_matrix_t<2>({ 1.0, 1.0 }));
@@ -73,8 +72,7 @@ TEST(Metric, Spherical)
     constexpr auto spherical_metric = mito::geometry::euclidean_metric_space<coordinates_t>::g;
 
     // check that the metric is compatible with the type of coordinates
-    static_assert(
-        mito::geometry::compatible_metric_c<decltype(spherical_metric), coordinates_t>);
+    static_assert(mito::geometry::compatible_metric_c<decltype(spherical_metric), coordinates_t>);
 
     // check that the metric field at a point is e_rr + r^2 e_tt + r^2 * sin^2(t) * e_pp
     static_assert(
