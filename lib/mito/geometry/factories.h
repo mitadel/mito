@@ -43,8 +43,8 @@ namespace mito::geometry {
         auto & cloud = point_cloud<D>();
         // instantiate a point
         auto point = cloud.point();
-        // place it in space
-        coordinate_map.place(point, coords);
+        // assign its coordinates
+        coordinate_map.insert(point, coords);
         // instantiate a vertex
         auto vertex = topology::vertex();
         // instantiate a node binding a vertex to a point

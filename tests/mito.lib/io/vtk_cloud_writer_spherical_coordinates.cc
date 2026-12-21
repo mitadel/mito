@@ -38,7 +38,7 @@ TEST(VtkWriter, CloudSphericalCoordinates)
 
             // create a point at (r, theta, phi)
             const auto point = cloud.point();
-            coord_map.place(point, { r, phi, theta });
+            coord_map.insert(point, { r, phi, theta });
         }
     }
 

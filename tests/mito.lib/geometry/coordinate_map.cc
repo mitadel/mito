@@ -21,11 +21,11 @@ TEST(CoordinateMap, Cartesian)
     // the coordinate map
     auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
-    // create and place two points
+    // create two points and insert them in the coordinate map
     auto point0 = point_cloud.point();
     auto point1 = point_cloud.point();
-    coord_map.place(point0, { 0.0, 1.0 });
-    coord_map.place(point1, { 1.0, 0.0 });
+    coord_map.insert(point0, { 0.0, 1.0 });
+    coord_map.insert(point1, { 1.0, 0.0 });
 
     EXPECT_EQ(coordinate_system_t::coordinates({ 0.0, 1.0 }), coord_map.coordinates(point0));
     EXPECT_EQ(coordinate_system_t::coordinates({ 1.0, 0.0 }), coord_map.coordinates(point1));

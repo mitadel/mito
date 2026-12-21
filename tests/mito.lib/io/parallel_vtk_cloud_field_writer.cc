@@ -54,7 +54,7 @@ TEST(ParallelVtkWriter, CloudField)
 
             // create a point at (x, y, z)
             const auto point = cloud.point();
-            coord_map.place(point, { x, y, z });
+            coord_map.insert(point, { x, y, z });
         }
     }
 

@@ -22,16 +22,16 @@ TEST(Point, TestPoint)
     // the coordinate map
     auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
-    // create and place a point
+    // create a point and insert it in the coordinate map
     auto point_0 = cloud.point();
-    coord_map.place(point_0, { 1.0, 1.0 });
+    coord_map.insert(point_0, { 1.0, 1.0 });
 
     // check the distance of a point from itself is zero
     EXPECT_DOUBLE_EQ(mito::geometry::distance(point_0, point_0, coord_map), 0.0);
 
-    // create and place another point
+    // create another point and insert it in the coordinate map
     auto point_1 = cloud.point();
-    coord_map.place(point_1, { 2.0, 2.0 });
+    coord_map.insert(point_1, { 2.0, 2.0 });
 
     // check that the computed distance of the two points is correct
     EXPECT_DOUBLE_EQ(mito::geometry::distance(point_0, point_1, coord_map), std::sqrt(2.0));

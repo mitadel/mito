@@ -39,7 +39,7 @@ namespace mito::geometry {
             // loop on the points and coordinates of the other coordinate map
             for (const auto & [point, coord] : other_coord_map) {
                 // store the same point with the transformed coordinates
-                place(point, transform_coordinates<coordT>(coord));
+                insert(point, transform_coordinates<coordT>(coord));
             }
         }
 
@@ -60,8 +60,9 @@ namespace mito::geometry {
         constexpr void operator=(CoordinateMap<coordT> &&) noexcept = delete;
 
       public:
-        // place the {point} at location {coord}
-        constexpr auto place(const point_type & point, const coordinates_type & coord) -> void
+        // insert {point} with coordinates {coord}
+        // NOTE: unlike {std::map::insert}, inserting a point that is already in the map is an error
+        constexpr auto insert(const point_type & point, const coordinates_type & coord) -> void
         {
             // record the new point-coordinates pair
             auto ret = _coordinates_map.emplace(point, coord);
@@ -69,7 +70,7 @@ namespace mito::geometry {
             // if the point was not inserted, then it is a duplicate
             if (ret.second == false) {
                 // report
-                journal::firewall_t firewall("geometry::CoordinateMap::place");
+                journal::firewall_t firewall("geometry::CoordinateMap::insert");
                 firewall << journal::at(__HERE__)
                          << "Duplicate coordinates for same point in coordinate map."
                          << journal::endl;
