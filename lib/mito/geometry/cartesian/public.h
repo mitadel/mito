@@ -12,8 +12,8 @@
 
 // get the cartesian coordinate basis
 #include "basis.h"
-// get the cartesian metric
-#include "metric.h"
+// get the Euclidean metric in cartesian coordinates
+#include "euclidean_metric.h"
 // get the cartesian coordinate system
 #include "coordinate_system.h"
 // get the algebra in cartesian coordinates

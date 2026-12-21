@@ -12,8 +12,8 @@
 
 // get the polar coordinate basis
 #include "basis.h"
-// get the polar metric
-#include "metric.h"
+// get the Euclidean metric in polar coordinates
+#include "euclidean_metric.h"
 // get the polar coordinate system
 #include "coordinate_system.h"
 // get the algebra in polar coordinates
