@@ -14,10 +14,8 @@
 #include "basis.h"
 // get the polar metric
 #include "metric.h"
-
-// get the api
-#include "api.h"
-
+// get the polar coordinate system
+#include "coordinate_system.h"
 // get the algebra in polar coordinates
 #include "algebra.h"
 
