@@ -37,7 +37,7 @@ jobs:
       - name: ${{matrix.os}} refresh
         run: |
           echo " -- install our dependencies"
-          brew install make cmake metis open-mpi
+          brew install make cmake ccache metis open-mpi
 
       - name: python ${{matrix.python}} setup
         uses: actions/setup-python@v7
@@ -185,13 +185,32 @@ jobs:
           ref: ${{github.event.pull_request.head.sha}}
           path: mito
 
+      # one compiler cache per build type, saved per branch: a branch starts from its own
+      # latest cache, or from the latest one of {main}
+      - name: restore ccache
+        id: restore-ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.ccache
+          key: ccache-${{matrix.os}}+${{matrix.suite}}-${{matrix.suiteVersion}}-${{matrix.target}}-${{github.head_ref || github.ref_name}}-${{github.run_id}}-${{github.run_attempt}}
+          restore-keys: |
+            ccache-${{matrix.os}}+${{matrix.suite}}-${{matrix.suiteVersion}}-${{matrix.target}}-${{github.head_ref || github.ref_name}}-
+            ccache-${{matrix.os}}+${{matrix.suite}}-${{matrix.suiteVersion}}-${{matrix.target}}-main-
+
+      - name: set up ccache
+        run: |
+          echo "CCACHE_DIR=$HOME/.ccache" >> $GITHUB_ENV
+          echo "CCACHE_START=$(date +%s)" >> $GITHUB_ENV
+          CCACHE_DIR=$HOME/.ccache ccache --zero-stats
+
       - name: build mito
+        id: build-mito
         run: |
           echo " -- switching to the build directory"
           mkdir build
           cd build
           echo " -- configuring the build"
-          cmake -DCMAKE_INSTALL_PREFIX=${prefix} -DCMAKE_BUILD_TYPE=${target} -DCMAKE_CXX_COMPILER=${cxx} -DPython_EXECUTABLE=${pythonLocation}/bin/python${pythonVersion} -Dpybind11_DIR=${pythonLocation}/lib/python${pythonVersion}/site-packages/pybind11/share/cmake/pybind11 -DMITO_BUILD_TESTING=ON -DMITO_BUILD_BENCHMARKS=ON -Dpyre_DIR=${{runner.temp}}/pyre_install/share/cmake/pyre -DGTest_DIR=${{runner.temp}}/gtest_install/lib/cmake/GTest -Dbenchmark_DIR=${{runner.temp}}/google-benchmark_install/lib/cmake/benchmark -DWITH_VTK=OFF -DWITH_METIS=ON ${{github.workspace}}/mito
+          cmake -DCMAKE_INSTALL_PREFIX=${prefix} -DCMAKE_BUILD_TYPE=${target} -DCMAKE_CXX_COMPILER=${cxx} -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DPython_EXECUTABLE=${pythonLocation}/bin/python${pythonVersion} -Dpybind11_DIR=${pythonLocation}/lib/python${pythonVersion}/site-packages/pybind11/share/cmake/pybind11 -DMITO_BUILD_TESTING=ON -DMITO_BUILD_BENCHMARKS=ON -Dpyre_DIR=${{runner.temp}}/pyre_install/share/cmake/pyre -DGTest_DIR=${{runner.temp}}/gtest_install/lib/cmake/GTest -Dbenchmark_DIR=${{runner.temp}}/google-benchmark_install/lib/cmake/benchmark -DWITH_VTK=OFF -DWITH_METIS=ON ${{github.workspace}}/mito
           echo " -- building mito"
           make -j 2 install
         env:
@@ -201,6 +220,22 @@ jobs:
           cxx: ${{matrix.cxx}}-${{matrix.suiteVersion}}
           pythonVersion: ${{matrix.python}}
         working-directory: ${{runner.temp}}
+
+      # save the cache even when the build fails, so the units that did compile are kept
+      - name: trim ccache
+        if: ${{!cancelled() && steps.build-mito.outcome != 'skipped'}}
+        run: |
+          echo " -- ccache statistics for this build"
+          ccache --show-stats
+          echo " -- drop the entries this build did not use, so the cache does not grow from run to run"
+          ccache --evict-older-than $(( $(date +%s) - CCACHE_START + 60 ))s
+
+      - name: save ccache
+        if: ${{!cancelled() && steps.build-mito.outcome != 'skipped'}}
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.ccache
+          key: ${{steps.restore-ccache.outputs.cache-primary-key}}
 
       - name: test mito
         run: |
