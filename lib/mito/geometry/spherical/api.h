@@ -9,6 +9,7 @@
 
 namespace mito::geometry {
 
+    // the spherical coordinate system in 3D
     struct spherical {
 
         // spherical coordinates

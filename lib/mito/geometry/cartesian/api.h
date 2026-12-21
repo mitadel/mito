@@ -9,7 +9,7 @@
 
 namespace mito::geometry {
 
-    // cartesian geometry in dimension {D}
+    // the cartesian coordinate system in dimension {D}
     template <int D>
     struct cartesian;
 

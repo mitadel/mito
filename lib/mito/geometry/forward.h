@@ -70,12 +70,18 @@ namespace mito::geometry {
         }(c);
     };
 
-    // concept of a coordinate system: a way of describing locations in space by numbers (e.g.
-    // {cartesian<D>}, {polar} or {spherical}), with its type of coordinates, of dimension {dim},
-    // and a factory for a set of coordinates
+    // concept of a coordinate system: a way of describing locations in space by numbers, such as
+    // {cartesian<D>}, {polar} or {spherical}
+    // NOTE: the glossary's coordinate system also comes with its coordinate functions and basis;
+    // the concept does not require them yet, pending the choice between coordinate basis and
+    // orthonormal frame (#139)
     template <class F>
     concept coordinate_system_c =
-        coordinates_c<typename F::coordinates_t> && (F::dim == F::coordinates_t::dim)
+        // require that F publishes its type of coordinates
+        coordinates_c<typename F::coordinates_t>
+        // and its dimension, which is that of its coordinates
+        && (F::dim == F::coordinates_t::dim)
+        // and a factory for a set of coordinates from a brace-enclosed list of {dim} numbers
         && requires(tensor::scalar_t (&&coords)[F::dim]) {
                { F::coordinates(std::move(coords)) } -> std::same_as<typename F::coordinates_t>;
            };

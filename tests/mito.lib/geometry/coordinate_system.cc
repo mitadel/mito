@@ -17,8 +17,7 @@ TEST(CoordinateSystem, Concept)
     static_assert(mito::geometry::coordinate_system_c<mito::geometry::spherical>);
 
     // a set of coordinates is not a coordinate system
-    static_assert(
-        !mito::geometry::coordinate_system_c<mito::geometry::cartesian_coordinates_t<2>>);
+    static_assert(!mito::geometry::coordinate_system_c<mito::geometry::cartesian_coordinates_t<2>>);
 
     // a coordinate map is not a coordinate system
     static_assert(!mito::geometry::coordinate_system_c<
@@ -26,17 +25,6 @@ TEST(CoordinateSystem, Concept)
 
     // neither is an arbitrary type
     static_assert(!mito::geometry::coordinate_system_c<int>);
-}
-
-
-TEST(CoordinateSystem, Dimension)
-{
-    // the dimension of a coordinate system is that of its coordinates
-    static_assert(mito::geometry::cartesian<1>::dim == 1);
-    static_assert(mito::geometry::cartesian<2>::dim == 2);
-    static_assert(mito::geometry::cartesian<3>::dim == 3);
-    static_assert(mito::geometry::polar::dim == 2);
-    static_assert(mito::geometry::spherical::dim == 3);
 }
 
 

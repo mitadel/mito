@@ -9,6 +9,7 @@
 
 namespace mito::geometry {
 
+    // the polar coordinate system in 2D
     struct polar {
 
         // polar coordinates
