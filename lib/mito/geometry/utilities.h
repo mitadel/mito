@@ -89,7 +89,7 @@ namespace mito::geometry {
         return measure;
     }
 
-    // computes the length of {segment} given a coordinate system and the metric volume form
+    // computes the length of {segment} given a coordinate map and the metric volume form
     template <int D, coordinates_c coordT>
     requires(coordT::dim == D)
     constexpr auto length(
@@ -100,7 +100,7 @@ namespace mito::geometry {
         return measure<1, D>(segment, coord_map, volume_form);
     }
 
-    // computes the area of {triangle} given a coordinate system and the metric volume form
+    // computes the area of {triangle} given a coordinate map and the metric volume form
     template <int D, coordinates_c coordT>
     requires(coordT::dim == D)
     constexpr auto area(
@@ -111,7 +111,7 @@ namespace mito::geometry {
         return measure<2, D>(triangle, coord_map, volume_form);
     }
 
-    // computes the volume of {tetrahedron} given a coordinate system and the metric volume form
+    // computes the volume of {tetrahedron} given a coordinate map and the metric volume form
     template <int D, coordinates_c coordT>
     requires(coordT::dim == D)
     constexpr auto volume(

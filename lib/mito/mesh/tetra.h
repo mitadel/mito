@@ -50,7 +50,7 @@ namespace mito::mesh {
         }
 
       private:
-        // the coordinate system where the midpoints are placed
+        // the coordinate map where the midpoints are placed
         geometry::coordinate_map_t<coordT> & _coordinate_map;
         // the map from each edge (its nodes, sorted) to its midpoint node
         std::map<std::pair<node_type, node_type>, node_type> _midnodes;
