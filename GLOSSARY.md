@@ -4,6 +4,9 @@ MiTo is a C++/Python framework for high performance computational modeling of mu
 
 ## Topology
 
+**Repository**:
+The collection of every entity of one kind, such as **points** or **simplices**, which issues each entity its identity. An entity exists only while its repository holds it.
+
 **Vertex**:
 A topological entity of order 0, with an identity and connectivity but no position. Unlike other simplices, a vertex is unoriented.
 
@@ -37,6 +40,9 @@ _Avoid_: Dimension, degree
 **Point**:
 A fixed location in physical space. A point has an identity but no coordinates of its own: every coordinate map that includes a point agrees on its location.
 _Avoid_: Position
+
+**Point cloud**:
+The **repository** of all **points** in physical space of one **dimension**. Every point belongs to it, whether or not a **mesh** or a **coordinate map** uses it.
 
 **Node**:
 A vertex bound to a point: a geometric simplex of order 0. A node can exist outside a mesh.
@@ -89,7 +95,7 @@ _Avoid_: Using "operator" for an assembled matrix or a bilinear form
 ## Meshes
 
 **Mesh**:
-A collection of cells of the same shape. Each vertex of a mesh has exactly one node in that mesh, but different meshes can bind the same vertex to different nodes. A mesh need not be conforming.
+A collection of cells of the same shape. Each vertex of a mesh has exactly one node in that mesh, but different meshes can bind the same vertex to different nodes. A mesh need not be conforming. A mesh holds no coordinates: a **coordinate map** places its points, and the same mesh can be paired with several coordinate maps.
 _Avoid_: Grid, DG mesh
 
 **Conforming mesh**:
