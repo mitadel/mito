@@ -1,0 +1,47 @@
+# -*- yaml -*-
+#
+# Copyright (c) 2020-2026, the MiTo Authors, all rights reserved
+#
+
+name: clang-format
+on:
+  push:
+    branches:
+      - 'main'
+  pull_request:
+  workflow_dispatch:
+
+
+jobs:
+  # check that the C++ sources of the ref that launched this action are formatted
+  check:
+    name: clang-format check
+    runs-on: ubuntu-latest
+    # keep this tag in step with the {FROM} of .devcontainer/Dockerfile,
+    # so CI and the editor format with the same default {clang-format}
+    container: ubuntu:26.04
+
+    steps:
+      - name: install dependencies
+        run: |
+          echo " -- update the package cache"
+          apt-get update
+          echo " -- install clang-format and git"
+          apt-get install -y clang-format git
+        env:
+          DEBIAN_FRONTEND: noninteractive
+
+      - name: checkout mito
+        uses: actions/checkout@v7
+        with:
+          ref: ${{github.event.pull_request.head.sha}}
+
+      # bash, so that {pipefail} fails the step if {git ls-files} does
+      - name: check formatting
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          clang-format --version
+          git ls-files '*.h' '*.icc' '*.cc' '*.cpp' | xargs clang-format --dry-run --Werror
+
+# end of file

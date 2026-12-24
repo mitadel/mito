@@ -4,9 +4,10 @@
     "build": {
         "dockerfile": "Dockerfile"
     },
-    "mounts": [
-        "source=${localWorkspaceFolder},target=/home/user/mito,type=bind"
-    ],
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "containerEnv": {
+        "TZ": "${localEnv:TZ:UTC}"
+    },
     "customizations": {
         "vscode": {
             "extensions": [
@@ -16,9 +17,23 @@
                 "streetsidesoftware.code-spell-checker",
                 "wayou.vscode-todo-highlight",
                 "ms-vscode.cpptools-extension-pack",
-                "ms-vscode.cmake-tools"
+                "ms-vscode.cmake-tools",
+                "josetr.cmake-language-support-vscode",
+                "arturock.gitstash",
+                "donjayamanne.githistory",
+                "github.vscode-pull-request-github",
+                "sonarsource.sonarlint-vscode"
             ]
         }
     },
-    "remoteUser": "user"
+    "remoteUser": "user",
+    // runs in {workspaceFolder}: let {git blame} skip the commits listed in .git-blame-ignore-revs
+    "postCreateCommand": "git config blame.ignoreRevsFile .git-blame-ignore-revs",
+    "features": {
+        // claude code, with its state persisted across rebuilds
+        "./claude-code": {},
+        // the github cli, from github's own releases: ubuntu's {gh} lags far behind, and versions
+        // that still query the retired Projects (classic) fail in {gh issue view} and {gh pr edit}
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    }
 }

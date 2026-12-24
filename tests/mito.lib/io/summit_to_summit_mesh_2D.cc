@@ -38,14 +38,14 @@ test()
             mito::discrete::mesh_field<mito::tensor::scalar_t>(mesh, "field").size();
 
         // write summit mesh
-        mito::io::summit::writer("rectangle_copy", mesh, coord_system);
+        mito::io::summit::writer("rectangle_summit_to_summit", mesh, coord_system);
     }
     {
         // the coordinate system
         auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
 
         // read the written summit mesh
-        std::ifstream fileStream("rectangle_copy.summit");
+        std::ifstream fileStream("rectangle_summit_to_summit.summit");
         auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>, galerkinT>(
             fileStream, coord_system);
 
@@ -58,7 +58,7 @@ test()
 
 #ifdef WITH_VTK
         // write mesh to vtk file
-        mito::io::vtk::grid_writer("rectangle_copy", mesh, coord_system).write();
+        mito::io::vtk::grid_writer("rectangle_summit_to_summit", mesh, coord_system).write();
 #endif
     }
 

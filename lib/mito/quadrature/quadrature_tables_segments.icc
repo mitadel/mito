@@ -16,8 +16,9 @@ namespace mito::quadrature {
         using table_type = Table<geometry::reference_segment_t, Q>;
         using point_weight_pair_type = table_type::point_weight_pair_type;
 
-        return table_type({ /*{point}, weight*/
-                            point_weight_pair_type({ 0.5 }, 1.0) });
+        return table_type(
+            { /*{point}, weight*/
+              point_weight_pair_type({ 0.5 }, 1.0) });
     }
 
     template <>

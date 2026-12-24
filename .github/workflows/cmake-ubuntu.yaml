@@ -23,11 +23,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-26.04]
         target: [Debug, Release]
-        python: ["3.12"]
+        python: ["3.14"]
         suite: [gcc]
-        suiteVersion: ["14"]
+        suiteVersion: ["15"]
         include:
           - suite: gcc
             cc: gcc
@@ -39,10 +39,10 @@ jobs:
           echo " -- update the package cache"
           sudo apt update
           echo " -- install our dependencies"
-          sudo apt install -y make cmake libgtest-dev libbenchmark-dev libvtk9-dev libopenmpi-dev libmetis-dev valgrind petsc-dev
+          sudo apt install -y make cmake ccache libgtest-dev libbenchmark-dev libvtk9-dev libopenmpi-dev libmetis-dev valgrind petsc-dev
 
       - name: python ${{matrix.python}} setup
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{matrix.python}}
 
@@ -52,7 +52,7 @@ jobs:
           pip3 install distro 'numpy<2.0' pybind11 pytest vtk
 
       - name: checkout pyre
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           repository: pyre/pyre
           fetch-depth: 0
@@ -67,7 +67,7 @@ jobs:
 
       - name: cache pyre
         id: cache-pyre
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ${{runner.temp}}/pyre_install
           key: pyre-${{steps.pyre-sha.outputs.PYRE-SHA}}-${{matrix.os}}+python-${{matrix.python}}+${{matrix.suite}}-${{matrix.suiteVersion}}
@@ -149,18 +149,37 @@ jobs:
           pythonVersion: ${{matrix.python}}
 
       - name: checkout mito
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           ref: ${{github.event.pull_request.head.sha}}
           path: mito
 
+      # one compiler cache per build type, saved per branch: a branch starts from its own
+      # latest cache, or from the latest one of {main}
+      - name: restore ccache
+        id: restore-ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.ccache
+          key: ccache-${{matrix.os}}+${{matrix.suite}}-${{matrix.suiteVersion}}-${{matrix.target}}-${{github.head_ref || github.ref_name}}-${{github.run_id}}-${{github.run_attempt}}
+          restore-keys: |
+            ccache-${{matrix.os}}+${{matrix.suite}}-${{matrix.suiteVersion}}-${{matrix.target}}-${{github.head_ref || github.ref_name}}-
+            ccache-${{matrix.os}}+${{matrix.suite}}-${{matrix.suiteVersion}}-${{matrix.target}}-main-
+
+      - name: set up ccache
+        run: |
+          echo "CCACHE_DIR=$HOME/.ccache" >> $GITHUB_ENV
+          echo "CCACHE_START=$(date +%s)" >> $GITHUB_ENV
+          CCACHE_DIR=$HOME/.ccache ccache --zero-stats
+
       - name: build mito
+        id: build-mito
         run: |
           echo " -- switching to the build directory"
           mkdir build
           cd build
           echo " -- configuring the build"
-          cmake -DCMAKE_INSTALL_PREFIX=${prefix} -DCMAKE_BUILD_TYPE=${target} -DCMAKE_CXX_COMPILER=${cxx} -DPython_ROOT_DIR=${pythonLocation} -Dpybind11_DIR=${pythonLocation}/lib/python${pythonVersion}/site-packages/pybind11/share/cmake/pybind11 -DMITO_BUILD_TESTING=ON -DMITO_BUILD_BENCHMARKS=ON -Dpyre_DIR=${{runner.temp}}/pyre_install/share/cmake/pyre -DWITH_VTK=ON  -DWITH_METIS=ON -DWITH_PETSC=ON ${{github.workspace}}/mito
+          cmake -DCMAKE_INSTALL_PREFIX=${prefix} -DCMAKE_BUILD_TYPE=${target} -DCMAKE_CXX_COMPILER=${cxx} -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DPython_ROOT_DIR=${pythonLocation} -Dpybind11_DIR=${pythonLocation}/lib/python${pythonVersion}/site-packages/pybind11/share/cmake/pybind11 -DMITO_BUILD_TESTING=ON -DMITO_BUILD_BENCHMARKS=ON -Dpyre_DIR=${{runner.temp}}/pyre_install/share/cmake/pyre -DWITH_VTK=ON  -DWITH_METIS=ON -DWITH_PETSC=ON ${{github.workspace}}/mito
           echo " -- building mito"
           make -j 2 install
         env:
@@ -171,10 +190,27 @@ jobs:
           pythonVersion: ${{matrix.python}}
         working-directory: ${{runner.temp}}
 
+      # save the cache even when the build fails, so the units that did compile are kept
+      - name: trim ccache
+        if: ${{!cancelled() && steps.build-mito.outcome != 'skipped'}}
+        run: |
+          echo " -- ccache statistics for this build"
+          ccache --show-stats
+          echo " -- drop the entries this build did not use, so the cache does not grow from run to run"
+          ccache --evict-older-than $(( $(date +%s) - CCACHE_START + 60 ))s
+
+      - name: save ccache
+        if: ${{!cancelled() && steps.build-mito.outcome != 'skipped'}}
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.ccache
+          key: ${{steps.restore-ccache.outputs.cache-primary-key}}
+
       - name: test mito
         run: |
           echo " -- testing mito"
-          ctest --output-on-failure -E postgres.ext
+          set -o pipefail
+          ctest --output-on-failure -j "$(nproc)" -E postgres.ext | grep --line-buffered -v "^ *Start "
         working-directory: ${{runner.temp}}/build
 
       - name: check mito app template
@@ -198,12 +234,12 @@ jobs:
           echo " -- run valgrind on benchmark test"
           valgrind --tool=memcheck --leak-check=full --show-leak-kinds=all --xml=yes --xml-file=memcheck.xml --leak-resolution=high --show-reachable=yes --num-callers=20 --track-fds=yes --track-origins=yes --gen-suppressions=all --suppressions=${{github.workspace}}/mito/.valgrind.supp --log-file='valgrind.txt' -v ./benchmarks/benchmarks.mito.lib.integration.integration
           echo " -- check valgrind output"
-          python3 ${{github.workspace}}/mito/scripts/check_valgrind.py
+          python3 ${{github.workspace}}/mito/scripts/check_valgrind.py memcheck.xml --source-dir "${{github.workspace}}/mito" --source-dir "${{github.workspace}}/pyre" --output memcheck-full-report.md
         working-directory: ${{runner.temp}}/build
 
       - name: create artifact
         if: ${{!cancelled()}}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mito_build_${{matrix.target}}
           path: ${{runner.temp}}/build
