@@ -9,20 +9,20 @@
 
 namespace mito::geometry {
 
-    // compute the barycenter of a cell, given a geometry
+    // compute the barycenter of a cell, given a coordinate map
     template <class cellT, coordinates_c coordT>
-    constexpr auto barycenter(
-        const cellT & cell, const coordinate_system_t<coordT> & coordinate_system) -> coordT
+    constexpr auto barycenter(const cellT & cell, const coordinate_map_t<coordT> & coordinate_map)
+        -> coordT
     {
         // get the coordinates of the first node
-        auto coord_0 = coordinate_system.coordinates(cell.nodes()[0]->point());
+        auto coord_0 = coordinate_map.coordinates(cell.nodes()[0]->point());
 
         // the vector going from {coord_0} to the barycenter (initialize with the zero vector)
         auto result = coord_0 - coord_0;
 
         // average the position of each vertex
         for (const auto & node : cell.nodes()) {
-            result += coordinate_system.coordinates(node->point()) - coord_0;
+            result += coordinate_map.coordinates(node->point()) - coord_0;
         }
         result /= cellT::n_vertices;
 
@@ -35,11 +35,10 @@ namespace mito::geometry {
     requires(coordT::dim == D)
     constexpr auto distance(
         const point_t<D> & pointA, const point_t<D> & pointB,
-        const coordinate_system_t<coordT> & coordinate_system) -> tensor::scalar_t
+        const coordinate_map_t<coordT> & coordinate_map) -> tensor::scalar_t
     {
         // return the distance between the two points
-        return distance(
-            coordinate_system.coordinates(pointA), coordinate_system.coordinates(pointB));
+        return distance(coordinate_map.coordinates(pointA), coordinate_map.coordinates(pointB));
     }
 
     // return the array of director vectors of the simplex and the coordinates of the point
@@ -47,47 +46,80 @@ namespace mito::geometry {
     template <int N, int D, coordinates_c coordT>
     requires(coordT::dim == D)
     constexpr auto directors(
-        const geometric_simplex_t<N, D> & simplex,
-        const coordinate_system_t<coordT> & coordinate_system)
+        const geometric_simplex_t<N, D> & simplex, const coordinate_map_t<coordT> & coordinate_map)
         -> std::pair<coordT, edge_simplex_directors_t<N, D>>
     {
         // helper function to expand {nodes[1] - nodes[0]}, ..., {nodes[N-1] - nodes[0]}
         constexpr auto _directors = []<int... J>(
                                         const geometric_simplex_t<N, D> & simplex,
-                                        const coordinate_system_t<coordT> & coordinate_system,
+                                        const coordinate_map_t<coordT> & coordinate_map,
                                         tensor::integer_sequence<J...>)
             -> std::pair<coordT, edge_simplex_directors_t<N, D>> {
             // get the simplex nodes
             auto nodes = simplex.nodes();
 
             // get the coordinates of the first node
-            const auto & p0 = coordinate_system.coordinates(nodes[0]->point());
+            const auto & p0 = coordinate_map.coordinates(nodes[0]->point());
 
             // compute the director vectors associated with each director edge
             auto directors = edge_simplex_directors_t<N, D>{ (
-                coordinate_system.coordinates(nodes[J + 1]->point()) - p0)... };
+                coordinate_map.coordinates(nodes[J + 1]->point()) - p0)... };
 
             // all done
             return { p0, directors };
         };
 
-        return _directors(simplex, coordinate_system, tensor::make_integer_sequence<N>{});
+        return _directors(simplex, coordinate_map, tensor::make_integer_sequence<N>{});
     }
 
-    // computes the volume of {cell} given a coordinate system and a volume form
+    // computes the measure of {simplex} (length, area or volume, depending on its order) given a
+    // coordinate map and the metric volume form
     template <int N, int D, coordinates_c coordT>
     requires(coordT::dim == D)
-    constexpr auto volume(
-        const geometric_simplex_t<N, D> & simplex, const coordinate_system_t<coordT> & coord_system,
+    constexpr auto measure(
+        const geometric_simplex_t<N, D> & simplex, const coordinate_map_t<coordT> & coordinate_map,
         const /*TOFIX: tensor::p_form_field_c*/ auto & volume_form) -> tensor::scalar_t
     {
         // get the director edges of this cell and the point where they stem from
-        auto [point, directors] = mito::geometry::directors(simplex, coord_system);
-        // compute the volume of a N-order simplicial cell as (1/N!) times the volume form
-        // contracted with the cell directors
-        auto volume = 1.0 / mito::tensor::factorial<N>() * volume_form(point)(directors);
+        auto [point, directors] = mito::geometry::directors(simplex, coordinate_map);
+        // compute the measure of a N-order simplex as (1/N!) times the volume form contracted with
+        // the simplex directors
+        auto measure = 1.0 / mito::tensor::factorial<N>() * volume_form(point)(directors);
         // all done
-        return volume;
+        return measure;
+    }
+
+    // computes the length of {segment} given a coordinate map and the metric volume form
+    template <int D, coordinates_c coordT>
+    requires(coordT::dim == D)
+    constexpr auto length(
+        const geometric_simplex_t<1, D> & segment, const coordinate_map_t<coordT> & coord_map,
+        const /*TOFIX: tensor::p_form_field_c*/ auto & volume_form) -> tensor::scalar_t
+    {
+        // all done
+        return measure<1, D>(segment, coord_map, volume_form);
+    }
+
+    // computes the area of {triangle} given a coordinate map and the metric volume form
+    template <int D, coordinates_c coordT>
+    requires(coordT::dim == D)
+    constexpr auto area(
+        const geometric_simplex_t<2, D> & triangle, const coordinate_map_t<coordT> & coord_map,
+        const /*TOFIX: tensor::p_form_field_c*/ auto & volume_form) -> tensor::scalar_t
+    {
+        // all done
+        return measure<2, D>(triangle, coord_map, volume_form);
+    }
+
+    // computes the volume of {tetrahedron} given a coordinate map and the metric volume form
+    template <int D, coordinates_c coordT>
+    requires(coordT::dim == D)
+    constexpr auto volume(
+        const geometric_simplex_t<3, D> & tetrahedron, const coordinate_map_t<coordT> & coord_map,
+        const /*TOFIX: tensor::p_form_field_c*/ auto & volume_form) -> tensor::scalar_t
+    {
+        // all done
+        return measure<3, D>(tetrahedron, coord_map, volume_form);
     }
 
     // builds a geometric simplex based on a topological simplex {simplex} with the vertex-point

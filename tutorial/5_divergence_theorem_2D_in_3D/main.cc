@@ -12,22 +12,24 @@ using namespace mito::fields;
 using namespace mito::operators;
 using mito::quadrature::GAUSS;
 
-// the type of coordinates
-using coordinates_t = geometry::cartesian<3>::coordinates_t;
+// cartesian coordinate system in 3D
+using coordinate_system_t = geometry::cartesian<3>;
+// cartesian coordinates in 3D
+using coordinates_t = coordinate_system_t::coordinates_t;
 
 // the {x} function in 3D cartesian coordinates
-constexpr auto x_0 = geometry::cartesian<3>::x;
+constexpr auto x_0 = coordinate_system_t::x;
 // the {y} function in 3D cartesian coordinates
-constexpr auto x_1 = geometry::cartesian<3>::y;
+constexpr auto x_1 = coordinate_system_t::y;
 // the {z} function in 3D cartesian coordinates
-constexpr auto x_2 = geometry::cartesian<3>::z;
+constexpr auto x_2 = coordinate_system_t::z;
 
-// the {e_0} unit vector in 3D
-constexpr auto e_0 = geometry::cartesian<3>::e_x;
-// the {e_1} unit vector in 3D
-constexpr auto e_1 = geometry::cartesian<3>::e_y;
-// the {e_2} unit vector in 3D
-constexpr auto e_2 = geometry::cartesian<3>::e_z;
+// the {e_0} coordinate basis vector in 3D
+constexpr auto e_0 = coordinate_system_t::e_x;
+// the {e_1} coordinate basis vector in 3D
+constexpr auto e_1 = coordinate_system_t::e_y;
+// the {e_2} coordinate basis vector in 3D
+constexpr auto e_2 = coordinate_system_t::e_z;
 
 
 int
@@ -45,8 +47,8 @@ main()
     // the divergence of {f}
     auto div = divergence(f);
 
-    // the coordinate system
-    auto coord_system = geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 3D
     auto mesh = mesh::mesh<geometry::triangle_t<3>>();
@@ -69,11 +71,11 @@ main()
     */
 
     // build nodes
-    auto node_0 = geometry::node(coord_system, { 0.0, 0.0, 0.0 });
-    auto node_1 = geometry::node(coord_system, { 1.0, 0.0, 0.0 });
-    auto node_2 = geometry::node(coord_system, { 1.0, 1.0, 0.0 });
-    auto node_3 = geometry::node(coord_system, { 0.5, 0.5, 0.0 });
-    auto node_4 = geometry::node(coord_system, { 0.0, 1.0, 0.0 });
+    auto node_0 = geometry::node(coord_map, { 0.0, 0.0, 0.0 });
+    auto node_1 = geometry::node(coord_map, { 1.0, 0.0, 0.0 });
+    auto node_2 = geometry::node(coord_map, { 1.0, 1.0, 0.0 });
+    auto node_3 = geometry::node(coord_map, { 0.5, 0.5, 0.0 });
+    auto node_4 = geometry::node(coord_map, { 0.0, 1.0, 0.0 });
 
     // populate the mesh
     mesh.insert({ node_0, node_1, node_3 });
@@ -82,7 +84,7 @@ main()
     mesh.insert({ node_4, node_0, node_3 });
 
     // create the body manifold
-    auto bodyManifold = manifolds::submanifold(mesh, coord_system, e_2);
+    auto bodyManifold = manifolds::submanifold(mesh, coord_map, e_2);
     // create the body integrator
     auto bodyIntegrator = quadrature::integrator<GAUSS, 2>(bodyManifold);
 
@@ -103,7 +105,7 @@ main()
     auto boundary_mesh = mesh::boundary(mesh);
 
     // the boundary manifold
-    auto boundary_manifold = manifolds::submanifold(boundary_mesh, coord_system, e_2, n);
+    auto boundary_manifold = manifolds::submanifold(boundary_mesh, coord_map, e_2, n);
 
     // the boundary integrator
     auto boundary_integrator = quadrature::integrator<GAUSS, 2>(boundary_manifold);

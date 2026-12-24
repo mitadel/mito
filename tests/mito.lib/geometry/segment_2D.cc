@@ -16,12 +16,12 @@ using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
 TEST(Geometry, Segment2D)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // construct a segment
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 0.5, 0.5 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 0.5, 0.5 });
 
     // build segment from the nodes
     auto segment = mito::geometry::segment(node_0, node_1);
@@ -34,7 +34,7 @@ TEST(Geometry, Segment2D)
     constexpr auto w = metric_space_t::w;
 
     // get the director edges of this segment and the point where they stem from
-    auto [point, directors] = mito::geometry::directors(segment, coord_system);
+    auto [point, directors] = mito::geometry::directors(segment, coord_map);
 
     // strip namespace from the placeholder for forms contractions
     using mito::tensor::_;

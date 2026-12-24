@@ -18,13 +18,12 @@ namespace mito::manifolds {
         using cell_type = cellT;
         // typedef for a set of coordinates
         using coordinates_type = coordsT;
-        // typedef for a coordinates system
-        using coordinate_system_type = geometry::coordinate_system_t<coordinates_type>;
+        // the coordinate map type
+        using coordinate_map_type = geometry::coordinate_map_t<coordinates_type>;
 
       public:
         // the constructor
-        constexpr Atlas(const coordinate_system_type & coord_system) : _coord_system(coord_system)
-        {}
+        constexpr Atlas(const coordinate_map_type & coord_map) : _coord_map(coord_map) {}
 
         // destructor
         constexpr ~Atlas() = default;
@@ -45,36 +44,33 @@ namespace mito::manifolds {
         constexpr Atlas & operator=(Atlas &&) noexcept = default;
 
       public:
-        // accessor to the coordinate system
-        constexpr auto coordinate_system() const -> const coordinate_system_type &
-        {
-            return _coord_system;
-        }
+        // accessor to the coordinate map
+        constexpr auto coordinate_map() const -> const coordinate_map_type & { return _coord_map; }
 
         // return the parametrization of a cell in physical space
         constexpr auto parametrization(const cell_type & cell) const -> auto
         {
             // helper to assemble the parametrization on this cell
             constexpr auto _assemble = []<int... a>(
-                                           const auto & cell, const auto & coord_system,
+                                           const auto & cell, const auto & coord_map,
                                            tensor::integer_sequence<a...>) {
-                // get the origin of the coordinate system
-                auto origin = coord_system.origin();
+                // get the origin of the coordinate map
+                auto origin = coord_map.origin();
                 // assemble the parametrization as x0 * xi<0> + ...
                 // where {xi<a>} are the parametric coordinates on the reference simplex and the
                 // {xa} are the position vectors of the nodes
                 return (
                     ((cell.template xi<a>()
-                      * (coord_system.coordinates(cell.nodes()[a]->point()) - origin)))
+                      * (coord_map.coordinates(cell.nodes()[a]->point()) - origin)))
                     + ...);
             };
             return _assemble(
-                cell, _coord_system, tensor::make_integer_sequence<cell_type::n_vertices>{});
+                cell, _coord_map, tensor::make_integer_sequence<cell_type::n_vertices>{});
         }
 
       private:
-        // a const reference to the coordinate system
-        const coordinate_system_type & _coord_system;
+        // a const reference to the coordinate map
+        const coordinate_map_type & _coord_map;
     };
 
 }    // namespace mito

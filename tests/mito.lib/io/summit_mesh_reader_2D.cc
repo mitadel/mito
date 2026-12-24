@@ -17,14 +17,14 @@ TEST(SummitReader, Mesh2D)
     // make a channel
     journal::info_t channel("tests.read_mesh");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     clock_t t;
 
     //
     t = clock();
     std::ifstream fileStream("rectangle.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_map);
     channel << "Loaded mesh in " << clock() - t << journal::endl;
 }

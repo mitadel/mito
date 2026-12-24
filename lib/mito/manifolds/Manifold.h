@@ -38,15 +38,15 @@ namespace mito::manifolds {
         using cells_type = mesh_type::cells_type;
         // typedef for the atlas
         using atlas_type = atlas_t<cell_type, coordinates_type>;
-        // typedef for a coordinates system
-        using coordinate_system_type = atlas_type::coordinate_system_type;
+        // the coordinate map type
+        using coordinate_map_type = atlas_type::coordinate_map_type;
 
       public:
         constexpr Manifold(
-            const mesh_type & mesh, const coordinate_system_type & coordinate_system,
+            const mesh_type & mesh, const coordinate_map_type & coordinate_map,
             metric_volume_form_type metric_volume_form) :
             _mesh(mesh),
-            _atlas(coordinate_system),
+            _atlas(coordinate_map),
             _metric_volume_form(metric_volume_form)
         {}
 

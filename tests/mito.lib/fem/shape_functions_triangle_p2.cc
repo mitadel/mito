@@ -7,7 +7,7 @@
 #include <mito.h>
 
 
-// second order shape functions type
+// degree-2 shape functions type
 using shape_t = mito::fem::ShapeTriangleP2;
 // the parametric coordinates type
 using parametric_coordinates_t = shape_t::reference_element_type::parametric_coordinates_type;
@@ -15,7 +15,7 @@ using parametric_coordinates_t = shape_t::reference_element_type::parametric_coo
 
 TEST(Fem, ShapeTriangleP2)
 {
-    // second order shape functions
+    // degree-2 shape functions
     constexpr auto element = shape_t();
 
     // node 0 in parametric coordinates

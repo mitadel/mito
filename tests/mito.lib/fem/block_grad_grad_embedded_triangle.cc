@@ -19,17 +19,17 @@ using cell_t = mito::geometry::triangle_t<3>;
 
 TEST(Fem, BlockGradGradEmbeddedTriangle)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system_t<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map_t<coordinates_t>();
 
-    // an atlas under the coordinate system
-    auto atlas = mito::manifolds::atlas<cell_t>(coord_system);
+    // an atlas under the coordinate map
+    auto atlas = mito::manifolds::atlas<cell_t>(coord_map);
 
     // build nodes for a unit right triangle rigidly rotated out of the xy-plane
     // (the legs {t_1} = (0.6, 0.0, 0.8) and {t_2} = (0.0, 1.0, 0.0) are unit and orthogonal)
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 0.6, 0.0, 0.8 });
-    auto node_2 = mito::geometry::node(coord_system, { 0.0, 1.0, 0.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 0.6, 0.0, 0.8 });
+    auto node_2 = mito::geometry::node(coord_map, { 0.0, 1.0, 0.0 });
 
     // make a geometric simplex
     auto triangle = mito::geometry::triangle(node_0, node_1, node_2);
@@ -62,7 +62,7 @@ TEST(Fem, BlockGradGradEmbeddedTriangle)
         // the degree of the finite element
         constexpr int degree = 1;
         // assemble the finite element type
-        using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+        using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
         // a finite element on the embedded triangle
         auto element_p1 = mito::fem::finite_element<finite_element_t>(

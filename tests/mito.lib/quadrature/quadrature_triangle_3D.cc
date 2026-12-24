@@ -22,15 +22,15 @@ TEST(Quadrature, Triangle3D)
     // make a channel
     journal::info_t channel("tests.quadrature_triangle_3D");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // create nodes
     // build nodes for a unit right triangle rigidly rotated out of the xy-plane
     // (the legs {t_1} = (0.6, 0.0, 0.8) and {t_2} = (0.0, 1.0, 0.0) are unit and orthogonal)
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 0.6, 0.0, 0.8 });
-    auto node_2 = mito::geometry::node(coord_system, { 0.0, 1.0, 0.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 0.6, 0.0, 0.8 });
+    auto node_2 = mito::geometry::node(coord_map, { 0.0, 1.0, 0.0 });
 
     // make a geometric simplex
     auto triangle = mito::geometry::triangle(node_0, node_1, node_2);
@@ -52,7 +52,7 @@ TEST(Quadrature, Triangle3D)
         [w, normal_field](const coordinates_t & x) { return w(x)(normal_field(x), _, _); });
 
     // This instantiates a quad rule on the cells (pairing cell type and degree of exactness)
-    auto manifold = mito::manifolds::manifold(mesh, coord_system, wS);
+    auto manifold = mito::manifolds::manifold(mesh, coord_map, wS);
 
     // a scalar field
     auto f_one = mito::functions::constant<coordinates_t>(1.0);

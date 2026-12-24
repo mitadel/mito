@@ -9,9 +9,9 @@
 
 namespace mito::geometry {
 
-    // coordinate system alias
+    // coordinate map alias
     template <coordinates_c coordT>
-    using coordinate_system_t = CoordinateSystem<coordT>;
+    using coordinate_map_t = CoordinateMap<coordT>;
 
     // point alias
     template <int D>

@@ -14,16 +14,16 @@ using coordinates_t = mito::geometry::cartesian<3>::coordinates_t;
 
 TEST(Mesh, Sphere)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the mesh of a sphere
     std::ifstream fileStream("sphere.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, coord_map);
 
 #ifdef WITH_VTK
     // write mesh to vtk file
-    mito::io::vtk::grid_writer("sphere", mesh, coord_system).write();
+    mito::io::vtk::grid_writer("sphere", mesh, coord_map).write();
 #endif
 
     // fetch the boundary of the sphere

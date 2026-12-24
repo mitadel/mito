@@ -18,16 +18,16 @@ static constexpr auto e_z = mito::tensor::e_2<3>;
 
 auto
 volume(
-    const auto & w, const mito::geometry::coordinate_system_t<coordinates_t> & coordinate_system,
+    const auto & w, const mito::geometry::coordinate_map_t<coordinates_t> & coordinate_map,
     const mito::geometry::node_t<3> & v0, const mito::geometry::node_t<3> & v1,
     const mito::geometry::node_t<3> & v2, const mito::geometry::node_t<3> & v3)
     -> mito::tensor::scalar_t
 {
     // build director segments
-    auto x0 = coordinate_system.coordinates(v0->point());
-    auto x1 = coordinate_system.coordinates(v1->point());
-    auto x2 = coordinate_system.coordinates(v2->point());
-    auto x3 = coordinate_system.coordinates(v3->point());
+    auto x0 = coordinate_map.coordinates(v0->point());
+    auto x1 = coordinate_map.coordinates(v1->point());
+    auto x2 = coordinate_map.coordinates(v2->point());
+    auto x3 = coordinate_map.coordinates(v3->point());
 
     // build director vectors
     auto director0 = x1 - x0;
@@ -63,42 +63,42 @@ TEST(Tensor, EuclideanMetric3D)
     // the metric volume element
     constexpr auto w = mito::tensor::wedge(dx, dy, dz);
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // build nodes of a tetrahedron
-    auto node_1 = mito::geometry::node(coord_system, { 0.0, 0.0, 0.0 });
-    auto node_2 = mito::geometry::node(coord_system, { 1.0, 0.0, 0.0 });
-    auto node_3 = mito::geometry::node(coord_system, { 0.0, 1.0, 0.0 });
-    auto node_4 = mito::geometry::node(coord_system, { 0.0, 0.0, 1.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 0.0, 0.0, 0.0 });
+    auto node_2 = mito::geometry::node(coord_map, { 1.0, 0.0, 0.0 });
+    auto node_3 = mito::geometry::node(coord_map, { 0.0, 1.0, 0.0 });
+    auto node_4 = mito::geometry::node(coord_map, { 0.0, 0.0, 1.0 });
 
     // even permutations of the vertices order result in a positive volume
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_1, node_2, node_3, node_4), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_1, node_3, node_4, node_2), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_1, node_4, node_2, node_3), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_2, node_1, node_4, node_3), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_2, node_3, node_1, node_4), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_2, node_4, node_3, node_1), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_3, node_1, node_2, node_4), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_3, node_2, node_4, node_1), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_3, node_4, node_1, node_2), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_4, node_1, node_3, node_2), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_4, node_2, node_1, node_3), 1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_4, node_3, node_2, node_1), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_1, node_2, node_3, node_4), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_1, node_3, node_4, node_2), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_1, node_4, node_2, node_3), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_2, node_1, node_4, node_3), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_2, node_3, node_1, node_4), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_2, node_4, node_3, node_1), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_3, node_1, node_2, node_4), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_3, node_2, node_4, node_1), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_3, node_4, node_1, node_2), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_4, node_1, node_3, node_2), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_4, node_2, node_1, node_3), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_4, node_3, node_2, node_1), 1.0 / 6.0);
 
     // odd permutations of the vertices order result in a negative volume
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_1, node_2, node_4, node_3), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_1, node_3, node_2, node_4), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_1, node_4, node_3, node_2), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_2, node_1, node_3, node_4), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_2, node_3, node_4, node_1), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_2, node_4, node_1, node_3), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_3, node_1, node_4, node_2), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_3, node_2, node_1, node_4), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_3, node_4, node_2, node_1), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_4, node_1, node_2, node_3), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_4, node_2, node_3, node_1), -1.0 / 6.0);
-    EXPECT_DOUBLE_EQ(volume(w, coord_system, node_4, node_3, node_1, node_2), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_1, node_2, node_4, node_3), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_1, node_3, node_2, node_4), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_1, node_4, node_3, node_2), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_2, node_1, node_3, node_4), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_2, node_3, node_4, node_1), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_2, node_4, node_1, node_3), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_3, node_1, node_4, node_2), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_3, node_2, node_1, node_4), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_3, node_4, node_2, node_1), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_4, node_1, node_2, node_3), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_4, node_2, node_3, node_1), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(volume(w, coord_map, node_4, node_3, node_1, node_2), -1.0 / 6.0);
 }
 
 

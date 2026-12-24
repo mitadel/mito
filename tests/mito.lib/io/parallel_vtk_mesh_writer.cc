@@ -19,8 +19,8 @@ TEST(ParallelVtkWriter, Mesh)
     // the simulation representative
     auto & simulation = mito::simulation::simulation();
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // number of partitions
     int n_partitions = simulation.context().n_tasks();
@@ -36,11 +36,10 @@ TEST(ParallelVtkWriter, Mesh)
 
     // read the mesh
     std::ifstream fileStream(mesh_file);
-    auto mesh =
-        mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_map);
 
     // write mesh to vtk file
-    mito::io::vtk::parallel_grid_writer("ball_mesh", mesh, coord_system).write();
+    mito::io::vtk::parallel_grid_writer("ball_mesh", mesh, coord_map).write();
 
     // all done
     return;

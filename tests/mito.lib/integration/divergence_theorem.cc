@@ -11,19 +11,21 @@
 using mito::quadrature::GAUSS;
 // strip namespace
 using mito::tensor::_;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
 // the type of coordinates
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+using coordinates_t = coordinate_system_t::coordinates_t;
 // the euclidean metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
 // the {x} function in 2D
-constexpr auto x0 = mito::geometry::cartesian<2>::x;
+constexpr auto x0 = coordinate_system_t::x;
 // the {y} function in 2D
-constexpr auto x1 = mito::geometry::cartesian<2>::y;
-// the function returning the constant e0 unit vector in 2D
-constexpr auto e0 = mito::geometry::cartesian<2>::e_x;
-// the function returning the constant e1 unit vector in 2D
-constexpr auto e1 = mito::geometry::cartesian<2>::e_y;
+constexpr auto x1 = coordinate_system_t::y;
+// the function returning the e0 coordinate basis vector in 2D
+constexpr auto e0 = coordinate_system_t::e_x;
+// the function returning the e1 coordinate basis vector in 2D
+constexpr auto e1 = coordinate_system_t::e_y;
 
 TEST(DivergenceTheorem, Mesh2D)
 {
@@ -53,18 +55,18 @@ TEST(DivergenceTheorem, Mesh2D)
         (0,0)           (1,0)
     */
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 2D
     auto mesh = mito::mesh::mesh<mito::geometry::triangle_t<2>>();
 
     // build nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0, 0.0 });
-    auto node_2 = mito::geometry::node(coord_system, { 1.0, 1.0 });
-    auto node_3 = mito::geometry::node(coord_system, { 0.5, 0.5 });
-    auto node_4 = mito::geometry::node(coord_system, { 0.0, 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0, 0.0 });
+    auto node_2 = mito::geometry::node(coord_map, { 1.0, 1.0 });
+    auto node_3 = mito::geometry::node(coord_map, { 0.5, 0.5 });
+    auto node_4 = mito::geometry::node(coord_map, { 0.0, 1.0 });
 
     // populate the mesh
     mesh.insert({ node_0, node_1, node_3 });
@@ -73,7 +75,7 @@ TEST(DivergenceTheorem, Mesh2D)
     mesh.insert({ node_4, node_0, node_3 });
 
     // create the body manifold
-    auto bodyManifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
+    auto bodyManifold = mito::manifolds::manifold(mesh, coord_map, metric_space_t::w);
     // create the body integrator
     auto bodyIntegrator =
         mito::quadrature::integrator<GAUSS, 2 /* degree of exactness */>(bodyManifold);
@@ -99,7 +101,7 @@ TEST(DivergenceTheorem, Mesh2D)
     auto boundary_mesh = mito::mesh::boundary(mesh);
 
     // the boundary manifold
-    auto boundary_manifold = mito::manifolds::submanifold(boundary_mesh, coord_system, n);
+    auto boundary_manifold = mito::manifolds::submanifold(boundary_mesh, coord_map, n);
 
     // the boundary integrator
     auto boundary_integrator =

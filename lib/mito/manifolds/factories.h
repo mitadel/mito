@@ -9,13 +9,13 @@
 
 namespace mito::manifolds {
 
-    // factory of atlases from a coordinate system
+    // factory of atlases from a coordinate map
     template <class cellT, geometry::coordinates_c coordsT>
     // compatible dimension of physical embedding of cell and type of coordinates
     requires(cellT::dim == coordsT::dim)
-    constexpr auto atlas(const geometry::coordinate_system_t<coordsT> & coordinate_system)
+    constexpr auto atlas(const geometry::coordinate_map_t<coordsT> & coordinate_map)
     {
-        return atlas_t<cellT, coordsT>(coordinate_system);
+        return atlas_t<cellT, coordsT>(coordinate_map);
     }
 
     // factory of manifold elements from a cell, a parametrization, and a metric volume form
@@ -39,18 +39,16 @@ namespace mito::manifolds {
     template <class cellT, geometry::coordinates_c coordsT, class volumeFormT>
     constexpr auto manifold(
         const mesh::mesh_t<cellT> & mesh,
-        const geometry::coordinate_system_t<coordsT> & coordinate_system,
-        const volumeFormT & volume_form)
+        const geometry::coordinate_map_t<coordsT> & coordinate_map, const volumeFormT & volume_form)
     {
-        return manifold_t<cellT, coordsT, volumeFormT>(mesh, coordinate_system, volume_form);
+        return manifold_t<cellT, coordsT, volumeFormT>(mesh, coordinate_map, volume_form);
     }
 
-    // factory of submanifolds from a mesh, a coordinate system and set of normal fields
+    // factory of submanifolds from a mesh, a coordinate map and set of normal fields
     template <class cellT, geometry::coordinates_c coordsT, mito::fields::vector_field_c... fieldsT>
     constexpr auto submanifold(
         const mesh::mesh_t<cellT> & mesh,
-        const geometry::coordinate_system_t<coordsT> & coordinate_system,
-        const fieldsT &... normal_field)
+        const geometry::coordinate_map_t<coordsT> & coordinate_map, const fieldsT &... normal_field)
     {
         // the mesh type
         using mesh_type = mesh::mesh_t<cellT>;
@@ -80,7 +78,7 @@ namespace mito::manifolds {
                 [w, normal_field...](const coordsT & x) { return w(x)(normal_field(x)..., _); });
 
             // return the manifold
-            return manifold(mesh, coordinate_system, wS);
+            return manifold(mesh, coordinate_map, wS);
         }
 
         // if the submanifold is a surface (in 3D) then use two placeholders {_, _}
@@ -90,7 +88,7 @@ namespace mito::manifolds {
                 [w, normal_field...](const coordsT & x) { return w(x)(normal_field(x)..., _, _); });
 
             // return the manifold
-            return manifold(mesh, coordinate_system, wS);
+            return manifold(mesh, coordinate_map, wS);
         }
     }
 }

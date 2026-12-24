@@ -24,8 +24,8 @@ TEST(ParallelVtkWriter, CloudField)
     // an empty point cloud
     auto & cloud = mito::geometry::point_cloud<3>();
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // number of partitions
     int n_partitions = simulation.context().n_tasks();
@@ -54,7 +54,7 @@ TEST(ParallelVtkWriter, CloudField)
 
             // create a point at (x, y, z)
             const auto point = cloud.point();
-            coord_system.place(point, { x, y, z });
+            coord_map.insert(point, { x, y, z });
         }
     }
 
@@ -73,14 +73,14 @@ TEST(ParallelVtkWriter, CloudField)
     // fill information in point field
     for (auto & [point, value] : point_field) {
         // get the coordinates of the node
-        auto & coordinates = coord_system.coordinates(point);
+        auto & coordinates = coord_map.coordinates(point);
         // compute the value of the normal field at those coordinates
         value = normal_field(coordinates);
         channel << coordinates << " " << value << journal::endl;
     }
 
     // write mesh to vtk file
-    auto writer = mito::io::vtk::parallel_field_writer("sphere_cloud_field", cloud, coord_system);
+    auto writer = mito::io::vtk::parallel_field_writer("sphere_cloud_field", cloud, coord_map);
     // sign {point_field} up with the writer
     writer.record(point_field);
     // write output file

@@ -17,7 +17,7 @@ namespace mito::mesh {
         using cell_type = cellT;
         // publish the order of the cell
         static constexpr int order = cell_type::order;
-        // publish the number of vertices per element
+        // publish the number of vertices per cell
         static constexpr int n_vertices = cell_type::n_vertices;
         // the type of vertex
         using vertex_type = cell_type::vertex_type;
@@ -126,8 +126,8 @@ namespace mito::mesh {
             return;
         }
 
-        // erase topological duplicates
-        inline auto erase_topological_duplicates() -> void
+        // erase duplicates: keep a single cell per footprint, whatever its orientation
+        inline auto erase_duplicates() -> void
         {
             using simplex_type = typename cell_type::unoriented_simplex_type;
             std::unordered_set<simplex_type, utilities::hash_function<simplex_type>> simplices;
@@ -143,8 +143,8 @@ namespace mito::mesh {
             return;
         }
 
-        // erase geometrical duplicates
-        inline auto erase_geometrical_duplicates() -> void
+        // erase oriented duplicates: keep a single cell per footprint and orientation
+        inline auto erase_oriented_duplicates() -> void
         {
             using simplex_type = typename cell_type::simplex_type;
             std::unordered_set<simplex_type, utilities::hash_function<simplex_type>> simplices;

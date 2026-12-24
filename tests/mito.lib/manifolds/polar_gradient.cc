@@ -7,8 +7,19 @@
 #include <mito/manifolds.h>
 
 
-// alias for a set of polar coordinates in 2D
-using coordinates_t = mito::geometry::polar::coordinates_t;
+// polar coordinate system
+using coordinate_system_t = mito::geometry::polar;
+// polar coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
+
+// the {r} function in polar coordinates
+constexpr auto r = mito::geometry::polar::r;
+// the {theta} function in polar coordinates
+constexpr auto theta = mito::geometry::polar::theta;
+
+// the basis vectors in polar coordinates
+constexpr auto e_r = mito::geometry::polar::e_r;
+constexpr auto e_t = mito::geometry::polar::e_theta;
 
 // the metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
@@ -19,18 +30,9 @@ constexpr auto pi_sixth = std::numbers::pi / 6.0;
 
 TEST(Manifolds, PolarGradient)
 {
-    // the basis vectors
-    constexpr auto e_r = mito::geometry::polar::e_r;
-    constexpr auto e_t = mito::geometry::polar::e_theta;
-
     // the basis one-forms
     constexpr auto dr = metric_space_t::dx<0>;
     constexpr auto dt = metric_space_t::dx<1>;
-
-    // the function extracting the {r} component
-    constexpr auto r = mito::geometry::polar::r;
-    // the function extracting the {theta} component
-    constexpr auto theta = mito::geometry::polar::theta;
 
     // a scalar field
     constexpr auto f = r * mito::functions::sin(theta);

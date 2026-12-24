@@ -10,8 +10,8 @@
  * This class represents an OrientedSimplex of order N.
  *
  * Each instance of OrientedSimplex consists of an underlying Simplex (the footprint) and an
- * orientation, which can be either zero or one. When the orientation is one, the OrientedSimplex
- * rides on the Simplex with the natural simplex orientation. When the orientation is zero, the
+ * orientation, which is either +1 or -1. When the orientation is +1, the OrientedSimplex rides on
+ * the Simplex with the natural simplex orientation. When the orientation is -1, the
  * OrientedSimplex rides on the Simplex in opposite orientation.
  *
  * Two opposite instances of OrientedSimplex will share ownership of the underlying footprint via

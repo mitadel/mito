@@ -9,8 +9,10 @@
 
 // strip the namespace
 using mito::quadrature::GAUSS;
-// cartesian coordinates in 3D
-using coordinates_t = mito::geometry::cartesian<3>::coordinates_t;
+// cartesian coordinate system in 3D
+using coordinate_system_t = mito::geometry::cartesian<3>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 
 
 TEST(Quadrature, Segment3D)
@@ -18,15 +20,15 @@ TEST(Quadrature, Segment3D)
     // make a channel
     journal::info_t channel("tests.quadrature");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // a segment
-    constexpr auto x_0 = mito::geometry::cartesian<3>::coordinates({ 0.0, 0.0, 0.0 });
-    constexpr auto x_1 = mito::geometry::cartesian<3>::coordinates({ 1.0, 1.0, 1.0 });
+    constexpr auto x_0 = coordinate_system_t::coordinates({ 0.0, 0.0, 0.0 });
+    constexpr auto x_1 = coordinate_system_t::coordinates({ 1.0, 1.0, 1.0 });
     // create nodes
-    auto node_0 = mito::geometry::node(coord_system, x_0);
-    auto node_1 = mito::geometry::node(coord_system, x_1);
+    auto node_0 = mito::geometry::node(coord_map, x_0);
+    auto node_1 = mito::geometry::node(coord_map, x_1);
     auto segment0 = mito::geometry::segment(node_0, node_1);
 
     // construct an orthogonal set {v_1}, {v_2}, {v_3} such that {v_1} is parallel to the segment
@@ -48,8 +50,7 @@ TEST(Quadrature, Segment3D)
     mesh.insert(segment0);
 
     // create a submanifold on {mesh} with the appropriate normal fields
-    auto manifold =
-        mito::manifolds::submanifold(mesh, coord_system, normal_field_1, normal_field_2);
+    auto manifold = mito::manifolds::submanifold(mesh, coord_map, normal_field_1, normal_field_2);
 
     // a second degree-of-exactness integrator on the submanifold
     auto integrator = mito::quadrature::integrator<GAUSS, 2 /* degree of exactness */>(manifold);

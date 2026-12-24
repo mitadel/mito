@@ -7,9 +7,15 @@
 #include <mito/operators.h>
 
 
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
 // the type of coordinates
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+using coordinates_t = coordinate_system_t::coordinates_t;
 
+// the {x} function in 2D
+constexpr auto x0 = coordinate_system_t::x;
+// the {y} function in 2D
+constexpr auto x1 = coordinate_system_t::y;
 
 // the basis for vectors in 2D
 static constexpr auto e_0 = mito::tensor::e_0<2>;
@@ -35,17 +41,11 @@ TEST(Laplacian, VectorFields)
     // the cosine function
     constexpr auto cos = mito::functions::cos;
 
-    // the {x} function in 2D
-    constexpr auto x0 = mito::geometry::cartesian<2>::x;
-
-    // the {y} function in 2D
-    constexpr auto x1 = mito::geometry::cartesian<2>::y;
-
     // a vector field
     constexpr auto g = sin(x0 * x1) * e_0 + cos(x0 * x1) * e_1;
 
     // a point in space
-    constexpr auto x = mito::geometry::coordinates<coordinates_t>({ pi_sixth, pi_fourth });
+    constexpr auto x = coordinate_system_t::coordinates({ pi_sixth, pi_fourth });
 
     // the gradient of {g}
     constexpr auto gradient = mito::operators::gradient(g);

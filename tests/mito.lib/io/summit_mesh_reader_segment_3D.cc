@@ -14,11 +14,11 @@ using coordinates_t = mito::geometry::cartesian<3>::coordinates_t;
 
 TEST(SummitReader, MeshSegment3D)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     std::ifstream fileStream("segment.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::segment_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::segment_t<3>>(fileStream, coord_map);
 
     // assert you read 10 cells
     EXPECT_EQ(mesh.nCells(), 10);

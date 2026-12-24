@@ -11,15 +11,17 @@
 #include <mito/simulation.h>
 
 
-// cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 // the euclidean metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
 // the {x} function in 2D
-constexpr auto x_0 = mito::geometry::cartesian<2>::x;
+constexpr auto x_0 = coordinate_system_t::x;
 // the {y} function in 2D
-constexpr auto x_1 = mito::geometry::cartesian<2>::y;
+constexpr auto x_1 = coordinate_system_t::y;
 
 
 TEST(Quadrature, LoadMeshTrianglesMPI)
@@ -30,12 +32,12 @@ TEST(Quadrature, LoadMeshTrianglesMPI)
     // the simulation representative
     auto & simulation = mito::simulation::simulation();
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // load mesh
     std::ifstream fileStream("square.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_map);
 
     // number of partitions
     auto n_tasks = simulation.context().n_tasks();
@@ -47,7 +49,7 @@ TEST(Quadrature, LoadMeshTrianglesMPI)
     auto mesh_partition = mito::mesh::metis::partition(mesh, n_tasks, task_id);
 
     // build the manifold on the partitioned mesh
-    auto manifold = mito::manifolds::manifold(mesh_partition, coord_system, metric_space_t::w);
+    auto manifold = mito::manifolds::manifold(mesh_partition, coord_map, metric_space_t::w);
 
     // instantiate a scalar field
     auto f = mito::functions::cos(x_0 * x_1);

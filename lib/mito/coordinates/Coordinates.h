@@ -25,7 +25,7 @@ namespace mito::geometry {
         return xA._array < xB._array;
     }
 
-    // class for a set of coordinates in a {coordT} coordinates system (e.g. CARTESIAN, POLAR, ...)
+    // class for a set of coordinates in a {coordT} coordinate type (e.g. CARTESIAN, POLAR, ...)
     // in {D} dimensions
     template <int D, CoordinateType coordT>
     class Coordinates {

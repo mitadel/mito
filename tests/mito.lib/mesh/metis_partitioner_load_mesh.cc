@@ -18,12 +18,12 @@ TEST(MetisPartitioner, LoadMesh)
     // make a channel
     journal::info_t channel("tests.partitioner");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // load mesh
     std::ifstream fileStream("rectangle.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(fileStream, coord_map);
 
     // number of partitions
     int n_partitions = 2;

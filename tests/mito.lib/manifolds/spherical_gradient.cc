@@ -7,8 +7,22 @@
 #include <mito/manifolds.h>
 
 
-// alias for a set of spherical coordinates in 3D
-using coordinates_t = mito::geometry::spherical::coordinates_t;
+// spherical coordinate system
+using coordinate_system_t = mito::geometry::spherical;
+// spherical coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
+
+// the {r} function in spherical coordinates
+constexpr auto r = coordinate_system_t::r;
+// the {theta} function in spherical coordinates
+constexpr auto theta = coordinate_system_t::theta;
+// the {phi} function in spherical coordinates
+constexpr auto phi = coordinate_system_t::phi;
+
+// the basis vectors in spherical coordinates
+constexpr auto e_r = coordinate_system_t::e_r;
+constexpr auto e_t = coordinate_system_t::e_theta;
+constexpr auto e_p = coordinate_system_t::e_phi;
 
 // the metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
@@ -20,22 +34,10 @@ constexpr auto pi_fourth = std::numbers::pi / 4.0;
 
 TEST(Manifolds, SphericalGradient)
 {
-    // the basis vectors
-    constexpr auto e_r = mito::geometry::spherical::e_r;
-    constexpr auto e_t = mito::geometry::spherical::e_theta;
-    constexpr auto e_p = mito::geometry::spherical::e_phi;
-
     // the basis one-forms
     constexpr auto dr = metric_space_t::dx<0>;
     constexpr auto dt = metric_space_t::dx<1>;
     constexpr auto dp = metric_space_t::dx<2>;
-
-    // the function extracting the component {r}
-    constexpr auto r = mito::geometry::spherical::r;
-    // the function extracting the component {theta}
-    constexpr auto theta = mito::geometry::spherical::theta;
-    // the function extracting the component {phi}
-    constexpr auto phi = mito::geometry::spherical::phi;
 
     // a scalar field
     constexpr auto f = r * mito::functions::sin(theta) * mito::functions::cos(phi);

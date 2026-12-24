@@ -7,8 +7,10 @@
 #include <mito.h>
 
 
-// cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 // the euclidean metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
@@ -17,24 +19,24 @@ using cell_t = mito::geometry::triangle_t<2>;
 // first degree finite elements
 constexpr int degree = 1;
 // assemble the finite element type
-using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 // the x scalar field in 2D
-constexpr auto x = mito::geometry::cartesian<2>::x;
+constexpr auto x = coordinate_system_t::x;
 // the y scalar field in 2D
-constexpr auto y = mito::geometry::cartesian<2>::y;
+constexpr auto y = coordinate_system_t::y;
 
 
 TEST(Fem, FemField)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the mesh of a square in 2D
     std::ifstream fileStream("square.summit");
-    auto mesh = mito::io::summit::reader<cell_t>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<cell_t>(fileStream, coord_map);
 
     // create the body manifold
-    auto manifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
+    auto manifold = mito::manifolds::manifold(mesh, coord_map, metric_space_t::w);
 
     // TOFIX: it should not be mandatory to set constraints to create a function space, let's remove
     // this bit once we implement constraints properly
@@ -66,7 +68,7 @@ TEST(Fem, FemField)
         // loop on all the nodes of the element
         for (const auto & node : cell.nodes()) {
             // compute the coordinates of the node
-            auto coords = coord_system.coordinates(node->point());
+            auto coords = coord_map.coordinates(node->point());
             // set the field value at {node}
             fem_field(node_map.at(node)) = field(coords);
         }
@@ -77,7 +79,7 @@ TEST(Fem, FemField)
         // localize the field on {element}
         auto local = fem_field.localize(element);
         // get the coordinates of the center of the element
-        auto center_coords = mito::geometry::barycenter(element.cell(), coord_system);
+        auto center_coords = mito::geometry::barycenter(element.cell(), coord_map);
         // check that the results is the same regardless of whether we evaluate the localized field
         // or the original continuous field
         EXPECT_DOUBLE_EQ(local({ 1.0 / 3.0, 1.0 / 3.0 }), field(center_coords));

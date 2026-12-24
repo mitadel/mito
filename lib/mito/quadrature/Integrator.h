@@ -37,7 +37,7 @@ namespace mito::quadrature {
             auto result = tensor::scalar_t{ 0.0 };
             // assemble elementary contributions
             for (const auto & cell : _manifold.elements()) {
-                // get cell parametrization under the manifold's coordinate system
+                // get cell parametrization under the manifold's coordinate map
                 const auto phi = cell.parametrization();
                 // assemble the elementary contribution
                 result += manifolds::cell_integrator<quadrature_rule_type>(cell).integrate(

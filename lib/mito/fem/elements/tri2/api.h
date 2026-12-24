@@ -9,9 +9,9 @@
 
 namespace mito::fem {
 
-    // specialization of {finite_element_family} for second order triangles
+    // specialization of {isoparametric_finite_element_t} on triangles with degree-2 shape functions
     template <int D>
-    struct finite_element_family<geometry::triangle_t<D>, 2> {
+    struct isoparametric_finite_element_t<geometry::triangle_t<D>, 2> {
 
         // the dimension of the physical space
         static constexpr int dim = D;

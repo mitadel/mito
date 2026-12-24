@@ -21,8 +21,8 @@ TEST(ParallelVtkWriter, Cloud)
     // an empty point cloud
     auto & cloud = mito::geometry::point_cloud<3>();
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // number of partitions
     int n_partitions = simulation.context().n_tasks();
@@ -51,10 +51,10 @@ TEST(ParallelVtkWriter, Cloud)
 
             // create a point at (x, y, z)
             const auto point = cloud.point();
-            coord_system.place(point, { x, y, z });
+            coord_map.insert(point, { x, y, z });
         }
     }
 
     // write point cloud to vtk file
-    mito::io::vtk::parallel_grid_writer("sphere_cloud", cloud, coord_system).write();
+    mito::io::vtk::parallel_grid_writer("sphere_cloud", cloud, coord_map).write();
 }

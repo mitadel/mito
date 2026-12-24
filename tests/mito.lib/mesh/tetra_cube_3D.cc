@@ -18,17 +18,16 @@ using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
 TEST(Tetra, Cube)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the cube mesh
     std::ifstream fileStream("cube.summit");
-    auto mesh =
-        mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_map);
 
     // do tetra mesh refinement
     const auto subdivisions = 2;
-    auto tetra_mesh = mito::mesh::tetra(mesh, coord_system, subdivisions);
+    auto tetra_mesh = mito::mesh::tetra(mesh, coord_map, subdivisions);
 
     // check that the refined mesh has 8 times more elements than the original one
     EXPECT_EQ(tetra_mesh.nCells(), std::pow(8, subdivisions) * mesh.nCells());
@@ -36,7 +35,7 @@ TEST(Tetra, Cube)
     // loop over the mesh cells
     auto volume = 0.0;
     for (const auto & cell : tetra_mesh.cells()) {
-        volume += mito::geometry::volume(cell, coord_system, metric_space_t::w);
+        volume += mito::geometry::volume(cell, coord_map, metric_space_t::w);
     }
 
     // check that the result of the calculation is correct

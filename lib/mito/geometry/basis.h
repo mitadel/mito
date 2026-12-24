@@ -9,7 +9,7 @@
 
 namespace mito::geometry {
 
-    // the basis for vectors in {coordsT} coordinates
+    // the basis in {coordsT} coordinates
     template <coordinates_c coordsT>
     class basis {};
 

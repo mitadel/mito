@@ -19,43 +19,43 @@ TEST(Geometry, Triangle2D)
     // the metric volume form
     constexpr auto w = metric_space_t::w;
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // build nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0, 0.0 });
-    auto node_2 = mito::geometry::node(coord_system, { 0.0, 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0, 0.0 });
+    auto node_2 = mito::geometry::node(coord_map, { 0.0, 1.0 });
 
-    // build triangle with a positive volume (reference triangle)
+    // build triangle with a positive area (reference triangle)
     auto triangle = mito::geometry::triangle(node_0, node_1, node_2);
-    // check that the volume of triangle is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(triangle, coord_system, w), 0.5);
+    // check that the area of the triangle is correct
+    EXPECT_DOUBLE_EQ(mito::geometry::area(triangle, coord_map, w), 0.5);
 
     // create a triangle from an even permutation of the vertices with respect to the reference
     triangle = mito::geometry::triangle(node_1, node_2, node_0);
-    // check that the volume of triangle is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(triangle, coord_system, w), 0.5);
+    // check that the area of the triangle is correct
+    EXPECT_DOUBLE_EQ(mito::geometry::area(triangle, coord_map, w), 0.5);
 
     // create a triangle from an even permutation of the vertices with respect to the reference
     triangle = mito::geometry::triangle(node_2, node_0, node_1);
-    // check that the volume of triangle is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(triangle, coord_system, w), 0.5);
+    // check that the area of the triangle is correct
+    EXPECT_DOUBLE_EQ(mito::geometry::area(triangle, coord_map, w), 0.5);
 
     // create a triangle from an odd permutation of the vertices with respect to the reference
     triangle = mito::geometry::triangle(node_0, node_2, node_1);
-    // check that the volume of triangle is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(triangle, coord_system, w), -0.5);
+    // check that the area of the triangle is correct
+    EXPECT_DOUBLE_EQ(mito::geometry::area(triangle, coord_map, w), -0.5);
 
     // create a triangle from an odd permutation of the vertices with respect to the reference
     triangle = mito::geometry::triangle(node_1, node_0, node_2);
-    // check that the volume of triangle is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(triangle, coord_system, w), -0.5);
+    // check that the area of the triangle is correct
+    EXPECT_DOUBLE_EQ(mito::geometry::area(triangle, coord_map, w), -0.5);
 
     // create a triangle from an odd permutation of the vertices with respect to the reference
     triangle = mito::geometry::triangle(node_2, node_1, node_0);
-    // check that the volume of triangle is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(triangle, coord_system, w), -0.5);
+    // check that the area of the triangle is correct
+    EXPECT_DOUBLE_EQ(mito::geometry::area(triangle, coord_map, w), -0.5);
 }
 
 

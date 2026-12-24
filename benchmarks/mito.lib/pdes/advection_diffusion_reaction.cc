@@ -6,8 +6,10 @@
 #include <mito.h>
 
 
-// cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
 // the metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 
@@ -16,7 +18,7 @@ using cell_t = mito::geometry::triangle_t<2>;
 // second degree finite elements
 constexpr int degree = 2;
 // assemble the finite element type
-using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
 // linear system of equations with petsc backend
 using linear_system_t = mito::linalg::petsc::linear_system_t;
@@ -24,11 +26,11 @@ using linear_system_t = mito::linalg::petsc::linear_system_t;
 using matrix_solver_t = mito::linalg::petsc::ksp_t;
 
 // the x and y scalar fields in 2D
-constexpr auto x = mito::geometry::cartesian<2>::x;
-constexpr auto y = mito::geometry::cartesian<2>::y;
-// the unit vectors in 2D
-constexpr auto e_x = mito::geometry::cartesian<2>::e_x;
-constexpr auto e_y = mito::geometry::cartesian<2>::e_y;
+constexpr auto x = coordinate_system_t::x;
+constexpr auto y = coordinate_system_t::y;
+// the coordinate basis vectors in 2D
+constexpr auto e_x = coordinate_system_t::e_x;
+constexpr auto e_y = coordinate_system_t::e_y;
 
 int
 main()
@@ -39,19 +41,19 @@ main()
     // make a channel
     journal::info_t channel("benchmark.advection_diffusion_reaction");
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the mesh of a square in 2D
     std::ifstream fileStream("square.summit");
-    auto original_mesh = mito::io::summit::reader<cell_t>(fileStream, coord_system);
+    auto original_mesh = mito::io::summit::reader<cell_t>(fileStream, coord_map);
 
     // do one tetra mesh refinement
     const auto subdivisions = 1;
-    auto mesh = mito::mesh::tetra(original_mesh, coord_system, subdivisions);
+    auto mesh = mito::mesh::tetra(original_mesh, coord_map, subdivisions);
 
     // create the body manifold
-    auto manifold = mito::manifolds::manifold(mesh, coord_system, metric_space_t::w);
+    auto manifold = mito::manifolds::manifold(mesh, coord_map, metric_space_t::w);
 
     // get the boundary mesh
     auto boundary_mesh = mito::mesh::boundary(mesh);
@@ -132,12 +134,11 @@ main()
 
 #ifdef WITH_VTK
     // the forcing term mesh field on the mesh (for visualization)
-    auto forcing = mito::discrete::mesh_field(mesh, coord_system, f, "forcing term");
+    auto forcing = mito::discrete::mesh_field(mesh, coord_map, f, "forcing term");
     // the exact solution mesh field on the mesh (for visualization)
-    auto exact_solution = mito::discrete::mesh_field(mesh, coord_system, u_ex, "exact solution");
+    auto exact_solution = mito::discrete::mesh_field(mesh, coord_map, u_ex, "exact solution");
     // write mesh to vtk file
-    auto writer =
-        mito::io::vtk::field_writer("advection_diffusion_reaction_data", mesh, coord_system);
+    auto writer = mito::io::vtk::field_writer("advection_diffusion_reaction_data", mesh, coord_map);
     // sign {forcing} up with the writer
     writer.record(forcing);
     // sign {exact_solution} up with the writer
@@ -147,7 +148,7 @@ main()
 
     // write mesh to vtk file
     auto writer_solution = mito::io::vtk::field_writer(
-        "advection_diffusion_reaction_solution", function_space, coord_system);
+        "advection_diffusion_reaction_solution", function_space, coord_map);
     // sign {solution} up with the writer
     writer_solution.record(solution.nodal_values(), "numerical solution");
     // write output file

@@ -10,7 +10,7 @@
 namespace mito::fem {
 
     template <geometry::geometric_simplex_c cellT, int DEGREE>
-    struct finite_element_family;
+    struct isoparametric_finite_element_t;
 
 }
 

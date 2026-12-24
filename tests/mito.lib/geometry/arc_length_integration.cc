@@ -38,15 +38,15 @@ TEST(Geometry, ArcLengthCircularArc)
     auto w = mito::functions::sqrt(mito::functions::determinant(g_field)) * dx0;
 
     // 1D mesh in parameter space [0, theta]
-    auto coord_system = mito::geometry::coordinate_system<coordinates_1d_t>();
+    auto coord_map = mito::geometry::coordinate_map<coordinates_1d_t>();
     auto mesh = mito::mesh::mesh<mito::geometry::segment_t<1>>();
-    auto node_0 = mito::geometry::node(coord_system, { 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { theta });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { theta });
     mesh.insert({ node_0, node_1 });
-    auto refined_mesh = mito::mesh::tetra(mesh, coord_system, 10);
+    auto refined_mesh = mito::mesh::tetra(mesh, coord_map, 10);
 
     // manifold with the metric volume form induced by the pullback metric
-    auto manifold = mito::manifolds::manifold(refined_mesh, coord_system, w);
+    auto manifold = mito::manifolds::manifold(refined_mesh, coord_map, w);
 
     // integrate f = 1 to obtain the arc length
     auto integrator = mito::quadrature::integrator<mito::quadrature::GAUSS, 2>(manifold);

@@ -16,13 +16,12 @@ using spherical_coordinates_t = mito::geometry::spherical::coordinates_t;
 
 TEST(Mesh, HalfBall)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<cartesian_coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<cartesian_coordinates_t>();
 
     // read the mesh of a ball
     std::ifstream fileStream("bottom_half_ball.summit");
-    auto mesh =
-        mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_map);
 
     // the metric space
     using cartesian_metric_space_t =
@@ -31,12 +30,11 @@ TEST(Mesh, HalfBall)
     // loop over the mesh cells
     auto volume_cartesian = 0.0;
     for (const auto & cell : mesh.cells()) {
-        volume_cartesian += mito::geometry::volume(cell, coord_system, cartesian_metric_space_t::w);
+        volume_cartesian += mito::geometry::volume(cell, coord_map, cartesian_metric_space_t::w);
     }
 
     // perform change of coordinates from cartesian to spherical
-    auto spherical_coord_system =
-        mito::geometry::coordinate_system<spherical_coordinates_t>(coord_system);
+    auto spherical_coord_map = mito::geometry::coordinate_map<spherical_coordinates_t>(coord_map);
 
     // the metric space
     using spherical_metric_space_t =
@@ -46,7 +44,7 @@ TEST(Mesh, HalfBall)
     auto volume_spherical = 0.0;
     for (const auto & cell : mesh.cells()) {
         volume_spherical +=
-            mito::geometry::volume(cell, spherical_coord_system, spherical_metric_space_t::w);
+            mito::geometry::volume(cell, spherical_coord_map, spherical_metric_space_t::w);
     }
     // expect the same result in cartesian and spherical coordinates
     EXPECT_DOUBLE_EQ(volume_cartesian, volume_spherical);

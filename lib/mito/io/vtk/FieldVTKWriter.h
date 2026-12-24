@@ -10,7 +10,7 @@
 namespace mito::io::vtk {
 
     namespace {
-        // the type of the grid writer depending on the type of grid and on the coordinate system
+        // the type of the grid writer depending on the type of grid and on the coordinate map
         template <class gridT>
         struct field_type;
 
@@ -58,26 +58,26 @@ namespace mito::io::vtk {
         }
     }
 
-    template <class gridWriterT, geometry::coordinate_system_c coordSystemT>
+    template <class gridWriterT, geometry::coordinate_map_c coordMapT>
     class FieldVTKWriter {
 
       private:
         // the dimension of the physical space
-        static constexpr int D = coordSystemT::dim;
+        static constexpr int D = coordMapT::dim;
         // the grid writer type
         using grid_writer_type = gridWriterT;
         // the grid type
         using grid_type = typename grid_writer_type::grid_type;
-        // the coordinate system type
-        using coord_system_type = coordSystemT;
+        // the coordinate map type
+        using coord_map_type = coordMapT;
         // the field type
         template <class Y>
         using field_type = typename field_type<grid_type>::type<Y>;
 
       public:
         FieldVTKWriter(
-            std::string filename, const grid_type & grid, const coord_system_type & coord_system) :
-            _grid_writer(filename, grid, coord_system)
+            std::string filename, const grid_type & grid, const coord_map_type & coord_map) :
+            _grid_writer(filename, grid, coord_map)
         {}
 
       private:

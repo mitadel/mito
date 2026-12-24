@@ -19,139 +19,139 @@ TEST(Geometry, Tetrahedron3D)
     // the metric volume form
     constexpr auto w = metric_space_t::w;
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // build nodes
-    auto node_1 = mito::geometry::node(coord_system, { 0.0, 0.0, 0.0 });
-    auto node_2 = mito::geometry::node(coord_system, { 1.0, 0.0, 0.0 });
-    auto node_3 = mito::geometry::node(coord_system, { 0.0, 1.0, 0.0 });
-    auto node_4 = mito::geometry::node(coord_system, { 0.0, 0.0, 1.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 0.0, 0.0, 0.0 });
+    auto node_2 = mito::geometry::node(coord_map, { 1.0, 0.0, 0.0 });
+    auto node_3 = mito::geometry::node(coord_map, { 0.0, 1.0, 0.0 });
+    auto node_4 = mito::geometry::node(coord_map, { 0.0, 0.0, 1.0 });
 
     // build tetrahedron with a positive volume (reference tetrahedron)
     auto tetrahedron = mito::geometry::tetrahedron(node_1, node_2, node_3, node_4);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_1, node_2, node_3, node_4);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_1, node_3, node_4, node_2);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_1, node_4, node_2, node_3);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_2, node_1, node_4, node_3);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_2, node_3, node_1, node_4);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_2, node_4, node_3, node_1);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_3, node_1, node_2, node_4);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_3, node_2, node_4, node_1);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_3, node_4, node_1, node_2);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_4, node_1, node_3, node_2);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_4, node_2, node_1, node_3);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an even permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_4, node_3, node_2, node_1);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), 1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), 1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_1, node_2, node_4, node_3);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_1, node_3, node_2, node_4);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_1, node_4, node_3, node_2);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_2, node_1, node_3, node_4);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_2, node_3, node_4, node_1);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_2, node_4, node_1, node_3);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_3, node_1, node_4, node_2);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_3, node_2, node_1, node_4);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_3, node_4, node_2, node_1);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_4, node_1, node_2, node_3);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_4, node_2, node_3, node_1);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 
     // create a tetrahedron from an odd permutation of the vertices with respect to the reference
     tetrahedron = mito::geometry::tetrahedron(node_4, node_3, node_1, node_2);
     // check that the volume of tetrahedron is correct
-    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_system, w), -1.0 / 6.0);
+    EXPECT_DOUBLE_EQ(mito::geometry::volume(tetrahedron, coord_map, w), -1.0 / 6.0);
 }
 
 

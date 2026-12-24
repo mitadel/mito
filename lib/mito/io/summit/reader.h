@@ -11,7 +11,7 @@ namespace mito::io::summit {
     template <int D, geometry::coordinates_c coordT>
     requires(coordT::dim == D)
     auto readVertices(
-        std::ifstream & fileStream, geometry::coordinate_system_t<coordT> & coordinate_system,
+        std::ifstream & fileStream, geometry::coordinate_map_t<coordT> & coordinate_map,
         int N_vertices, std::vector<geometry::node_t<D>> & nodes) -> void
     {
         // fill in nodes
@@ -27,7 +27,7 @@ namespace mito::io::summit {
             using coordinates_type = coordT;
 
             // instantiate a new node
-            auto node = mito::geometry::node(coordinate_system, coordinates_type(coordinates));
+            auto node = mito::geometry::node(coordinate_map, coordinates_type(coordinates));
 
             // add node to {nodes}
             nodes.push_back(node);
@@ -128,8 +128,7 @@ namespace mito::io::summit {
     }
 
     template <class cellT, GalerkinMeshType galerkinT = CG, geometry::coordinates_c coordT>
-    auto reader(
-        std::ifstream & fileStream, geometry::coordinate_system_t<coordT> & coordinate_system)
+    auto reader(std::ifstream & fileStream, geometry::coordinate_map_t<coordT> & coordinate_map)
         -> mesh::mesh_t<cellT>
     requires(utilities::same_dim_c<cellT, coordT>)
     {
@@ -179,7 +178,7 @@ namespace mito::io::summit {
         fileStream >> N_formulations;
 
         // read the nodes
-        readVertices(fileStream, coordinate_system, N_vertices, nodes);
+        readVertices(fileStream, coordinate_map, N_vertices, nodes);
 
         // read the cells
         readElements<galerkinT>(fileStream, mesh, N_cells, nodes);

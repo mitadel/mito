@@ -19,8 +19,8 @@ TEST(ParallelVtkWriter, MeshField)
     // the simulation representative
     auto & simulation = mito::simulation::simulation();
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // number of partitions
     int n_partitions = simulation.context().n_tasks();
@@ -36,7 +36,7 @@ TEST(ParallelVtkWriter, MeshField)
 
     // read the mesh
     std::ifstream fileStream(mesh_file);
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, coord_map);
 
     // a mesh field on the mesh
     auto mesh_field = mito::discrete::mesh_field<mito::tensor::vector_t<3>>(mesh, "normal");
@@ -53,13 +53,13 @@ TEST(ParallelVtkWriter, MeshField)
     // fill information in mesh field
     for (auto & [node, value] : mesh_field) {
         // get the coordinates of the node
-        auto & coordinates = coord_system.coordinates(node->point());
+        auto & coordinates = coord_map.coordinates(node->point());
         // compute the value of the normal field at those coordinates
         value = normal_field(coordinates);
     }
 
     // write mesh to vtk file
-    auto writer = mito::io::vtk::parallel_field_writer("sphere_mesh_field", mesh, coord_system);
+    auto writer = mito::io::vtk::parallel_field_writer("sphere_mesh_field", mesh, coord_map);
     // sign {mesh_field} up with the writer
     writer.record(mesh_field);
     // write output file

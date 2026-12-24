@@ -13,22 +13,22 @@ using coordinates_t = mito::geometry::cartesian<1>::coordinates_t;
 
 TEST(Tetra, Segment)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 1D
     auto mesh = mito::mesh::mesh<mito::geometry::segment_t<1>>();
 
     // build nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0 });
 
     // insert cells in the mesh
     mesh.insert({ node_0, node_1 });
 
     EXPECT_EQ(mesh.nCells(), 1);
 
-    auto tetra_mesh = mito::mesh::tetra(mesh, coord_system, 3);
+    auto tetra_mesh = mito::mesh::tetra(mesh, coord_map, 3);
 
     EXPECT_EQ(tetra_mesh.nCells(), 8);
 }

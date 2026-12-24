@@ -9,7 +9,7 @@
 
 namespace mito::fem {
 
-    // Class {FunctionSpace} represents a collection of finite elements of order {p} defined on a
+    // Class {FunctionSpace} represents a collection of finite elements of degree {p} defined on a
     // manifold and subjected to a set of constraints.
     // TOFIX: add concept for element type
     template <class finiteElementT, class manifoldT, constraints::constraint_c constraintsT>

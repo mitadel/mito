@@ -12,12 +12,10 @@
 
 // get the spherical coordinate basis
 #include "basis.h"
-// get the spherical metric
-#include "metric.h"
-
-// get the api
-#include "api.h"
-
+// get the Euclidean metric in spherical coordinates
+#include "euclidean_metric.h"
+// get the spherical coordinate system
+#include "coordinate_system.h"
 // get the algebra in spherical coordinates
 #include "algebra.h"
 

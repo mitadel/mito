@@ -34,7 +34,7 @@ namespace mito::fem {
         // the degree of the finite element
         static constexpr int degree = 2;
         // the traits of this element
-        using traits = finite_element_family<mesh_cell_type, degree>;
+        using traits = isoparametric_finite_element_t<mesh_cell_type, degree>;
         // the connectivity type of the element
         using connectivity_type = traits::connectivity_type;
 

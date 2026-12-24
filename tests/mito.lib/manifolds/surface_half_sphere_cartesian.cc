@@ -14,12 +14,12 @@ using coordinates_t = mito::geometry::cartesian<3>::coordinates_t;
 
 TEST(Manifolds, HalfSphereCartesian)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the mesh of a sphere
     std::ifstream fileStream("bottom_half_sphere.summit");
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<3>>(fileStream, coord_map);
 
     // the normal field to the submanifold
     constexpr auto normal_field = mito::functions::function([](const coordinates_t & x) -> auto {
@@ -31,7 +31,7 @@ TEST(Manifolds, HalfSphereCartesian)
     });
 
     // create a submanifold on {mesh} with the appropriate normal field
-    auto manifold = mito::manifolds::submanifold(mesh, coord_system, normal_field);
+    auto manifold = mito::manifolds::submanifold(mesh, coord_map, normal_field);
 
     // compute the area of the manifold
     mito::tensor::scalar_t area = manifold.volume();

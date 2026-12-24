@@ -34,7 +34,7 @@ template <class meshT>
 auto
 mito::mesh::Boundary<meshT>::boundary(const mesh_type & mesh) -> boundary_mesh_type
 {
-    // instantiate a new mesh for the boundary elements
+    // instantiate a new mesh for the boundary cells
     boundary_mesh_type boundary;
 
     // loop on the mesh cells

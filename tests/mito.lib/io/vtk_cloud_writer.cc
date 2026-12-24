@@ -17,17 +17,17 @@ TEST(VtkWriter, Cloud)
     // an empty point cloud
     auto & cloud = mito::geometry::point_cloud<3>();
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // add points to the point cloud
     const auto point_a = cloud.point();
-    coord_system.place(point_a, { 0.0, 0.0, 0.0 });
+    coord_map.insert(point_a, { 0.0, 0.0, 0.0 });
     const auto point_b = cloud.point();
-    coord_system.place(point_b, { 1.0, 1.0, 0.0 });
+    coord_map.insert(point_b, { 1.0, 1.0, 0.0 });
     const auto point_c = cloud.point();
-    coord_system.place(point_c, { 0.0, 1.0, 1.0 });
+    coord_map.insert(point_c, { 0.0, 1.0, 1.0 });
 
     // write point cloud to vtk file
-    mito::io::vtk::grid_writer("cloud", cloud, coord_system).write();
+    mito::io::vtk::grid_writer("cloud", cloud, coord_map).write();
 }

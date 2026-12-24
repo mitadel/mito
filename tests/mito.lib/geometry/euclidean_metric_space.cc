@@ -7,8 +7,10 @@
 #include <mito/geometry.h>
 
 
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
 // the type of coordinates
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+using coordinates_t = coordinate_system_t::coordinates_t;
 
 // the metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
@@ -17,7 +19,7 @@ using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
 TEST(Manifolds, EuclideanMetricSpace)
 {
     // a point in space
-    constexpr auto x = mito::geometry::coordinates<coordinates_t>({ 1.0, 1.0 });
+    constexpr auto x = coordinate_system_t::coordinates({ 1.0, 1.0 });
 
     // the basis vectors
     constexpr auto e_0 = metric_space_t::e<0>;

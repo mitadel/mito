@@ -19,12 +19,12 @@ template <mito::geometry::coordinates_c coordT>
 auto
 area(std::string mesh_file_name) -> mito::tensor::scalar_t
 {
-    // a {coordT} coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordT>();
+    // a {coordT} coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordT>();
 
     // read the mesh
     auto filestream = std::ifstream(mesh_file_name);
-    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(filestream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::triangle_t<2>>(filestream, coord_map);
 
     // the metric space
     using metric_space_t = mito::geometry::euclidean_metric_space<coordT>;
@@ -32,7 +32,7 @@ area(std::string mesh_file_name) -> mito::tensor::scalar_t
     // loop over the mesh cells
     auto area = 0.0;
     for (const auto & cell : mesh.cells()) {
-        area += mito::geometry::volume(cell, coord_system, metric_space_t::w);
+        area += mito::geometry::area(cell, coord_map, metric_space_t::w);
     }
 
     // all done

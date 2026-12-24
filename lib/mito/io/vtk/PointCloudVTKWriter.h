@@ -10,11 +10,9 @@
 namespace mito::io::vtk {
 
     template <
-        geometry::point_cloud_c cloudT, geometry::coordinate_system_c coordSystemT,
-        class vtkGridWriterT>
+        geometry::point_cloud_c cloudT, geometry::coordinate_map_c coordMapT, class vtkGridWriterT>
     requires(
-        utilities::same_dim_c<cloudT, coordSystemT>
-        && utilities::same_dim_c<cloudT, vtkGridWriterT>)
+        utilities::same_dim_c<cloudT, coordMapT> && utilities::same_dim_c<cloudT, vtkGridWriterT>)
     class PointCloudVTKWriter : public vtkGridWriterT {
       public:
         // the grid type
@@ -23,17 +21,17 @@ namespace mito::io::vtk {
         using grid_writer_type = vtkGridWriterT;
 
       private:
-        // the coordinate system type
-        using coord_system_type = coordSystemT;
+        // the coordinate map type
+        using coord_map_type = coordMapT;
         // the dimension of the physical space
         static constexpr int D = cloudT::dim;
         // the type of point
-        using point_type = typename coord_system_type::point_type;
+        using point_type = typename coord_map_type::point_type;
         // the type of a collection of points
         using points_type = std::unordered_set<point_type, utilities::hash_function<point_type>>;
 
       private:
-        auto _create_vtk_grid(const grid_type & cloud, const coord_system_type & coordinate_system)
+        auto _create_vtk_grid(const grid_type & cloud, const coord_map_type & coordinate_map)
         {
             // vtk points and cells
             auto pointsVtk = vtkSmartPointer<vtkPoints>::New();
@@ -48,7 +46,7 @@ namespace mito::io::vtk {
 
             // insert the new vtk point
             for (const auto & point : _points) {
-                insert_vtk_point(coordinate_system.coordinates(point), pointsVtk);
+                insert_vtk_point(coordinate_map.coordinates(point), pointsVtk);
             }
 
             // set the grid points
@@ -60,10 +58,10 @@ namespace mito::io::vtk {
 
       public:
         PointCloudVTKWriter(
-            std::string filename, const grid_type & cloud, const coord_system_type & coord_system) :
+            std::string filename, const grid_type & cloud, const coord_map_type & coord_map) :
             grid_writer_type(filename)
         {
-            _create_vtk_grid(cloud, coord_system);
+            _create_vtk_grid(cloud, coord_map);
         }
 
         // accessor for the points

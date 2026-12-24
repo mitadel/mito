@@ -7,8 +7,15 @@
 #include <mito/manifolds.h>
 
 
-// alias for a set of cartesian coordinates in 2D
-using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
+// cartesian coordinate system in 2D
+using coordinate_system_t = mito::geometry::cartesian<2>;
+// the type of coordinates
+using coordinates_t = coordinate_system_t::coordinates_t;
+
+// the {x} function in 2D
+constexpr auto x_0 = coordinate_system_t::x;
+// the {y} function in 2D
+constexpr auto x_1 = coordinate_system_t::y;
 
 // the metric space type
 using metric_space_t = mito::geometry::euclidean_metric_space<coordinates_t>;
@@ -24,10 +31,6 @@ TEST(Manifolds, CartesianGradient)
     constexpr auto dx0 = metric_space_t::dx<0>;
     constexpr auto dx1 = metric_space_t::dx<1>;
 
-    // the function extracting the components of a 2D vector
-    constexpr auto x_0 = mito::geometry::cartesian<2>::x;
-    constexpr auto x_1 = mito::geometry::cartesian<2>::y;
-
     // a scalar field
     constexpr auto f = x_0 * x_1;
 
@@ -38,7 +41,7 @@ TEST(Manifolds, CartesianGradient)
     constexpr auto df1 = mito::functions::derivative<1>(f);
 
     // a point in space
-    constexpr auto x = mito::geometry::cartesian<2>::coordinates({ 1.0, 1.0 });
+    constexpr auto x = coordinate_system_t::coordinates({ 1.0, 1.0 });
 
     // the gradient form
     constexpr auto gradient_form = df0 * dx0 + df1 * dx1;

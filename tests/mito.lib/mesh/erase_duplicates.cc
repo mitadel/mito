@@ -13,55 +13,55 @@ using coordinates_t = mito::geometry::cartesian<2>::coordinates_t;
 
 TEST(Mesh, EraseDuplicates)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // an empty mesh of simplicial topology in 2D
     auto mesh = mito::mesh::mesh<mito::geometry::triangle_t<2>>();
 
     // build nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0, 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0, 0.0 });
-    auto node_2 = mito::geometry::node(coord_system, { 1.0, 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0, 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0, 0.0 });
+    auto node_2 = mito::geometry::node(coord_map, { 1.0, 1.0 });
 
     // insert a triangle in mesh
     mesh.insert({ node_0, node_1, node_2 });
 
-    // insert a geometrical duplicate (which is also a topological duplicate)
+    // insert an oriented duplicate (which is also a duplicate)
     mesh.insert({ node_0, node_1, node_2 });
 
     // expect to find 2 cells in the mesh
     EXPECT_EQ(mesh.nCells(), 2);
 
-    // erase geometrical duplicates
-    mesh.erase_geometrical_duplicates();
+    // erase oriented duplicates
+    mesh.erase_oriented_duplicates();
 
     // expect to find 1 cell in the mesh
     EXPECT_EQ(mesh.nCells(), 1);
 
-    // insert a geometrical duplicate (which is also a topological duplicate)
+    // insert an oriented duplicate (which is also a duplicate)
     mesh.insert({ node_0, node_1, node_2 });
 
     // expect to find 2 cells in the mesh
     EXPECT_EQ(mesh.nCells(), 2);
 
-    // erase topological duplicates
-    mesh.erase_topological_duplicates();
+    // erase duplicates
+    mesh.erase_duplicates();
 
     // expect to find 1 cell in the mesh
     EXPECT_EQ(mesh.nCells(), 1);
 
-    // insert a topological duplicate (which is not a geometrical duplicate)
+    // insert a duplicate (which is not an oriented duplicate)
     mesh.insert({ node_1, node_0, node_2 });
 
-    // erase geometrical duplicates
-    mesh.erase_geometrical_duplicates();
+    // erase oriented duplicates
+    mesh.erase_oriented_duplicates();
 
-    // expect to find 1 cell in the mesh
+    // expect to find 2 cells in the mesh
     EXPECT_EQ(mesh.nCells(), 2);
 
-    // erase topological duplicates
-    mesh.erase_topological_duplicates();
+    // erase duplicates
+    mesh.erase_duplicates();
 
     // expect to find 1 cell in the mesh
     EXPECT_EQ(mesh.nCells(), 1);

@@ -20,11 +20,11 @@ static constexpr auto e_z = mito::tensor::e_2<3>;
 // compute the volume of a tetrahedron via the metric volume element
 auto
 volume_form(
-    const auto & w, const mito::geometry::coordinate_system_t<coordinates_t> & coord_system,
+    const auto & w, const mito::geometry::coordinate_map_t<coordinates_t> & coord_map,
     const mito::geometry::tetrahedron_t<3> & tetrahedron) -> mito::tensor::scalar_t
 {
     // get the directors of the tetrahedron
-    auto [_, directors] = mito::geometry::directors(tetrahedron, coord_system);
+    auto [_, directors] = mito::geometry::directors(tetrahedron, coord_map);
 
     // compute volume of tetrahedron
     auto volume = 1. / 6. * w(directors[0], directors[1], directors[2]);
@@ -37,7 +37,7 @@ volume_form(
 // compute the volume of a tetrahedron as the determinant of the matrix of its vertices
 auto
 volume_determinant(
-    const mito::geometry::coordinate_system_t<coordinates_t> & coord_system,
+    const mito::geometry::coordinate_map_t<coordinates_t> & coord_map,
     const mito::geometry::tetrahedron_t<3> & tetrahedron) -> mito::tensor::scalar_t
 {
     // number of element vertices
@@ -58,7 +58,7 @@ volume_determinant(
     for (const auto & node : element_nodes) {
         // fill up pointsTensor container
         for (int d = 0; d < D; ++d) {
-            pointsTensor[v * V + d] = coord_system.coordinates(node->point())[d];
+            pointsTensor[v * V + d] = coord_map.coordinates(node->point())[d];
         }
         pointsTensor[v * V + D] = 1.0;
         // update element vertices counter
@@ -82,19 +82,18 @@ TEST(Tensor, CubeVolume)
     // the metric volume element
     constexpr auto w = mito::tensor::wedge(dx, dy, dz);
 
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
 
     // read the cube mesh
     std::ifstream fileStream("cube.summit");
-    auto mesh =
-        mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_system);
+    auto mesh = mito::io::summit::reader<mito::geometry::tetrahedron_t<3>>(fileStream, coord_map);
 
     auto volume_new = 0.0;
     auto volume_old = 0.0;
     for (const auto & cell : mesh.cells()) {
-        volume_new += volume_form(w, coord_system, cell);
-        volume_old += volume_determinant(coord_system, cell);
+        volume_new += volume_form(w, coord_map, cell);
+        volume_old += volume_determinant(coord_map, cell);
     }
 
     // check that the two calculations led to the same result

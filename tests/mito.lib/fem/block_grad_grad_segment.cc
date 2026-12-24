@@ -19,15 +19,15 @@ using cell_t = mito::geometry::segment_t<1>;
 
 TEST(Fem, BlockGradGradSegment)
 {
-    // the coordinate system
-    auto coord_system = mito::geometry::coordinate_system_t<coordinates_t>();
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map_t<coordinates_t>();
 
-    // an atlas under the coordinate system
-    auto atlas = mito::manifolds::atlas<cell_t>(coord_system);
+    // an atlas under the coordinate map
+    auto atlas = mito::manifolds::atlas<cell_t>(coord_map);
 
     // build nodes
-    auto node_0 = mito::geometry::node(coord_system, { 0.0 });
-    auto node_1 = mito::geometry::node(coord_system, { 1.0 });
+    auto node_0 = mito::geometry::node(coord_map, { 0.0 });
+    auto node_1 = mito::geometry::node(coord_map, { 1.0 });
 
     // make a geometric simplex
     auto segment = mito::geometry::segment(node_0, node_1);
@@ -43,7 +43,7 @@ TEST(Fem, BlockGradGradSegment)
         // the degree of the finite element
         constexpr int degree = 1;
         // assemble the finite element type
-        using finite_element_t = mito::fem::finite_element_family<cell_t, degree>;
+        using finite_element_t = mito::fem::isoparametric_finite_element_t<cell_t, degree>;
 
         // a finite element
         auto element_p1 = mito::fem::finite_element<finite_element_t>(

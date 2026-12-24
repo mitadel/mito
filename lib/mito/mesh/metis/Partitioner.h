@@ -25,8 +25,8 @@ namespace mito::mesh::metis {
       private:
         // populate a map between vertices and a continuous integer id = 0, ..., n_vertices - 1
         static inline auto _populate_vertices_map(const mesh_type & mesh) -> auto;
-        // populate elements connectivity
-        static inline auto _populate_element_connectivity(
+        // populate the cell connectivity
+        static inline auto _populate_cell_connectivity(
             const auto & cells, const auto & vertex_to_id) -> auto;
         // paint metis partition
         static inline auto _metis_paint_partition(

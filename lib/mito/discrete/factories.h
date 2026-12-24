@@ -37,7 +37,7 @@ namespace mito::discrete {
     // mesh field factory from a continuous field
     template <fields::field_c fieldT>
     constexpr auto mesh_field(
-        const mesh::mesh_c auto & mesh, const geometry::coordinate_system_c auto & coord_system,
+        const mesh::mesh_c auto & mesh, const geometry::coordinate_map_c auto & coord_map,
         const fieldT & field, std::string name)
     {
         // create a mesh field on the mesh
@@ -46,7 +46,7 @@ namespace mito::discrete {
         // populate the mesh field with the values of the continuous field
         for (auto & [node, value] : m_field) {
             // get the position of {node}
-            auto coord = coord_system.coordinates(node->point());
+            auto coord = coord_map.coordinates(node->point());
             // evaluate the continuousfield at {coord}
             value = field(coord);
         }

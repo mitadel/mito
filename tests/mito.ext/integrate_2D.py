@@ -13,12 +13,12 @@ def myfunction(x):
 
 field = mito.ScalarField2D(myfunction)
 
-# Create coordinate system
-coord_system = mito.CoordinateSystem2D()
+# Create coordinate map
+coord_map = mito.CoordinateMap2D()
 # Read mesh
-mesh = mito.SimplicialMesh2D("square.summit", coord_system)
+mesh = mito.SimplicialMesh2D("square.summit", coord_map)
 # Create manifold from mesh
-manifold = mito.ManifoldTriangle2D(mesh, coord_system)
+manifold = mito.ManifoldTriangle2D(mesh, coord_map)
 # Create integrator
 integrator = mito.GaussIntegrator2Triangle2D(manifold)
 
