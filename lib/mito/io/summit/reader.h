@@ -27,7 +27,9 @@ namespace mito::io::summit {
             using coordinates_type = coordT;
 
             // instantiate a new node
-            auto node = mito::geometry::node(coordinate_map, coordinates_type(coordinates));
+            auto node = geometry::node<D>();
+            // record the coordinates of its point
+            coordinate_map.insert(node->point(), coordinates_type(coordinates));
 
             // add node to {nodes}
             nodes.push_back(node);
@@ -127,6 +129,9 @@ namespace mito::io::summit {
         return;
     }
 
+    // read a mesh of {cellT} cells from {fileStream}, recording the coordinates of its points in
+    // {coordinate_map}
+    // NOTE: kept for existing callers; new code uses the form that returns the coordinate map
     template <class cellT, GalerkinMeshType galerkinT = CG, geometry::coordinates_c coordT>
     auto reader(std::ifstream & fileStream, geometry::coordinate_map_t<coordT> & coordinate_map)
         -> mesh::mesh_t<cellT>
@@ -192,6 +197,23 @@ namespace mito::io::summit {
 
         // all done
         return mesh;
+    }
+
+    // read a mesh of {cellT} cells from {fileStream} and return it with the coordinate map, in
+    // coordinates {coordT}, of its points
+    template <class cellT, geometry::coordinates_c coordT, GalerkinMeshType galerkinT = CG>
+    auto reader(std::ifstream & fileStream)
+        -> std::pair<mesh::mesh_t<cellT>, geometry::coordinate_map_t<coordT>>
+    requires(utilities::same_dim_c<cellT, coordT>)
+    {
+        // the coordinate map of the points read from file
+        auto coordinate_map = geometry::coordinate_map<coordT>();
+
+        // read the mesh, recording the coordinates of its points in {coordinate_map}
+        auto mesh = reader<cellT, galerkinT>(fileStream, coordinate_map);
+
+        // all done
+        return { std::move(mesh), std::move(coordinate_map) };
     }
 
 }    // namespace io::summit

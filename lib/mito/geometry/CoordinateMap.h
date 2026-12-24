@@ -46,12 +46,12 @@ namespace mito::geometry {
         // destructor
         constexpr ~CoordinateMap() = default;
 
+        // move constructor
+        constexpr CoordinateMap(CoordinateMap<coordT> &&) noexcept = default;
+
       private:
         // delete copy constructor
         constexpr CoordinateMap(const CoordinateMap<coordT> &) = delete;
-
-        // delete move constructor
-        constexpr CoordinateMap(CoordinateMap<coordT> &&) noexcept = delete;
 
         // delete assignment operator
         constexpr void operator=(const CoordinateMap<coordT> &) = delete;

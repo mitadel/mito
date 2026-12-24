@@ -32,4 +32,18 @@ TEST(CoordinateMap, Cartesian)
 }
 
 
+TEST(CoordinateMap, NodePoint)
+{
+    // the coordinate map
+    auto coord_map = mito::geometry::coordinate_map<coordinates_t>();
+
+    // create a node and record the coordinates of its point in the coordinate map
+    auto node = mito::geometry::node<2>();
+    coord_map.insert(node->point(), { 2.0, 3.0 });
+
+    // the coordinate map reports those coordinates for the node's point
+    EXPECT_EQ(coordinate_system_t::coordinates({ 2.0, 3.0 }), coord_map.coordinates(node->point()));
+}
+
+
 // end of file

@@ -41,8 +41,9 @@ namespace mito::mesh {
             }
 
             // otherwise, create a new node at the midpoint and remember it
-            auto node = geometry::node(
-                _coordinate_map, _coordinate_map.midpoint(node_a->point(), node_b->point()));
+            auto node = geometry::node<D>();
+            _coordinate_map.insert(
+                node->point(), _coordinate_map.midpoint(node_a->point(), node_b->point()));
             _midnodes.emplace(edge, node);
 
             // all done

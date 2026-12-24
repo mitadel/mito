@@ -32,23 +32,32 @@ namespace mito::geometry {
         return utilities::Singleton<point_cloud_t<D>>::GetInstance();
     }
 
-    // node factory
-    template <coordinates_c coordT>
-    constexpr auto node(coordinate_map_t<coordT> & coordinate_map, const coordT & coords)
-        -> node_t<coordT::dim>
+    // node factory: a new point in the point cloud bound to a new vertex, with no coordinates
+    template <int D>
+    constexpr auto node() -> node_t<D>
     {
-        // the dimension of the physical space
-        constexpr int D = coordT::dim;
-        // fetch the point cloud
-        auto & cloud = point_cloud<D>();
-        // instantiate a point
-        auto point = cloud.point();
-        // assign its coordinates
-        coordinate_map.insert(point, coords);
+        // instantiate a point in the point cloud
+        auto point = point_cloud<D>().point();
         // instantiate a vertex
         auto vertex = topology::vertex();
         // instantiate a node binding a vertex to a point
         return node_t<D>(vertex, point);
+    }
+
+    // node factory recording the coordinates {coords} of the point of the new node in
+    // {coordinate_map}
+    // NOTE: kept for existing callers; new code creates the node with {node<D>()} and records the
+    // coordinates of its point with {coordinate_map.insert}
+    template <coordinates_c coordT>
+    constexpr auto node(coordinate_map_t<coordT> & coordinate_map, const coordT & coords)
+        -> node_t<coordT::dim>
+    {
+        // instantiate a node
+        auto new_node = node<coordT::dim>();
+        // record the coordinates of its point
+        coordinate_map.insert(new_node->point(), coords);
+        // all done
+        return new_node;
     }
 
     // segment factory
