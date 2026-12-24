@@ -43,7 +43,7 @@ using cell_t = geometry::triangle_t<2>;
 // second degree finite elements
 constexpr int degree = 2;
 // assemble the finite element type
-using finite_element_t = fem::finite_element_family<cell_t, degree>;
+using finite_element_t = fem::isoparametric_finite_element_t<cell_t, degree>;
 
 
 // LINEAR SOLVER PARAMETERS
