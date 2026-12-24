@@ -128,7 +128,7 @@ main()
     // set homogeneous Dirichlet boundary condition
     auto constraints = constraints::dirichlet_bc(boundary_mesh, zero);
 
-    // the function space (linear elements on the manifold)
+    // the function space on the manifold
     auto function_space = fem::function_space<finite_element_t>(manifold, constraints);
 
 
